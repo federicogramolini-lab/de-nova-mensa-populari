@@ -473,6 +473,21 @@ const PANCAKE_COTTURA = [
   "Servili caldi, se vuoi con lo sciroppo d'acero."
 ];
 /* Verdure saltate nel fondo della carne: dati condivisi fra la ricetta Contorni e il menù "Contorno" della bistecca */
+/* reverse searing della bistecca: tempi in forno a 100 °C secondo spessore e cottura */
+const REV_SP = { s2: { cm: "2–3", t: [20, 35] }, s4: { cm: "4", t: [35, 55] }, s6: { cm: "5–6", t: [55, 80] }, s8: { cm: "7–8", t: [80, 120] } };
+const REV_TIRA = { sangue: "46–48 °C", "media-sangue": "50–51 °C", media: "53–54 °C", "ben-cotta": "60 °C" };
+function revTempo(sc){ const k = { sangue: 1, "media-sangue": 1.05, media: 1.12, "ben-cotta": 1.25 }[sc.c] || 1, t = (REV_SP[sc.spessore] || REV_SP.s2).t; return { min: Math.round(t[0] * k / 5) * 5, max: Math.round(t[1] * k / 5) * 5 }; }
+function revDur(m){ if (m < 60) return m + " minuti"; const h = Math.floor(m / 60), r = m % 60; return r ? `${h} h ${r}` : h === 1 ? "1 ora" : `${h} ore`; }
+function revForno(sc){
+  const t = revTempo(sc), sp = REV_SP[sc.spessore] || REV_SP.s2, tira = REV_TIRA[sc.c] || REV_TIRA.sangue, ninjaOk = sc.spessore !== "s8";
+  const durata = t.max < 60 ? `${t.min}–${t.max} minuti` : `${revDur(t.min)}–${revDur(t.max)}`;
+  const base = `Metti le bistecche su una gratella appoggiata su una teglia, così l'aria gira tutto intorno, e infila il termometro a sonda nel punto più spesso, senza toccare l'osso. Inforna e lasciale finché al cuore arrivano a ${tira}: con ${sp.cm} cm di spessore ci vogliono circa ${durata}. Inizia a guardare il termometro dal tempo più corto: conta lui, non l'orologio.`;
+  return [
+    { casa: "forno", si: "Accendi il forno in Termoventilato (scatto 1) a 100 °C, con la gratella sul ripiano 2, e aspetta il segnale acustico. L'aria che gira asciuga la superficie: in padella la crosta si fa prima.", ma: "Accendi il forno in Termoventilato a 100 °C, con la griglia sul ripiano 2, e aspetta che si spenga la spia del termostato.", no: "Accendi il forno ventilato a 100 °C (statico 110 °C), con la griglia a metà altezza, e aspetta che arrivi in temperatura." },
+    ninjaOk ? { casa: "fede", si: base + " In alternativa usa il Ninja: Bake a 120 °C con la griglia nella teglia (la bistecca deve restare ad almeno 2 cm dalle resistenze, quindi alta al massimo 5–6 cm), stesso termometro; ci mette circa un quinto in meno.", no: base } : base,
+    { casa: "induzione", si: "Quando arrivano alla temperatura tirale fuori e SPEGNI IL FORNO prima di accendere il piano: forno e padella al livello 7 insieme supererebbero i 3,3 kW del contatore. La carne può aspettare qualche minuto: intanto la superficie si asciuga ancora.", no: "Quando arrivano alla temperatura tirale fuori e spegni il forno: la carne può aspettare qualche minuto mentre scaldi la padella." }
+  ];
+}
 const VERD_FONDO = [
   { id: "carote", nome: "Carote", ing: { nome: "Carote", qta: 300, u: "g", k: ["Carota"] }, taglio: "Pela le carote e tagliale a bastoncini o a rondelle spesse 4–5 mm.", cop: "5–6", sco: "2–3", c: [5, 6], s: [2, 3] },
   { id: "fagiolini", nome: "Fagiolini", ing: { nome: "Fagiolini", qta: 300, u: "g", k: ["Fagiolini"] }, taglio: "Spunta i fagiolini e lavali.", cop: "5–6", sco: "2–3", c: [5, 6], s: [2, 3] },
@@ -2651,13 +2666,17 @@ const RICETTE = [
     titolo: "Bistecca in padella d'acciaio",
     sezione: "Secondi", sottosezione: "Carne",
     fonte: { nome: "Let's Eat su YouTube", url: "https://www.youtube.com/watch?v=n03pKaRj8iQ" },
-    porzioni: 2, unitaPorzioni: ["persona","persone"],
+    porzioni: 2, unitaPorzioni: ["persona","persone"], scDip: true,
     fasi: [
-      { nome: "Bistecche fuori dal frigo", min: 30 },
+      { sc: "metodo", padella: { nome: "Bistecche fuori dal frigo", min: 30 }, reverse: null },
       { nome: "Asciugare e condire", min: 3 },
+      { scf: sc => sc.metodo === "reverse" ? [{ nome: "Preriscaldamento forno a 100 °C", min: 10, max: 15, parallelo: true }, { nome: "Cottura in forno a bassa temperatura", ...revTempo(sc), attesa: true }] : null },
       { nome: "Scaldare la padella", min: 2, max: 5 },
     ],
     cottura: { tipo: "fornelli", gen: { dettaglio: "Fornelli, padella d'acciaio", extra: "" }, dettaglio: "Piano a induzione, padella d'acciaio", extra: "Padella scaldata a livello 7 per 2–2 min 30, poi a livello 6: 2 minuti per lato al sangue, 3–4 media, 5–6 ben cotta" },
+    cotturaSc: { sc: "metodo",
+      padella: { tipo: "fornelli", gen: { dettaglio: "Fornelli, padella d'acciaio", extra: "" }, dettaglio: "Piano a induzione, padella d'acciaio", extra: "Padella scaldata a livello 7 per 2–2 min 30, poi a livello 6: 2 minuti per lato al sangue, 3–4 media, 5–6 ben cotta" },
+      reverse: { tipo: "fornelli", gen: { dettaglio: "Forno a 100 °C, poi padella d'acciaio", extra: "In forno fino alla temperatura al cuore, poi 2–3 minuti di crosta in padella" }, dettaglio: "Forno a 100 °C, poi padella d'acciaio sul piano a induzione", extra: "In forno fino alla temperatura al cuore, poi crosta a livello 7 per 2–3 minuti girando ogni 30 secondi" } },
     piastra: {
       zona: "La zona grande, con una padella che la copra tutta",
       passi: [{ padella: true, acciaio: [
@@ -2678,11 +2697,11 @@ const RICETTE = [
         acciaio: "Sul gas si consiglia «fuoco medio-basso per 4–5 minuti»: sull'induzione il calore nasce direttamente nel fondo, così a livello 7 la padella è pronta in 2–2 min 30 con circa 1,5 kW, e resta posto sotto il limite del contatore per un contorno sull'altra zona (fino a livello 6). Il centro della zona scalda più dei bordi: con padelle grandi metti le bistecche al centro.",
         antiaderente: "Sull'induzione l'antiaderente si scalda in un minuto: niente attesa lunga come sul gas, ma neanche livelli alti per non rovinare il rivestimento." }
     },
-    strumenti: [{ padella: true, acciaio: { casa: "fede", si: "Padella Agnelli Aluinox lucida Ø 24 cm", no: "Padella in acciaio inox" }, antiaderente: "Padella antiaderente" }, "Pinze", "Cucchiaio per arrosare", "Carta da cucina", "Termometro da cucina"],
-    energia: [{ app: "piastra", kwh: [0.12, 0.18], come: "padella scaldata e circa 8 minuti di cottura" }],
+    strumenti: [{ padella: true, acciaio: { casa: "fede", si: "Padella Agnelli Aluinox lucida Ø 24 cm", no: "Padella in acciaio inox" }, antiaderente: "Padella antiaderente" }, "Pinze", "Cucchiaio per arrosare", "Carta da cucina", { sc: "metodo", padella: "Termometro da cucina", reverse: "Termometro da cucina a sonda (con il filo, da lasciare nella carne in forno)" }, { sc: "metodo", reverse: "Gratella e teglia per il forno", altro: null }],
+    energia: [{ sc: "metodo", padella: { app: "piastra", kwh: [0.12, 0.18], come: "padella scaldata e circa 8 minuti di cottura" }, reverse: [{ app: "forno", kwh: [0.6, 1.2], come: "forno a 100 °C dal preriscaldamento all'ultimo controllo" }, { app: "piastra", kwh: [0.06, 0.1], come: "padella scaldata e 2–3 minuti di crosta" }] }],
     gruppi: [
       { nome: "Ingredienti", ingredienti: [
-        { nome: "Bistecche di manzo", nota: "2 bistecche da circa 250 g, alte 2–3 cm", qta: 500, u: "g", k: ["Bistecca"] },
+        { nome: "Bistecche di manzo", nota: "2 bistecche da circa 250 g alte 2–3 cm, oppure una sola più alta da tagliare a fette", qta: 500, u: "g", k: ["Bistecca"] },
         { nome: "Sale e pepe", qta: null, u: "", base: true },
         { nome: "Olio di semi ad alto punto di fumo", nota: "arachide o girasole alto oleico", qta: 10, u: "g", k: ["Olio di semi"] },
         { nome: "Burro", qta: 30, u: "g", k: ["Burro"] },
@@ -2691,7 +2710,21 @@ const RICETTE = [
       ]},
       { nome: "Contorno", cond: "contorno", condNome: "Contorno", ingredienti: [] }
     ],
-    altreScelte: [{ key: "contorno", label: "Contorno", items: [
+    altreScelte: [{ key: "metodo", label: "Metodo", items: [
+      { id: "padella", nome: "Solo in padella", nascondi: true, ingredienti: [] },
+      { id: "reverse", nome: "Reverse searing (forno, poi padella)", ingredienti: [],
+        note: [
+          "Reverse searing: la carne cuoce prima piano in forno, poi prende la crosta in padella. Viene cotta uguale dal bordo al centro (niente anello grigio sotto la crosta), perde meno succo, e in padella basta pochissimo perché fuori è già asciutta. Funziona soprattutto con le bistecche alte almeno 3–4 cm: con quelle sottili il guadagno è poco.",
+          "Senza termometro (come nel video di NANA): forno alla temperatura che vuoi al cuore (52 °C al sangue, 55 °C media al sangue, 58 °C media, 63 °C ben cotta) e lasciala più a lungo, perché non può superarla: circa 1 ora con 2–3 cm, 1 h 30–2 h con 4 cm, 2–2 h 30 con 5–6 cm, 2 h 30–3 h 30 con 7–8 cm, mai oltre 4 ore. I forni di casa però a 50–60 °C sono poco precisi: il termometro resta il modo sicuro.",
+          "Il tempo dipende dallo spessore, non dal peso: una costata di 1 kg alta 4 cm ci mette come una bistecca di 400 g alta 4 cm."
+        ],
+        fonte: { nome: "NANA su YouTube (reverse searing)", url: "https://youtube.com/shorts/IJqeeE-QjgU" } }
+    ] }, { key: "spessore", label: "Spessore", items: [
+      { id: "s2", nome: "2–3 cm", nascondi: true, ingredienti: [] },
+      { id: "s4", nome: "4 cm (tre dita)", ingredienti: [], note: [{ sc: "metodo", padella: "Con una bistecca di 4 cm solo in padella allunga la rosolatura di 1–2 minuti per lato, girandola più spesso, e fidati del termometro: oppure scegli il reverse searing nel menù «Metodo».", reverse: null }] },
+      { id: "s6", nome: "5–6 cm", ingredienti: [], note: [{ sc: "metodo", padella: "Con una bistecca di 5–6 cm solo in padella fuori si scurisce troppo prima che dentro sia cotta: meglio il reverse searing (menù «Metodo»).", reverse: null }] },
+      { id: "s8", nome: "7–8 cm (quattro dita)", ingredienti: [], note: [{ sc: "metodo", padella: "Con una bistecca di 7–8 cm solo in padella non si cuoce bene: scegli il reverse searing nel menù «Metodo».", reverse: null }] }
+    ] }, { key: "contorno", label: "Contorno", items: [
       { id: "no", nome: "Senza contorno", nascondi: true, ingredienti: [] }
     ].concat(VERD_FONDO.map(v => { const x = verdFondo(v, true); return {
       id: v.id, nome: v.nome, titolo: "Bistecca in padella d'acciaio con " + (v.id === "broccoli" ? "broccoli" : v.id === "broccoletti" ? "broccoletti" : v.nome.toLowerCase()),
@@ -2705,8 +2738,9 @@ const RICETTE = [
       note: ["Contorno: se non hai un coperchio adatto, aggiungi l'acqua un cucchiaio alla volta e mescola più spesso: ci mette un paio di minuti in più."]
     }; })) }],
     procedimento: [
-      "Togli le bistecche dal frigo 30 minuti prima di cuocerle.",
-      "Asciugale bene su entrambi i lati con carta da cucina, per togliere l'umidità in superficie, e condiscile generosamente con sale e pepe.",
+      { sc: "metodo", padella: "Togli le bistecche dal frigo 30 minuti prima di cuocerle.", reverse: null },
+      { sc: "metodo", padella: "Asciugale bene su entrambi i lati con carta da cucina, per togliere l'umidità in superficie, e condiscile generosamente con sale e pepe.", reverse: "Asciugale bene su tutti i lati con carta da cucina e condiscile generosamente con sale e pepe; possono restare fredde di frigo. Se hai tempo salale la sera prima e lasciale in frigo scoperte su una gratella: la crosta verrà ancora meglio." },
+      { scf: sc => sc.metodo === "reverse" ? revForno(sc) : null },
       { casa: "induzione", si: { padella: true,
         acciaio: "Scalda la padella d'acciaio vuota sulla zona grande a livello 7 per 2–2 min 30, senza alzare al massimo: l'olio brucerebbe e la padella si rovinerebbe prima ancora di mettere la carne. Ogni 30 secondi versa una goccia d'acqua: quando forma una o due perline che scivolano sul fondo è pronta.",
         antiaderente: "Scalda la padella antiaderente sulla zona grande a livello 5–6 per 1–2 minuti, senza esagerare con il calore." }, no: { padella: true,
@@ -2719,21 +2753,29 @@ const RICETTE = [
       const burro = [
         { casa: "induzione", si: "Scendi a livello 3 e lascia intiepidire un attimo la padella. Aggiungi il burro, l'aglio schiacciato e il timo.", no: "Abbassa il fuoco e lascia intiepidire un attimo la padella. Aggiungi il burro, l'aglio schiacciato e il timo." },
         { casa: "induzione", si: "Sempre a livello 3, perché il burro non bruci, inclina la padella e versa il burro sulle bistecche con un cucchiaio, circa 30 secondi per lato.", no: "Tenendo il fuoco basso, perché il burro non bruci, inclina la padella e versa il burro sulle bistecche con un cucchiaio, circa 30 secondi per lato." }];
-      const voce = (id, nome, lato, latoAnti, rosola, temp, extraSi, extraNo) => ({ id, nome, ingredienti: [],
-        fasi: [{ nome: "Rosolatura in padella, due lati", min: rosola[0], max: rosola[1] }, { nome: "Burro, aglio e timo", min: 1, max: 2 }, { nome: "Riposo", min: 5 }],
-        passi: [{ padella: true, acciaio: [{ fase: "Rosolatura delle bistecche", livello: id === "ben-cotta" ? "6, poi 5" : "6", tempo: lato + " per lato" }], antiaderente: [{ fase: "Rosolatura delle bistecche", livello: id === "ben-cotta" ? "6, poi 5" : "6", tempo: latoAnti + " per lato" }] }, { padella: true, acciaio: [{ fase: "Lasciar intiepidire un attimo la padella", livello: "3", tempo: "circa 1 min" }, { fase: "Burro, aglio e timo, arrosando", livello: "3", tempo: "30 s per lato" }, { fase: "Riposo", livello: "spento", tempo: "5 min" }], antiaderente: [{ fase: "Burro, aglio e timo, arrosando", livello: "3", tempo: "30 s per lato" }, { fase: "Riposo", livello: "spento", tempo: "5 min" }] }],
-        procedimento: [
+      const voce = (id, nome, lato, latoAnti, rosola, temp, extraSi, extraNo, rev) => ({ id, nome, ingredienti: [],
+        fasi: [{ sc: "metodo",
+          padella: [{ nome: "Rosolatura in padella, due lati", min: rosola[0], max: rosola[1] }, { nome: "Burro, aglio e timo", min: 1, max: 2 }, { nome: "Riposo", min: 5 }],
+          reverse: [{ nome: "Crosta in padella, girando spesso", min: 2, max: 3 }, { nome: "Burro, aglio e timo", min: 1 }, { nome: "Riposo breve", min: 2 }] }],
+        passi: [{ sc: "metodo", padella: [{ padella: true, acciaio: [{ fase: "Rosolatura delle bistecche", livello: id === "ben-cotta" ? "6, poi 5" : "6", tempo: lato + " per lato" }], antiaderente: [{ fase: "Rosolatura delle bistecche", livello: id === "ben-cotta" ? "6, poi 5" : "6", tempo: latoAnti + " per lato" }] }, { padella: true, acciaio: [{ fase: "Lasciar intiepidire un attimo la padella", livello: "3", tempo: "circa 1 min" }, { fase: "Burro, aglio e timo, arrosando", livello: "3", tempo: "30 s per lato" }, { fase: "Riposo", livello: "spento", tempo: "5 min" }], antiaderente: [{ fase: "Burro, aglio e timo, arrosando", livello: "3", tempo: "30 s per lato" }, { fase: "Riposo", livello: "spento", tempo: "5 min" }] }],
+          reverse: [{ padella: true, acciaio: [{ fase: "Crosta, girando ogni 30 secondi", livello: "7", tempo: "2–3 min in tutto" }, { fase: "Burro, aglio e timo, arrosando", livello: "3", tempo: "30 s" }], antiaderente: [{ fase: "Crosta, girando ogni 30 secondi", livello: "6", tempo: "2–3 min in tutto" }, { fase: "Burro, aglio e timo, arrosando", livello: "3", tempo: "30 s" }] }] }],
+        procedimento: [{ sc: "metodo", padella: [
           { casa: "induzione", si: `Scendi a livello 6, metti le bistecche e premile leggermente, così la crosta si forma in modo uniforme. Lasciale senza toccarle per un paio di minuti, finché si staccano da sole, poi girale. ${extraSi}`, no: `Metti le bistecche e premile leggermente, così la crosta si forma in modo uniforme. Lasciale senza toccarle per un paio di minuti, finché si staccano da sole, poi girale. ${extraNo}` }
-        ].concat(burro, [`Controlla con il termometro: ${temp} al cuore. Lascia riposare le bistecche 5 minuti prima di tagliarle.`]) });
-      return [
-        voce("sangue", "Al sangue", "2 min", "2–3 min", [4, 5], "50–52 °C", "Cuoci circa 2 minuti per lato.", "Cuoci circa 2 minuti per lato."),
-        voce("media", "Media", "3–4 min", "3–4 min", [6, 8], "55–58 °C", "Cuoci circa 3–4 minuti per lato.", "Cuoci circa 3–4 minuti per lato."),
-        voce("ben-cotta", "Ben cotta", "5–6 min", "5–6 min", [10, 12], "65 °C o più", "Cuoci circa 5–6 minuti per lato, girandole spesso; quando la crosta è fatta scendi a livello 5, così fuori non si secca.", "Cuoci circa 5–6 minuti per lato, girandole spesso; quando la crosta è fatta abbassa un poco il fuoco, così fuori non si secca.")
+        ].concat(burro, [`Controlla con il termometro: ${temp} al cuore. Lascia riposare le bistecche 5 minuti prima di tagliarle.`]),
+        reverse: [
+          { casa: "induzione", si: { padella: true, acciaio: "Resta a livello 7, metti le bistecche e girale ogni 30 secondi: in 2–3 minuti in tutto fanno la crosta, perché fuori sono già asciutte e dentro già calde. Tienile in piedi con le pinze per 30 secondi anche sul bordo di grasso.", antiaderente: "A livello 6, metti le bistecche e girale ogni 30 secondi: in 2–3 minuti in tutto fanno la crosta. Tienile in piedi con le pinze per 30 secondi anche sul bordo di grasso." }, no: "A fuoco vivace, metti le bistecche e girale ogni 30 secondi: in 2–3 minuti in tutto fanno la crosta, perché fuori sono già asciutte e dentro già calde. Tienile in piedi con le pinze per 30 secondi anche sul bordo di grasso." },
+          { casa: "induzione", si: "Scendi a livello 3, aggiungi il burro, l'aglio schiacciato e il timo e versa il burro sulle bistecche con un cucchiaio per 30 secondi.", no: "Abbassa il fuoco, aggiungi il burro, l'aglio schiacciato e il timo e versa il burro sulle bistecche con un cucchiaio per 30 secondi." },
+          `Al cuore devono essere ${rev.fin}. Non serve il riposo lungo: bastano 2 minuti, poi tagliale e servi.`
+        ] }] });      return [
+        voce("sangue", "Al sangue", "2 min", "2–3 min", [4, 5], "50–52 °C", "Cuoci circa 2 minuti per lato.", "Cuoci circa 2 minuti per lato.", { tira: "46–48 °C", fin: "50–52 °C" }),
+        voce("media-sangue", "Media al sangue", "2–3 min", "2–3 min", [5, 6], "53–55 °C", "Cuoci circa 2 minuti e mezzo per lato.", "Cuoci circa 2 minuti e mezzo per lato.", { tira: "50–51 °C", fin: "54–55 °C" }),
+        voce("media", "Media", "3–4 min", "3–4 min", [6, 8], "55–58 °C", "Cuoci circa 3–4 minuti per lato.", "Cuoci circa 3–4 minuti per lato.", { tira: "53–54 °C", fin: "57–58 °C" }),
+        voce("ben-cotta", "Ben cotta", "5–6 min", "5–6 min", [10, 12], "65 °C o più", "Cuoci circa 5–6 minuti per lato, girandole spesso; quando la crosta è fatta scendi a livello 5, così fuori non si secca.", "Cuoci circa 5–6 minuti per lato, girandole spesso; quando la crosta è fatta abbassa un poco il fuoco, così fuori non si secca.", { tira: "60 °C", fin: "65 °C o più" })
       ];
     })(),
     note: [
       "Durante il riposo la temperatura al cuore sale ancora di qualche grado.",
-      "I tempi sono per bistecche alte 2–2,5 cm: con bistecche più alte allunga la rosolatura e controlla con il termometro."
+      { sc: "metodo", padella: "I tempi sono per bistecche alte 2–2,5 cm: con bistecche più alte allunga la rosolatura e controlla con il termometro.", reverse: null }
     ]
   },
   {
@@ -3156,6 +3198,12 @@ const CONSERVA = {
 };
 function conservaDi(r){ const sc = hasDims(r) ? (r.scelta || {}) : {}; for (const v of Object.values(sc)) if (CONSERVA[r.id + "|" + v]) return CONSERVA[r.id + "|" + v]; return CONSERVA[r.id] || null; }
 const CONS_LAB = [["a", "A temperatura ambiente"], ["f", "In frigo"], ["z", "In freezer"], ["r", "Come riportarla in tavola"]];
+/* testi che dipendono da più scelte insieme: {sc:"chiave", idVoce: valore, altro: valore} oppure {scf: sc => valore}; null toglie la voce */
+function scRes(x, sc){
+  if (Array.isArray(x)) return x.flatMap(y => { const v = scRes(y, sc); return v == null ? [] : (y && typeof y === "object" && (y.sc || y.scf) && Array.isArray(v)) ? v : [v]; });
+  if (x && typeof x === "object"){ if (x.scf) return scRes(x.scf(sc), sc); if (x.sc) return scRes(x[sc[x.sc]] !== undefined ? x[sc[x.sc]] : x.altro, sc); }
+  return x;
+}
 function applyCond(r, sc){
   if (!hasDims(r)) return;
   if (!r._base) r._base = { gruppi: r.gruppi.slice(), fonte: r.fonte, proc: r.procedimento.slice(), note: (r.noteFisse || r.note || []).slice(), fasi: r.fasi.map(f => ({ ...f })), strumenti: (r.strumenti || []).slice(), energia: (r.energia || []).slice(), passi: r.piastra ? r.piastra.passi.slice() : null, attenzioni: r.piastra ? (r.piastra.attenzioni || []).slice() : null };
@@ -3173,6 +3221,7 @@ function applyCond(r, sc){
   r.strumenti = B.strumenti.concat(cat("strumenti"));
   r.energia = B.energia.concat(cat("energia"));
   if (r.piastra){ r.piastra.passi = cat("passiPrima").concat(B.passi, cat("passi")); r.piastra.attenzioni = B.attenzioni.concat(cat("attenzioni")); }
+  if (r.scDip){ r.procedimento = scRes(r.procedimento, sc); r.note = scRes(r.note, sc); r.fasi = scRes(r.fasi, sc); r.strumenti = scRes(r.strumenti, sc); r.energia = scRes(r.energia, sc); if (r.piastra){ r.piastra.passi = scRes(r.piastra.passi, sc); r.piastra.attenzioni = scRes(r.piastra.attenzioni, sc); } if (r.cotturaSc) r.cottura = scRes(r.cotturaSc, sc); }
   const nj = its.find(i => i.ninja); if (r.ninja && nj) r.ninja.passi = nj.ninja;
   // dosi della macchina: ogni ingrediente con t:[…] prende la dose della quantità scelta (voce con k = indice)
   const qi = DIMS(r).findIndex(d => d.key === "q");
@@ -5191,6 +5240,7 @@ function caricoFase(r, nome, insieme){
   if (/preriscald/.test(n)) return { kw: cucina() === "andreina" ? 2.85 : /rapido/.test(n) ? 3 : 2.8, forno: true, pre: true };
   if (/raffredd|fuori dal frigo|in frigo|riposo|marinatura|lievitaz|puntata|appretto|ammollo/.test(n)) return { kw: 0, forno: false };
   if (tipo === "forno" && /cottura|in forno|forno/.test(n)) return { kw: 1.2, forno: true };
+  if (/in forno/.test(n)) return { kw: 1, forno: true };
   if (tipo !== "fornelli") return { kw: 0, forno: false };
   if (/stracott|cottura lenta|brasatura|sobboll|bollore leggero|stufat|caramell/.test(n)) return { kw: 0.4, forno: false };
   if (/bollore/.test(n)) return { kw: 2.3, forno: false };
