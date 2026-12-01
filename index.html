@@ -3645,13 +3645,13 @@ function renderRecipe(r){
       <a class="sub" href="#impostazioni">Prezzo usato: ${prezzo().toLocaleString("it-IT", { minimumFractionDigits: 2, maximumFractionDigits: 3 })} €/kWh (cambialo)</a></div>`; })() : ""}
   </div>
 
+  ${mostraNutr() ? nutrBox(r, f, "nutr-pc") : ""}
   ${showPiastra(r) ? `<details class="induzione ind-pc"><summary><span class="ninja-chip ind-chip">Induzione</span> Sul tuo piano a induzione</summary>
     <ul class="fasi" style="columns:1">${VL(r.piastra.passi).map(p => `<li><span>${esc(p.fase)}</span><b>${/^\d/.test(p.livello) ? "livello " : ""}${esc(p.livello)} · ${esc(p.tempo)}</b></li>`).join("")}</ul>
     ${r.piastra.zona ? `<p class="tip">Zona: ${esc(r.piastra.zona)}</p>` : ""}
     <p style="margin:10px 0 0"><b>Attenzioni</b></p><ul>${VL(r.piastra.attenzioni).map(a => `<li>${esc(a)}</li>`).join("")}</ul>
     <div class="diff"><b>Rispetto a un fornello normale</b><br>${esc(V(r.piastra.differenza))}</div>
     <a class="tip" href="#elettrodomestici" data-goto="piastra">Il tuo piano a induzione: livelli, pregi e difetti</a></details>` : ""}
-  ${mostraNutr() ? nutrBox(r, f, "nutr-pc") : ""}
   ${r.ninja && showNinja() ? (r.ninja.ok ? `<details class="ninja ok"><summary><span class="ninja-chip">Ninja</span> Si può fare nel Ninja Foodi SP101EU</summary>
     <div class="ninja-grid"><div><span class="lab">Funzione</span><b>${esc(r.ninja.funzione)}</b></div><div><span class="lab">Temperatura</span><b>${esc(r.ninja.temp)}</b></div><div><span class="lab">Tempo</span><b>${esc(r.ninja.tempo)}</b></div></div>
     <p><span class="lab">Contenitore</span> ${esc(r.ninja.contenitore)}</p>
@@ -3716,13 +3716,13 @@ function renderRecipe(r){
           </li>`).join("")}
         </ul>${g.totale ? `<div class="total">Peso totale ${esc((g.condNome || g.nome).toLowerCase())}: <span class="qty"><input type="text" inputmode="decimal" id="tot-${gi}" data-base="${groupTotal(g, 1)}" value="${fmt(groupTotal(g, f))}" aria-label="Peso totale ${esc(g.nome)}"><span class="u">g</span></span></div>` : ""}</div>`).join("")}
     </div>
-    ${showPiastra(r) ? `<details class="induzione ind-tel"><summary><span class="ninja-chip ind-chip">Induzione</span> Sul tuo piano a induzione</summary>
+    ${mostraNutr() ? nutrBox(r, f, "nutr-tel") : ""}
+  ${showPiastra(r) ? `<details class="induzione ind-tel"><summary><span class="ninja-chip ind-chip">Induzione</span> Sul tuo piano a induzione</summary>
     <ul class="fasi" style="columns:1">${VL(r.piastra.passi).map(p => `<li><span>${esc(p.fase)}</span><b>${/^\d/.test(p.livello) ? "livello " : ""}${esc(p.livello)} · ${esc(p.tempo)}</b></li>`).join("")}</ul>
     ${r.piastra.zona ? `<p class="tip">Zona: ${esc(r.piastra.zona)}</p>` : ""}
     <p style="margin:10px 0 0"><b>Attenzioni</b></p><ul>${VL(r.piastra.attenzioni).map(a => `<li>${esc(a)}</li>`).join("")}</ul>
     <div class="diff"><b>Rispetto a un fornello normale</b><br>${esc(V(r.piastra.differenza))}</div>
     <a class="tip" href="#elettrodomestici" data-goto="piastra">Il tuo piano a induzione: livelli, pregi e difetti</a></details>` : ""}
-    ${mostraNutr() ? nutrBox(r, f, "nutr-tel") : ""}
     <div>
       <div class="panel">
         <h2 style="font-size:20px;margin-bottom:14px">Procedimento</h2>
