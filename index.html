@@ -306,6 +306,16 @@ a{color:inherit}
 .induzione .diff{background:var(--tomato-soft);border-left:4px solid var(--tomato);border-radius:0 10px 10px 0;padding:10px 12px;margin-top:10px}
 .induzione .diff b{color:var(--tomato)}
 .ninja-chip.ind-chip{background:var(--accent);color:var(--accent-ink)}
+.ninja-chip.nutr-chip{background:var(--green,#4f7a2e);color:#fff}
+.nutr-t{border-collapse:collapse;width:100%;max-width:520px;font-size:14.5px}
+.nutr-t th,.nutr-t td{padding:4px 8px;border-bottom:1px solid var(--line,#e5e0d5);text-align:right}
+.nutr-t th:first-child,.nutr-t td:first-child{text-align:left}
+.nutr-t tr.sub td:first-child{padding-left:22px;color:var(--muted,#777)}
+.nutr-t td:not(:first-child){white-space:nowrap}
+.nutr .nf-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.nutr .nf-row .qty{display:inline-flex;margin:0}
+.nutr-t th{font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted,#777)}
+@media (max-width:859px){.nutr-pc{display:none}} @media (min-width:860px){.nutr-tel{display:none}}
+.dish .nutr-l{color:var(--muted,#777)}
 .knob li{align-items:flex-start}
 .scatti{flex:0 0 30px;height:30px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:800;font-size:14px;font-variant-numeric:tabular-nums}
 .knob li > span:nth-child(2){flex:1}
@@ -2178,7 +2188,7 @@ const RICETTE = [
       { id: "milanese", nome: "Alla milanese (pangrattato)", titolo: "Costoletta alla milanese", fonte: BATTISTI("https://www.instagram.com/p/DE5YY9TsYIA/"),
         ingredienti: [
           { nome: "Pangrattato", qta: 150, u: "g", k: ["Pangrattato"] },
-          { nome: "Burro chiarificato", qta: 200, u: "g", k: ["Burro chiarificato"] },
+          { nome: "Burro chiarificato", qta: 200, u: "g", k: ["Burro chiarificato"], assorbe: 0.2 },
           { nome: "Salvia", qta: 6, u: "foglie", k: ["Salvia"] }
         ],
         procedimento: [
@@ -2205,8 +2215,8 @@ const RICETTE = [
           { nome: "Mollica di pane casereccio", nota: "fresca", qta: 120, u: "g", k: ["Pane"] },
           { nome: "Grissini", qta: 40, u: "g", k: ["Grissini"] },
           { nome: "Salvia", nota: "per la panatura", qta: 6, u: "foglie", k: ["Salvia"] },
-          { nome: "Olio di semi di arachide", qta: 100, u: "g", k: ["Olio di semi"] },
-          { nome: "Burro chiarificato", qta: 100, u: "g", k: ["Burro chiarificato"] },
+          { nome: "Olio di semi di arachide", qta: 100, u: "g", k: ["Olio di semi"], assorbe: 0.2 },
+          { nome: "Burro chiarificato", qta: 100, u: "g", k: ["Burro chiarificato"], assorbe: 0.2 },
           { nome: "Salvia", qta: 10, u: "foglie", k: ["Salvia"] }
         ],
         procedimento: [
@@ -2831,7 +2841,7 @@ const RICETTE = [
     ]
   },
   {
-    id: "granola", img: "granola",
+    id: "granola", nutr100: true, img: "granola",
     titolo: "Granola",
     sezione: "Dolci", sottosezione: "Colazione",
     porzioni: 1, unitaPorzioni: ["teglia","teglie"],
@@ -3220,6 +3230,124 @@ function norm(s){ return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""
 function porzLabel(r, n){ return r.unitaPorzioni[Math.abs(n - 1) < 1e-9 ? 0 : 1]; }
 function dur(m){ if (!m) return "0 min"; const h = Math.floor(m / 60), mm = m % 60; return h ? `${h} h${mm ? " " + mm + " min" : ""}` : `${mm} min`; }
 function acciaio(){ try { return localStorage.getItem("ricettario-padelle") !== "antiaderente"; } catch (e){ return true; } }
+/* ---------- Valori nutrizionali: stime dalle tabelle CREA e USDA, per 100 g di ingrediente crudo ---------- */
+// [kcal, grassi, di cui saturi, carboidrati, di cui zuccheri, fibre, proteine, sale]
+const NUTR = {
+  "Farina 00": [340, 0.7, 0.1, 72, 1.7, 2.2, 11, 0], "Farina 0": [340, 1, 0.2, 70, 1.7, 2.9, 12, 0], "Farina 00 W350": [345, 1.2, 0.2, 69, 1.5, 2.5, 13, 0],
+  "Manitoba": [350, 1.5, 0.3, 68, 1.5, 3, 14, 0], "Farina integrale": [330, 2, 0.3, 62, 2, 9, 13, 0], "Semola rimacinata": [345, 1.5, 0.3, 70, 3, 3.5, 12, 0],
+  "Farina di grano saraceno": [340, 3, 0.6, 70, 2, 7, 12, 0], "Farina di mais": [360, 2.5, 0.4, 77, 0.6, 4, 8, 0], "Amido di riso": [380, 0, 0, 91, 0, 0.5, 0.5, 0],
+  "Fiocchi d'avena": [370, 7, 1.2, 60, 1, 10, 13, 0], "Quinoa": [370, 6, 0.7, 64, 0, 7, 14, 0], "Riso": [350, 0.6, 0.2, 79, 0.1, 1, 7, 0],
+  "Spaghetti": [355, 1.5, 0.3, 71, 3, 3, 13, 0], "Pasta fresca all'uovo": [280, 3, 1, 52, 1, 2, 11, 0.1], "Pane": [270, 1.5, 0.3, 54, 2, 3, 9, 1.2],
+  "Pangrattato": [370, 5, 1, 70, 4, 4, 12, 1.2], "Focaccia": [300, 10, 1.5, 45, 2, 2, 8, 1.5], "Grissini": [410, 10, 1.5, 68, 3, 3.5, 12, 2],
+  "Burro": [740, 82, 52, 0.6, 0.6, 0, 0.7, 0.02], "Burro chiarificato": [880, 99.5, 63, 0, 0, 0, 0.3, 0], "Olio extravergine": [899, 99.9, 14, 0, 0, 0, 0, 0], "Olio di semi": [899, 99.9, 11, 0, 0, 0, 0, 0],
+  "Latte": [64, 3.6, 2.3, 4.8, 4.8, 0, 3.3, 0.1], "Latte intero": [64, 3.6, 2.3, 4.8, 4.8, 0, 3.3, 0.1], "Latte vegetale": [40, 1.9, 0.3, 1.5, 0.5, 0.6, 3.5, 0.1], "Yogurt bianco": [66, 3.5, 2.2, 4.5, 4.5, 0, 3.8, 0.1],
+  "Uova": [143, 9.5, 3, 0.7, 0.4, 0, 12.6, 0.35], "Parmigiano": [390, 28, 18, 0, 0, 0, 33, 1.6], "Grana": [390, 28, 18, 0, 0, 0, 33, 1.5], "Pecorino": [390, 32, 20, 0, 0, 0, 26, 4.5], "Pecorino romano": [390, 32, 20, 0, 0, 0, 26, 4.5],
+  "Fior di latte": [250, 19, 13, 1, 1, 0, 18, 0.5], "Provola affumicata": [320, 25, 16, 1, 1, 0, 25, 1.6], "Groviera": [390, 30, 18, 0.4, 0.4, 0, 29, 0.8],
+  "Guanciale": [650, 69, 25, 0, 0, 0, 7, 3], "Pancetta fresca": [450, 45, 17, 0, 0, 0, 13, 1.5], "Macinato di maiale": [260, 21, 8, 0, 0, 0, 17, 0.15], "Macinato di manzo": [220, 15, 6, 0, 0, 0, 20, 0.15],
+  "Manzo": [140, 5, 2, 0, 0, 0, 21, 0.15], "Bistecca": [170, 8, 3.3, 0, 0, 0, 22, 0.15], "Fassona": [120, 3, 1.2, 0, 0, 0, 22, 0.15], "Scottona": [150, 6, 2.5, 0, 0, 0, 22, 0.15],
+  "Vitello": [110, 2.7, 1, 0, 0, 0, 21, 0.2], "Lonza di maiale": [150, 6, 2.2, 0, 0, 0, 22, 0.15], "Pollo": [200, 13, 3.8, 0, 0, 0, 18, 0.2],
+  "Aceto balsamico": [88, 0, 0, 17, 15, 0, 0.5, 0.05], "Aceto di mele": [20, 0, 0, 0.6, 0.4, 0, 0, 0], "Aceto di vino": [20, 0, 0, 0.6, 0.4, 0, 0, 0],
+  "Aglio": [140, 0.5, 0.1, 30, 1, 2, 6, 0], "Aglio orsino": [30, 0.4, 0, 3, 1, 2, 2, 0],
+  "Albicocche": [48, 0.4, 0, 11, 9, 2, 1.4, 0], "Banane": [89, 0.3, 0.1, 23, 12, 2.6, 1.1, 0], "Fragole": [32, 0.3, 0, 7.7, 4.9, 2, 0.7, 0], "Kiwi": [61, 0.5, 0, 15, 9, 3, 1.1, 0],
+  "Mele": [52, 0.2, 0, 14, 10, 2.4, 0.3, 0], "Pere": [57, 0.1, 0, 15, 10, 3, 0.4, 0], "Pesche": [39, 0.3, 0, 10, 8, 1.5, 0.9, 0], "Datteri": [280, 0.4, 0, 75, 63, 8, 2.5, 0],
+  "Anacardi": [590, 46, 8, 30, 6, 3, 18, 0], "Mandorle": [600, 52, 4, 9, 4, 12, 22, 0], "Nocciole": [650, 61, 4.5, 9, 4, 10, 15, 0], "Noci di macadamia": [720, 76, 12, 14, 4.6, 8.6, 8, 0],
+  "Pistacchi": [590, 46, 5.6, 28, 8, 10, 20, 0], "Cocco rapé": [660, 64, 57, 24, 7, 16, 6.9, 0.04], "Semi di soia": [400, 20, 3, 30, 7, 9, 36, 0], "Semi di senape": [508, 36, 2, 28, 7, 12, 26, 0],
+  "Aroma di limone": [0, 0, 0, 0, 0, 0, 0, 0], "Estratto di vaniglia": [290, 0, 0, 13, 13, 0, 0, 0], "Vaniglia": [0, 0, 0, 0, 0, 0, 0, 0],
+  "Asparagi": [20, 0.1, 0, 3.9, 1.9, 2.1, 2.2, 0], "Broccoletti": [28, 0.3, 0, 3, 1, 3, 3, 0], "Broccoli": [34, 0.4, 0, 7, 1.7, 2.6, 2.8, 0], "Broccolo": [34, 0.4, 0, 7, 1.7, 2.6, 2.8, 0],
+  "Carota": [41, 0.2, 0, 10, 4.7, 2.8, 0.9, 0.15], "Carote": [41, 0.2, 0, 10, 4.7, 2.8, 0.9, 0.15], "Cipolla": [40, 0.1, 0, 9, 4.2, 1.7, 1.1, 0], "Fagiolini": [31, 0.2, 0, 7, 3.3, 2.7, 1.8, 0],
+  "Patate": [77, 0.1, 0, 17, 0.8, 2.2, 2, 0], "Peperoni": [26, 0.3, 0, 6, 4, 2, 1, 0], "Piselli": [77, 0.4, 0, 14, 5, 5, 5, 0.1], "Pomodori": [18, 0.2, 0, 3.9, 2.6, 1.2, 0.9, 0],
+  "Pomodori perini": [18, 0.2, 0, 3.9, 2.6, 1.2, 0.9, 0], "Pomodorini": [20, 0.2, 0, 4, 3, 1.3, 1, 0], "Passata di pomodoro": [30, 0.2, 0, 5, 4, 1.5, 1.3, 0.1], "Concentrato di pomodoro": [82, 0.5, 0.1, 19, 12, 4, 4.3, 0.15],
+  "Porro": [31, 0.3, 0, 7, 3.9, 1.8, 1.5, 0], "Sedano": [16, 0.2, 0, 3, 1.3, 1.6, 0.7, 0.2], "Spinaci": [23, 0.4, 0, 3.6, 0.4, 2.2, 2.9, 0.2], "Zucchine": [17, 0.3, 0, 3.1, 2.5, 1, 1.2, 0],
+  "Rucola": [25, 0.7, 0, 3.7, 2, 1.6, 2.6, 0], "Funghi secchi": [280, 3, 0.5, 30, 10, 20, 30, 0.05], "Olive": [145, 15, 2, 4, 0, 3, 1, 3], "Capperi": [23, 0.9, 0, 5, 0.4, 3, 2.4, 2],
+  "Basilico": [23, 0.6, 0, 2.7, 0.3, 1.6, 3.2, 0], "Menta": [44, 0.7, 0.2, 8, 0, 7, 3.3, 0], "Alloro": [0, 0, 0, 0, 0, 0, 0, 0], "Origano": [265, 4, 1.5, 69, 4, 42, 9, 0],
+  "Prezzemolo": [36, 0.8, 0.1, 6, 0.9, 3.3, 3, 0.1], "Rosmarino": [0, 0, 0, 0, 0, 0, 0, 0], "Salvia": [120, 4, 2, 20, 1, 15, 4, 0], "Timo": [0, 0, 0, 0, 0, 0, 0, 0],
+  "Cannella": [247, 1.2, 0.3, 81, 2, 53, 4, 0], "Noce moscata": [525, 36, 26, 49, 3, 21, 6, 0], "Paprika": [282, 13, 2, 54, 10, 35, 14, 0.2], "Pepe nero": [251, 3.3, 1.4, 64, 0.6, 25, 10, 0],
+  "Peperoncino": [40, 0.4, 0, 9, 5, 1.5, 1.9, 0], "Cacao amaro": [360, 20, 12, 12, 0.5, 33, 20, 0.05], "Cioccolato": [545, 33, 20, 50, 45, 7, 6, 0], "Cioccolato in polvere": [380, 3, 1.8, 80, 75, 5, 5, 0.2],
+  "Bicarbonato": [0, 0, 0, 0, 0, 0, 0, 68], "Lievito per dolci": [100, 0, 0, 25, 0, 0, 0, 17], "Lievito di birra": [100, 0.4, 0.1, 11, 0, 7, 12, 0.05],
+  "Brodo": [5, 0.2, 0.1, 0.3, 0.2, 0, 0.5, 0.8], "Brodo vegetale": [5, 0, 0, 1, 0.5, 0, 0.2, 0],
+  "Marmellata": [250, 0, 0, 62, 58, 1, 0.4, 0], "Miele": [304, 0, 0, 81, 80, 0, 0.4, 0], "Sciroppo d'acero": [260, 0.1, 0, 67, 60, 0, 0, 0],
+  "Zucchero": [400, 0, 0, 100, 100, 0, 0, 0], "Zucchero a velo": [400, 0, 0, 100, 100, 0, 0, 0], "Zucchero di canna": [390, 0, 0, 98, 97, 0, 0, 0],
+  // vino e marsala in cottura: l'alcol evapora quasi tutto, restano gli zuccheri
+  "Marsala": [50, 0, 0, 12, 12, 0, 0, 0], "Vino bianco": [5, 0, 0, 0.6, 0.6, 0, 0, 0], "Vino rosso": [5, 0, 0, 0.6, 0.6, 0, 0, 0],
+  "Limone": [30, 0.2, 0, 6, 2.5, 2, 0.6, 0]
+};
+const NUTR_UOVO = { tuorlo: [322, 27, 9.5, 3.6, 0.6, 0, 16, 0.12], albume: [52, 0.2, 0, 0.7, 0.7, 0, 11, 0.42] };
+const NUTR_SALE = [0, 0, 0, 0, 0, 0, 0, 100];
+// ingredienti senza chiave: il sale che resta nel piatto conta, l'acqua e il sale dell'acqua di cottura no
+function nutrDati(i){
+  if (i.k && i.k.length){
+    if (i.k[0] === "Uova") return /^tuorl/i.test(i.nome) ? NUTR_UOVO.tuorlo : /^album/i.test(i.nome) ? NUTR_UOVO.albume : NUTR.Uova;
+    if (i.k[0] === "Latte vegetale" && /acqua/i.test(i.nome)) return null;
+    return NUTR[i.k[0]] || "manca";
+  }
+  if (/^sale/i.test(i.nome) && !/grosso|patate|lessar|acqua/i.test(i.nome + " " + (i.nota || ""))) return /pepe/i.test(i.nome) ? null : NUTR_SALE;
+  return null;
+}
+// peso in grammi di una quantità
+function nutrGrammi(i, q){
+  if (i.u === "g" || i.u === "ml") return q;
+  const k = i.k && i.k[0];
+  if (i.u === "spicchi") return q * 4;
+  if (i.u === "foglie") return q * (k === "Salvia" ? 1 : k === "Alloro" ? 0.2 : 0.5);
+  if (i.u === "rametti") return q * (k === "Prezzemolo" ? 4 : 1);
+  if (i.u === "fiala") return q * 2;
+  if (i.u === ""){
+    if (k === "Uova") return q * (/^tuorl/i.test(i.nome) ? 18 : /^album/i.test(i.nome) ? 33 : /70 g/.test(i.nome) ? 62 : 52);
+    return q * ({ Carota: 80, Carote: 80, Cipolla: 120, Sedano: 40, Peperoncino: 3, Limone: 5, Vaniglia: 3 }[k] || 0) || null;
+  }
+  return null;
+}
+const NUTR_RIGHE = [["Energia", 0, "kcal"], ["Grassi", 1, "g"], ["di cui saturi", 2, "g", true], ["Carboidrati", 3, "g"], ["di cui zuccheri", 4, "g", true], ["Fibre", 5, "g"], ["Proteine", 6, "g"], ["Sale", 7, "g"]];
+// somma degli ingredienti di adesso (scelte, dosi, preparazioni dentro il piatto); pronti = preparazioni già fatte, che però si mangiano lo stesso
+function nutrCalc(r, f){
+  const tot = [0, 0, 0, 0, 0, 0, 0, 0], qb = new Set(), manca = new Set(); let peso = 0;
+  const add = (i, ff) => {
+    if (i.sub){ const sr = RICETTE.find(x => x.id === i.sub.id); if (sr && i.qta != null){ allIng(sr).forEach(j => add(j, ff * i.qta / i.sub.resa)); return; } }
+    const d = nutrDati(i);
+    if (!d){ if (i.qta != null && (i.u === "g" || i.u === "ml") && !/pasta|lessar|gnocchi|patate|uova/i.test(i.nome)) peso += i.qta * ff; return; }
+    if (i.qta == null){ if (d !== "manca" && d[0] > 0) qb.add(i.nome.split(/[,(]/)[0].trim()); return; }
+    const g = nutrGrammi(i, i.qta * ff); if (g == null){ manca.add(i.nome); return; }
+    if (d === "manca"){ manca.add(i.nome); return; }
+    const a = g * (i.assorbe || 1) / 100;
+    d.forEach((v, j) => tot[j] += v * a); peso += g;
+  };
+  allIng(r).forEach(i => add(i, f));
+  return { tot, peso, qb: [...qb], manca: [...manca] };
+}
+function mostraNutr(){ try { return localStorage.getItem("ricettario-nutr") !== "no"; } catch (e){ return true; } }
+function setNutr(v){ try { localStorage.setItem("ricettario-nutr", v ? "si" : "no"); } catch (e) {} }
+function nutrFmt(v, u){ return u === "kcal" ? Math.round(v).toLocaleString("it-IT") : v >= 10 ? Math.round(v).toLocaleString("it-IT") : (Math.round(v * 10) / 10).toLocaleString("it-IT"); }
+// come dividere il totale: a persona, a pezzo, a fetta o ogni 100 g
+function nutrParte(r, f, n){
+  const u = r.unitaPorzioni[0];
+  if (perPersone(r)) return { div: r.porzioni * f, lab: "A persona" };
+  if (r.nutr100) return { div: n.peso / 100, lab: "Ogni 100 g" };
+  if (u === "toast" || u === "uovo") return { div: r.porzioni * f, lab: "A " + u };
+  if (["teglia", "stampo", "pagnotta"].includes(u)){ const pezzi = r.cont ? tgState(r).n : r.porzioni * f, fette = nutrFette(r); return { div: pezzi * fette, lab: "A fetta", fette, pezzi, u }; }
+  return { div: n.peso / 100, lab: /ml|giro/.test(u) ? "Ogni 100 ml" : "Ogni 100 g" };
+}
+function nutrFette(r){ return (state.nfette && state.nfette[r.id]) || (r.unitaPorzioni[0] === "teglia" ? 8 : 10); }
+function nutrBox(r, f, cls){
+  const n = nutrCalc(r, f), p = nutrParte(r, f, n), div = p.div > 0 ? p.div : 1;
+  const esclusi = [...n.qb.map(x => x + " (q.b.)"), ...n.manca];
+  return `<details class="induzione nutr ${cls}" ${state.nutrOpen ? "open" : ""}><summary><span class="ninja-chip nutr-chip">Nutrizione</span> Valori nutrizionali</summary>
+    ${p.fette ? `<p class="tip nf-row" style="margin:0 0 8px">Ogni ${p.u} divisa in <span class="qty"><input class="nfette" inputmode="numeric" value="${p.fette}" aria-label="Fette per ${p.u}" style="width:44px"></span> fette${p.pezzi > 1 ? `, ${fmt(p.pezzi)} ${p.u === "teglia" ? "teglie" : p.u === "stampo" ? "stampi" : "pagnotte"} in tutto` : ""}</p>` : ""}
+    <table class="nutr-t"><thead><tr><th></th><th>${p.lab}</th><th>Tutta la ricetta</th></tr></thead><tbody>
+    ${NUTR_RIGHE.map(([l, j, u, sub]) => `<tr class="${sub ? "sub" : ""}"><td>${l}</td><td>${nutrFmt(n.tot[j] / div, u)} ${u}</td><td>${nutrFmt(n.tot[j], u)} ${u}</td></tr>`).join("")}
+    </tbody></table>
+    <p class="tip" style="margin:8px 0 0">Stime dalle tabelle CREA e USDA sugli ingredienti crudi, con le dosi e le scelte di adesso. Non tengono conto dell'acqua che evapora in cottura né del sale dell'acqua della pasta${esclusi.length ? `. Non conteggiati: ${esc(esclusi.join(", "))}` : ""}.</p></details>`;
+}
+function nutrBind(r){
+  app.querySelectorAll("details.nutr").forEach(d => d.addEventListener("toggle", () => { state.nutrOpen = d.open; }));
+  app.querySelectorAll("input.nfette").forEach(el => {
+    el.addEventListener("change", () => { const v = parseNum(el.value); if (v && v >= 1){ if (!state.nfette) state.nfette = {}; state.nfette[r.id] = Math.round(v); } const y = scrollY; renderRecipe(r); scrollTo(0, y); });
+    el.addEventListener("keydown", e => { if (e.key === "Enter"){ e.preventDefault(); el.blur(); } });
+    el.addEventListener("focus", () => el.select());
+  });
+}
+// in un menù: a testa, dividendo il piatto tra le persone che lo mangiano
+function nutrPiatto(m, r){ return conDish(m, r, f => { const n = nutrCalc(r, f); if (perPersone(r)){ const pers = r.porzioni * f; return { tot: n.tot, lab: "A testa", testa: n.tot.map(v => v / pers) }; } const p = nutrParte(r, f, n), d = p.div > 0 ? p.div : 1; return { tot: n.tot, lab: p.lab, testa: n.tot.map(v => v / d) }; }); }
+function nutrBreve(v){ return `${nutrFmt(v[0], "kcal")} kcal · proteine ${nutrFmt(v[6], "g")} g · carboidrati ${nutrFmt(v[3], "g")} g · grassi ${nutrFmt(v[1], "g")} g`; }
 function mostraConsumi(){ try { return localStorage.getItem("ricettario-consumi") !== "no"; } catch (e){ return true; } }
 function setConsumi(v){ try { localStorage.setItem("ricettario-consumi", v ? "si" : "no"); } catch (e) {} }
 function setPadelle(v){ try { localStorage.setItem("ricettario-padelle", v ? "acciaio" : "antiaderente"); } catch (e) {} }
@@ -3523,6 +3651,7 @@ function renderRecipe(r){
     <p style="margin:10px 0 0"><b>Attenzioni</b></p><ul>${VL(r.piastra.attenzioni).map(a => `<li>${esc(a)}</li>`).join("")}</ul>
     <div class="diff"><b>Rispetto a un fornello normale</b><br>${esc(V(r.piastra.differenza))}</div>
     <a class="tip" href="#elettrodomestici" data-goto="piastra">Il tuo piano a induzione: livelli, pregi e difetti</a></details>` : ""}
+  ${mostraNutr() ? nutrBox(r, f, "nutr-pc") : ""}
   ${r.ninja && showNinja() ? (r.ninja.ok ? `<details class="ninja ok"><summary><span class="ninja-chip">Ninja</span> Si può fare nel Ninja Foodi SP101EU</summary>
     <div class="ninja-grid"><div><span class="lab">Funzione</span><b>${esc(r.ninja.funzione)}</b></div><div><span class="lab">Temperatura</span><b>${esc(r.ninja.temp)}</b></div><div><span class="lab">Tempo</span><b>${esc(r.ninja.tempo)}</b></div></div>
     <p><span class="lab">Contenitore</span> ${esc(r.ninja.contenitore)}</p>
@@ -3593,6 +3722,7 @@ function renderRecipe(r){
     <p style="margin:10px 0 0"><b>Attenzioni</b></p><ul>${VL(r.piastra.attenzioni).map(a => `<li>${esc(a)}</li>`).join("")}</ul>
     <div class="diff"><b>Rispetto a un fornello normale</b><br>${esc(V(r.piastra.differenza))}</div>
     <a class="tip" href="#elettrodomestici" data-goto="piastra">Il tuo piano a induzione: livelli, pregi e difetti</a></details>` : ""}
+    ${mostraNutr() ? nutrBox(r, f, "nutr-tel") : ""}
     <div>
       <div class="panel">
         <h2 style="font-size:20px;margin-bottom:14px">Procedimento</h2>
@@ -3648,6 +3778,7 @@ function renderRecipe(r){
   document.getElementById("plus").onclick = () => { const p = Math.round((porz + step) / step) * step; setF(p / r.porzioni); };
   app.querySelectorAll("[data-x]").forEach(b => b.onclick = () => setF(parseFloat(b.dataset.x)));
   renderRecipeVotoBind(r);
+  nutrBind(r);
   app.querySelectorAll("select.cond-sel[data-dim]").forEach(cs => cs.onchange = () => { const y = scrollY; if (mc) setDish(mc, r, { sc: { ...dishSc(mc, r), [cs.dataset.dim]: cs.value } }); else setCond(r, { ...r.scelta, [cs.dataset.dim]: cs.value }); renderRecipe(r); scrollTo(0, y); });
   const reset = document.getElementById("reset"); if (reset) reset.onclick = () => setF(1);
   app.querySelectorAll(".qty input").forEach(inp => {
@@ -3756,6 +3887,7 @@ function writeRecipe(P, r, f){
   P.para("STRUMENTI", 7.5, "bold", C.green); P.para(VL(r.strumenti).join(" · "), 9, "normal", C.ink, 3, 1.35);
   if (r.energia && mostraConsumi()){ const alt = r.energia.filter(x => x.alt && (x.app !== "ninja" || showNinja())); if (alt.length) P.para(alt.map(x => `Nel ${appNome(x.app)}: ${kwhTxt(x.kwh[0], x.kwh[1])} kWh, ${costoTxt(x.kwh[0], x.kwh[1])}`).join("; "), 8.5, "italic", C.grey, 3); }
   P.y += 2;
+  if (mostraNutr()){ const n = nutrCalc(r, f), pp = nutrParte(r, f, n), dv = pp.div > 0 ? pp.div : 1; P.para("VALORI NUTRIZIONALI (STIMA)", 7.5, "bold", C.green); P.para(`${pp.lab}${pp.fette ? ` (${pp.fette} fette per ${pp.u})` : ""}: ` + NUTR_RIGHE.map(([l, j, u]) => `${l.toLowerCase()} ${nutrFmt(n.tot[j] / dv, u)} ${u}`).join(" · "), 9, "normal", C.ink, 3, 1.35); P.para(`Tutta la ricetta: ${nutrFmt(n.tot[0], "kcal")} kcal`, 8.5, "italic", C.grey, 3); P.y += 2; }
   if (r.verificare && r.verificare.length){ P.para("Da verificare", 11, "bold", C.red); r.verificare.forEach(v => P.para("- " + v, 9, "normal", C.red, 2)); P.y += 3; }
 
   P.h2("Ingredienti");
@@ -4141,9 +4273,12 @@ function writeMenu(P, m, opt = { modo: "tutto" }){
     P.need(14); doc.setFont("helvetica", "bold"); doc.setFontSize(8); doc.setTextColor(...C.gold); doc.text(sz.toUpperCase(), P.M, P.y, { charSpace: 0.6 }); P.y += 5.5;
     items.forEach(r => conDish(m, r, () => {
       { const pn = piattoNome(r); P.para(pn.titolo + (pn.sotto ? ` - ${pn.sotto}` : ""), 11.5, "bold", C.ink, 2, 1.3); }
-      P.para(`${dishDose(m, r)} · ${durR(r)} · ${cot(r).dettaglio}`, 9, "normal", C.grey, 2, 1.35); P.y += 2;
+      P.para(`${dishDose(m, r)} · ${durR(r)} · ${cot(r).dettaglio}`, 9, "normal", C.grey, 2, 1.35);
+      if (mostraNutr() && m.nutr){ const n = nutrPiatto(m, r); P.para(`${n.lab}: ${nutrBreve(n.testa)}`, 8.5, "italic", C.green, 2, 1.35); }
+      P.y += 2;
     }));
   }
+  if (mostraNutr() && m.nutr && rs.length){ const t = [0, 0, 0, 0, 0, 0, 0, 0]; rs.forEach(r => nutrPiatto(m, r).testa.forEach((v, j) => t[j] += v)); P.para(`Tutto il menù, a testa: ${nutrBreve(t)} · zuccheri ${nutrFmt(t[4], "g")} g · saturi ${nutrFmt(t[2], "g")} g · fibre ${nutrFmt(t[5], "g")} g · sale ${nutrFmt(t[7], "g")} g (una fetta a testa di dolci, pane e pizze). Stime dalle tabelle CREA e USDA sugli ingredienti crudi.`, 9, "bold", C.green, 0, 1.35); P.y += 2; }
   if (PL.righe.length){
     P.h2(modo === "alcune" ? "Piano di lavoro dei piatti insieme" : "Piano di lavoro");
     P.para(`Una persona in cucina: mentre qualcosa lievita, riposa o cuoce da solo, lavori sugli altri piatti. Orari da quando inizi.${modo === "alcune" ? " Insieme: " + menuRecipes(m).filter(r => insieme.has(r.id)).map(r => conDish(m, r, () => piattoNome(r).titolo)).join(", ") + "." : ""}`, 8.5, "italic", C.grey);
@@ -4700,6 +4835,7 @@ function renderImpostazioni(){
     ${federico() ? `    <label class="ck"><input type="checkbox" id="set-forno" ${flagOn("ricettario-fornocasa") ? "checked" : ""}><span><b>Uso il mio forno di casa</b> (${persona() === "andreina" ? "IKEA MATTRADITION" : "IKEA, tipo FXJM6"})<br><span class="tip">Con la spunta ricette e tempi sono scritti per il tuo forno: ${persona() === "andreina" ? "funzioni della manopola, ripiani, spia del preriscaldamento" : "funzioni con gli scatti della manopola, ripiani, preriscaldamento"}. Senza, indicazioni per un forno generico e niente scheda del forno.</span></span></label>
     <label class="ck"><input type="checkbox" id="set-induzione" ${induzioneCasa() ? "checked" : ""}><span><b>Uso il mio piano a induzione</b> (IKEA)<br><span class="tip">Con la spunta le ricette sul fuoco hanno i livelli del tuo piano e il riquadro «Sul tuo piano a induzione». Senza, indicazioni per un fornello normale e niente scheda della piastra.</span></span></label>
 ` : ""}
+    <label class="ck"><input type="checkbox" id="set-nutr" ${mostraNutr() ? "checked" : ""}><span><b>Mostra i valori nutrizionali</b><br><span class="tip">Nelle ricette un riquadro chiuso «Valori nutrizionali» (calorie, grassi, carboidrati, proteine, sale), che si apre toccandolo. Nei menù compare la spunta per vederli piatto per piatto.</span></span></label>
     <label class="ck"><input type="checkbox" id="set-consumi" ${mostraConsumi() ? "checked" : ""}><span><b>Mostra consumi e costi dell'energia</b><br><span class="tip">Nelle ricette, nei menù e nei PDF.</span></span></label>
     <div class="ck"><span><b>Timer</b><br><span class="tip">Più timer con un nome, solo su questo dispositivo. Si aprono anche dalla voce «Timer» in alto, da ogni pagina.</span><br><button type="button" class="btn ghost" data-timer-open style="margin-top:8px">Apri i timer</button></span></div>
     <div class="ck"><span><b>Avvia anche il timer dell'orologio del telefono</b><br><span class="tip">Il timer dell'app è un suono della pagina e a schermo spento il telefono può fermarlo. Con questa opzione, quando avvii un timer parte anche quello vero dell'orologio, che suona sempre; l'app allora non suona e non vibra, così l'avviso è uno solo (il timer nell'app resta visibile e lampeggia a zero).</span>
@@ -4712,6 +4848,7 @@ function renderImpostazioni(){
   document.getElementById("set-induzione").onchange = e => setFlag("ricettario-induzione", e.target.checked); }
   document.querySelectorAll("[data-profilo]").forEach(b => b.onclick = () => { impostaProfilo(b.dataset.profilo); renderImpostazioni(); });
   document.getElementById("set-consumi").onchange = e => { setConsumi(e.target.checked); renderImpostazioni(); };
+  document.getElementById("set-nutr").onchange = e => { setNutr(e.target.checked); renderImpostazioni(); };
   document.querySelectorAll("[data-telsveglia]").forEach(b => b.onclick = () => { try { localStorage.setItem("ricettario-telsveglia", b.dataset.telsveglia); } catch (e) {} renderImpostazioni(); });
   const pi = document.getElementById("prezzo");
   pi.addEventListener("change", () => { const v = parseNum(pi.value); if (v != null && v < 5) savePrezzo(Math.round(v * 1000) / 1000); pi.value = prezzo().toLocaleString("it-IT", { minimumFractionDigits: 2, maximumFractionDigits: 3 }); });
@@ -5202,11 +5339,13 @@ function renderMenu(m){
   <div class="scaler-row" style="margin-bottom:14px"><span>Persone</span>
     <div class="stepper"><button id="mminus" aria-label="Meno">−</button><input id="mpers" type="text" inputmode="numeric" value="${menuPersone(m)}" aria-label="Persone"><button id="mplus" aria-label="Più">+</button></div>
     <span class="status">vale per i piatti a cui non hai cambiato le persone; per ogni piatto puoi sceglierle qui sotto, teglie e stampi piatto per piatto</span></div>
+  ${mostraNutr() ? `<label class="ck" style="margin:0 0 14px;display:flex;gap:8px;align-items:flex-start"><input type="checkbox" id="mnutr" ${m.nutr ? "checked" : ""}><span><b>Valori nutrizionali</b> <span class="tip">a testa, piatto per piatto e per tutto il menù (anche nel PDF della cucina)</span></span></label>` : ""}
   <div class="recap">
     <div class="rc"><span class="lab">${ICON.basket}Piatti</span><span class="big">${rs.length}</span></div>
     <div class="rc"><span class="lab">${ICON.clock}Tempo, organizzandoti</span><span class="big" style="font-size:18px">${dur(piano.totale)}</span><span class="sub">Uno dopo l'altro sarebbero ${durAB(totA, totB)}. Vedi il piano di lavoro qui sotto.</span></div>
     <div class="rc"><span class="lab">${ICON.forno}Cotture</span><ul>${[...new Set(rs.map(r => cot(r).dettaglio))].map(c => `<li>${esc(c)}</li>`).join("")}</ul></div>
     ${mostraConsumi() ? `<div class="rc"><span class="lab">${ICON.bolt}Energia</span><span class="big" style="font-size:18px">${(() => { const a = rs.reduce((s, r) => s + energiaMain(r)[0], 0), b = rs.reduce((s, r) => s + energiaMain(r)[1], 0); return costoTxt(a, b); })()}</span><span class="sub">Stima del consumo di tutti i piatti</span></div>` : ""}
+    ${mostraNutr() && m.nutr && rs.length ? (() => { const t = [0, 0, 0, 0, 0, 0, 0, 0]; rs.forEach(r => nutrPiatto(m, r).testa.forEach((v, j) => t[j] += v)); return `<div class="rc"><span class="lab">${ICON.basket}A testa, tutto il menù</span><span class="big" style="font-size:18px">${nutrFmt(t[0], "kcal")} kcal</span><span class="sub">Proteine ${nutrFmt(t[6], "g")} g · carboidrati ${nutrFmt(t[3], "g")} g (zuccheri ${nutrFmt(t[4], "g")} g) · grassi ${nutrFmt(t[1], "g")} g (saturi ${nutrFmt(t[2], "g")} g) · fibre ${nutrFmt(t[5], "g")} g · sale ${nutrFmt(t[7], "g")} g. Per dolci, pane e pizze conta una fetta a testa. Stime: dettagli nelle ricette.</span></div>`; })() : ""}
     <div class="rc"><span class="lab">${ICON.basket}Da comprare</span><span class="big">${shop.length}</span><span class="sub">${(m.frigo || []).length ? "rispetto a quello che avevi in frigo" : "nessun ingrediente indicato in frigo"}</span></div>
   </div>`;
   for (const s of SEZIONI){
@@ -5217,7 +5356,7 @@ function renderMenu(m){
       <div class="dish-main"><a href="#${r.id}~${m.id}"><b>${esc(conDish(m, r, () => piattoNome(r).titolo))}</b></a>
         <span class="mt">${conDish(m, r, () => `${durR(r)} · ${esc(cot(r).dettaglio)}`)}</span>
         <div class="dish-ctl">${dishCtl(m, r)}</div>
-        <span class="mt dose">Dosi: ${esc(dishDose(m, r))}</span></div></div>`).join("")}</div></section>`;
+        <span class="mt dose">Dosi: ${esc(dishDose(m, r))}</span>${mostraNutr() && m.nutr ? (() => { const n = nutrPiatto(m, r); return `<span class="mt nutr-l">${n.lab}: ${nutrBreve(n.testa)}</span>`; })() : ""}</div></div>`).join("")}</div></section>`;
   }
   if (!rs.length) html += `<p class="empty">Le ricette di questo menù non ci sono più nel ricettario.</p>`;
   if (piano.righe.length) html += pianoHTML(piano);
@@ -5236,6 +5375,7 @@ function renderMenu(m){
   const setPers = n => { n = Math.max(1, Math.min(99, Math.round(n))); m.persone = n; Object.values(m.dish || {}).forEach(c => { if (c.persone === n) delete c.persone; }); persist(); redraw(); };
   document.getElementById("mminus").onclick = () => setPers(menuPersone(m) - 1);
   document.getElementById("mplus").onclick = () => setPers(menuPersone(m) + 1);
+  const mn = document.getElementById("mnutr"); if (mn) mn.onchange = () => { m.nutr = mn.checked; persist(); redraw(); };
   const mp = document.getElementById("mpers"); mp.addEventListener("change", () => { const v = parseNum(mp.value); v ? setPers(v) : redraw(); });
   const R = id => RICETTE.find(x => x.id === id);
   app.querySelectorAll("[data-mdim]").forEach(el => el.onchange = () => { const r = R(el.dataset.r); setDish(m, r, { sc: { ...dishSc(m, r), [el.dataset.mdim]: el.value } }); redraw(); });
