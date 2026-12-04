@@ -77,6 +77,9 @@ body.intro-on{overflow:hidden}
 @keyframes respira{from{opacity:.35}to{opacity:1}}
 .intro-chi{display:flex;flex-direction:column;align-items:center;gap:10px;opacity:0;transform:translateY(10px);transition:opacity .35s,transform .35s}
 .intro-chi.su{opacity:1;transform:none}
+.intro{height:100dvh;overflow-y:auto}
+.intro.chi-on .intro-libro{height:min(54dvh,calc((100vw - 24px) * 1.414));transition:height .35s}
+@media (max-height:760px){.intro-chi{gap:8px}.intro-chi button{font-size:16px;padding:8px 0}}
 .intro-chi button{font-family:var(--body);font-weight:700;font-size:18px;color:var(--accent);background:var(--surface);border:2px solid var(--accent);border-radius:999px;padding:10px 0;width:min(260px,80vw);cursor:pointer}
 .intro-chi button:hover{background:var(--accent-soft)}
 .intro.apri .intro-libro{animation:apriLibro 1.1s cubic-bezier(.6,.05,.4,1) forwards}
@@ -453,6 +456,7 @@ a{color:inherit}
 const SEZIONI = ["Antipasti","Primi","Secondi","Contorni","Salse","Dolci","Lievitati","Bevande"];
 
 const IND = (si, no) => ({ casa: "induzione", si, no });
+const GH = (fede, altri) => ({ casa: "fede", si: fede, no: altri }); // pentola di ghisa: solo Federico ce l'ha
 const PAD = (acciaio, antiaderente) => ({ padella: true, acciaio, antiaderente });
 const BATTISTI = url => ({ nome: "Cesare Battisti (Ratanà) su Instagram", url });
 
@@ -1208,7 +1212,7 @@ const RICETTE = [
         { fase: "Sfumare col vino", livello: "7", tempo: "3–5 min" },
         { fase: "Cottura lenta col coperchio", livello: lenta, tempo: "2 h" }];
       return [
-        { id: "ghisa", nome: "Pentola di ghisa", nascondi: true,
+        { id: "ghisa", nome: "Pentola di ghisa", nascondi: true, defFede: true,
           strumenti: [{ casa: "fede", si: "Casseruola Slowcook in ghisa Agnelli 25 × 20 cm con il coperchio", no: "Pentola di ghisa con il coperchio" }],
           prima: [trita, IND("Metti l'olio nella pentola di ghisa e scaldala 5 minuti a livello 3: la ghisa va scaldata piano.", "Metti l'olio nella pentola di ghisa e scaldala qualche minuto a fuoco medio-basso.")],
           dopo: [IND("Unisci la passata e due terzi del brodo caldo, copri e scendi a livello 2: cuoci 2 ore, mescolando ogni tanto. Deve solo sobbollire: la ghisa tiene il calore.", "Unisci la passata e due terzi del brodo caldo, copri e cuoci 2 ore a fuoco basso, mescolando ogni tanto: la ghisa tiene il calore.")].concat(fine),
@@ -1411,7 +1415,7 @@ const RICETTE = [
           { nome: "Parmigiano grattugiato", nota: "facoltativo", qta: 40, u: "g", k: ["Parmigiano","Grana"] }
         ],
         prima: [
-          { casa: "induzione", si: "Inizia dal ragù, almeno tre ore prima. Trita fine cipolla, carota e sedano. Scalda l'olio nella pentola di ghisa sulla zona grande a livello 7 e rosola il pezzo di carne intero su tutti i lati per 8–10 minuti, finché è ben colorito; poi toglilo e tienilo da parte.", no: "Inizia dal ragù, almeno tre ore prima. Trita fine cipolla, carota e sedano. Scalda l'olio nella pentola di ghisa a fuoco medio-alto e rosola il pezzo di carne intero su tutti i lati per 8–10 minuti, finché è ben colorito; poi toglilo e tienilo da parte." },
+          { casa: "induzione", si: GH("Inizia dal ragù, almeno tre ore prima. Trita fine cipolla, carota e sedano. Scalda l'olio nella pentola di ghisa sulla zona grande a livello 7 e rosola il pezzo di carne intero su tutti i lati per 8–10 minuti, finché è ben colorito; poi toglilo e tienilo da parte.", "Inizia dal ragù, almeno tre ore prima. Trita fine cipolla, carota e sedano. Scalda l'olio nella pentola dal fondo spesso sulla zona grande a livello 7 e rosola il pezzo di carne intero su tutti i lati per 8–10 minuti, finché è ben colorito; poi toglilo e tienilo da parte."), no: GH("Inizia dal ragù, almeno tre ore prima. Trita fine cipolla, carota e sedano. Scalda l'olio nella pentola di ghisa a fuoco medio-alto e rosola il pezzo di carne intero su tutti i lati per 8–10 minuti, finché è ben colorito; poi toglilo e tienilo da parte.", "Inizia dal ragù, almeno tre ore prima. Trita fine cipolla, carota e sedano. Scalda l'olio nella pentola dal fondo spesso a fuoco medio-alto e rosola il pezzo di carne intero su tutti i lati per 8–10 minuti, finché è ben colorito; poi toglilo e tienilo da parte.") },
           { casa: "induzione", si: "Scendi a livello 4, metti il trito con un pizzico del sale e fallo appassire 8–10 minuti, mescolando.", no: "Abbassa il fuoco, metti il trito con un pizzico del sale e fallo appassire 8–10 minuti, mescolando." },
           { casa: "induzione", si: "Rimetti la carne nella pentola, sali a livello 6 e sfuma con il vino rosso finché non senti più l'odore dell'alcol, 2–3 minuti.", no: "Rimetti la carne nella pentola, alza il fuoco e sfuma con il vino rosso finché non senti più l'odore dell'alcol, 2–3 minuti." },
           { casa: "induzione", si: "Aggiungi la passata, le foglie di alloro, il resto del sale e, se vuoi, il concentrato sciolto in un po' di passata. Quando bolle scendi a livello 2, copri con il coperchio e lascia stracuocere 3 ore, girando la carne ogni tanto; se il sugo si asciuga troppo aggiungi poca acqua calda. Nell'ultima ora prepara gli gnocchi.", no: "Aggiungi la passata, le foglie di alloro, il resto del sale e, se vuoi, il concentrato sciolto in un po' di passata. Quando bolle abbassa al minimo, copri con il coperchio e lascia stracuocere 3 ore, girando la carne ogni tanto; se il sugo si asciuga troppo aggiungi poca acqua calda. Nell'ultima ora prepara gli gnocchi." },
@@ -1426,14 +1430,14 @@ const RICETTE = [
         ],
         fasi: [{ nome: "Saltare gli gnocchi nel ragù", min: 2 }],
         passiPrima: [
-          { fase: "Carne rosolata nella pentola di ghisa", livello: "7", tempo: "8–10 min" },
+          GH({ fase: "Carne rosolata nella pentola di ghisa", livello: "7", tempo: "8–10 min" }, { fase: "Carne rosolata nella pentola", livello: "7", tempo: "8–10 min" }),
           { fase: "Soffritto", livello: "4", tempo: "8–10 min" },
           { fase: "Vino rosso sfumato", livello: "6", tempo: "2–3 min" },
           { fase: "Ragù a fuoco minimo con il coperchio", livello: "2", tempo: "3 h" }
         ],
         passi: [{ fase: "Gnocchi saltati nel ragù", livello: "3", tempo: "1 min" }],
-        attenzioni: ["La ghisa trattiene molto il calore: dopo la rosolatura aspetta un minuto a livello 4 prima di mettere il trito, così non brucia."],
-        strumenti: [{ casa: "fede", si: "Casseruola Slowcook ovale in ghisa 25 × 20 cm (3,3 l), con il coperchio", no: "Pentola di ghisa con coperchio" }, "Due forchette"],
+        attenzioni: [GH("La ghisa trattiene molto il calore: dopo la rosolatura aspetta un minuto a livello 4 prima di mettere il trito, così non brucia.", "Dopo la rosolatura la pentola è molto calda: aspetta un minuto a livello 4 prima di mettere il trito, così non brucia.")],
+        strumenti: [{ casa: "fede", si: "Casseruola Slowcook ovale in ghisa 25 × 20 cm (3,3 l), con il coperchio", no: "Pentola dal fondo spesso con il coperchio" }, "Due forchette"],
         energia: [{ app: "piastra", kwh: [1.0, 1.3], come: "ragù stracotto per 3 ore" }],
         note: ["Il ragù si prepara come lo stracotto di scottona del ricettario: se nel menù ci sono tutti e due, cuocili insieme (vedi il piano di lavoro del menù)."] },
       { id: "pomodoro-basilico", nome: "Pomodoro e basilico",
@@ -1718,19 +1722,19 @@ const RICETTE = [
       { nome: "Brasatura con il coperchio", min: 180 },
       { nome: "Salsa e servizio", min: 10 }
     ],
-    cottura: { tipo: "fornelli", gen: { dettaglio: "Fornelli, pentola di ghisa", extra: "" }, dettaglio: "Piano a induzione, pentola di ghisa", extra: "3 ore a fuoco minimo con il coperchio" },
+    cottura: { tipo: "fornelli", gen: { dettaglio: GH("Fornelli, pentola di ghisa", "Fornelli, pentola dal fondo spesso"), extra: "" }, dettaglio: GH("Piano a induzione, pentola di ghisa", "Piano a induzione, pentola dal fondo spesso"), extra: "3 ore a fuoco minimo con il coperchio" },
     piastra: {
-      zona: "Zona grande, per la pentola di ghisa",
+      zona: GH("Zona grande, per la pentola di ghisa", "Zona grande"),
       passi: [
         { fase: "Verdure rosolate (il giorno prima)", livello: "6", tempo: "8–10 min" },
         { fase: "Carne rosolata su tutti i lati", livello: "7", tempo: "8–10 min" },
         { fase: "Marinata fino al bollore", livello: "7", tempo: "5 min" },
         { fase: "Brasatura con il coperchio", livello: "2", tempo: "3 h" }
       ],
-      attenzioni: ["Se il liquido cala troppo, il livello è alto: scendi e aggiungi acqua calda, non brodo.", "La ghisa trattiene molto il calore: dopo la rosolatura aspetta qualche minuto prima di valutare il bollore."],
-      differenza: "Sull'induzione il livello 2 con la ghisa tiene un sobbollire lentissimo e regolare per ore, come il fuoco minimo del gas."
+      attenzioni: ["Se il liquido cala troppo, il livello è alto: scendi e aggiungi acqua calda, non brodo.", GH("La ghisa trattiene molto il calore: dopo la rosolatura aspetta qualche minuto prima di valutare il bollore.", "Dopo la rosolatura il fondo della pentola resta caldo: aspetta qualche minuto prima di valutare il bollore.")],
+      differenza: GH("Sull'induzione il livello 2 con la ghisa tiene un sobbollire lentissimo e regolare per ore, come il fuoco minimo del gas.", "Sull'induzione il livello 2–3 con il coperchio tiene un sobbollire lentissimo e regolare per ore, come il fuoco minimo del gas: se non vedi nessuna bollicina passa al 3.")
     },
-    strumenti: [{ casa: "fede", si: "Casseruola Slowcook ovale in ghisa 25 × 20 cm (3,3 l), con il coperchio", no: "Pentola di ghisa con coperchio" }, "Contenitore per la marinata", "Frullatore a immersione o passaverdure"],
+    strumenti: [{ casa: "fede", si: "Casseruola Slowcook ovale in ghisa 25 × 20 cm (3,3 l), con il coperchio", no: "Pentola dal fondo spesso con il coperchio" }, "Contenitore per la marinata", "Frullatore a immersione o passaverdure"],
     energia: [{ app: "piastra", kwh: [1.1, 1.5], come: "rosolature e 3 ore di brasatura" }],
     gruppi: [
       { nome: "Brasato", ingredienti: [
@@ -1748,10 +1752,10 @@ const RICETTE = [
       ]}
     ],
     procedimento: [
-      IND("Il giorno prima taglia a pezzi cipolla, carota e sedano e rosolali nella pentola di ghisa con metà dell'olio a livello 6 per 8–10 minuti. Lasciali raffreddare.", "Il giorno prima taglia a pezzi cipolla, carota e sedano e rosolali nella pentola di ghisa con metà dell'olio a fuoco medio per 8–10 minuti. Lasciali raffreddare."),
+      IND(GH("Il giorno prima taglia a pezzi cipolla, carota e sedano e rosolali nella pentola di ghisa con metà dell'olio a livello 6 per 8–10 minuti. Lasciali raffreddare.", "Il giorno prima taglia a pezzi cipolla, carota e sedano e rosolali nella pentola dal fondo spesso con metà dell'olio a livello 6 per 8–10 minuti. Lasciali raffreddare."), GH("Il giorno prima taglia a pezzi cipolla, carota e sedano e rosolali nella pentola di ghisa con metà dell'olio a fuoco medio per 8–10 minuti. Lasciali raffreddare.", "Il giorno prima taglia a pezzi cipolla, carota e sedano e rosolali nella pentola dal fondo spesso con metà dell'olio a fuoco medio per 8–10 minuti. Lasciali raffreddare.")),
       "Metti la carne in un contenitore con le verdure e il vino, chiudi e lasciala marinare in frigo per una notte.",
       "Il giorno dopo scola la carne e asciugala bene; tieni da parte vino e verdure.",
-      IND("Scalda il resto dell'olio nella pentola di ghisa sulla zona grande a livello 7 e rosola la carne su tutti i lati, anche sotto, per 8–10 minuti, senza bucarla con il forchettone. Sala, pepa e aggiungi rosmarino e salvia.", "Scalda il resto dell'olio nella pentola di ghisa a fuoco medio-alto e rosola la carne su tutti i lati, anche sotto, per 8–10 minuti, senza bucarla con il forchettone. Sala, pepa e aggiungi rosmarino e salvia."),
+      IND(GH("Scalda il resto dell'olio nella pentola di ghisa sulla zona grande a livello 7 e rosola la carne su tutti i lati, anche sotto, per 8–10 minuti, senza bucarla con il forchettone. Sala, pepa e aggiungi rosmarino e salvia.", "Scalda il resto dell'olio nella pentola sulla zona grande a livello 7 e rosola la carne su tutti i lati, anche sotto, per 8–10 minuti, senza bucarla con il forchettone. Sala, pepa e aggiungi rosmarino e salvia."), GH("Scalda il resto dell'olio nella pentola di ghisa a fuoco medio-alto e rosola la carne su tutti i lati, anche sotto, per 8–10 minuti, senza bucarla con il forchettone. Sala, pepa e aggiungi rosmarino e salvia.", "Scalda il resto dell'olio nella pentola a fuoco medio-alto e rosola la carne su tutti i lati, anche sotto, per 8–10 minuti, senza bucarla con il forchettone. Sala, pepa e aggiungi rosmarino e salvia.")),
       IND("Bagna con il vino e le verdure della marinata e, se vuoi, con la passata. Quando bolle copri, scendi a livello 2 e lascia cuocere 3 ore, girando la carne ogni tanto. Se il liquido cala troppo il fuoco è alto: aggiungi acqua calda, non brodo, perché il fondo è già saporito.", "Bagna con il vino e le verdure della marinata e, se vuoi, con la passata. Quando bolle copri, abbassa al minimo e lascia cuocere 3 ore, girando la carne ogni tanto. Se il liquido cala troppo il fuoco è alto: aggiungi acqua calda, non brodo, perché il fondo è già saporito."),
       "Quando il brasato è pronto toglilo dalla pentola, elimina rosmarino e salvia e frulla il fondo con le verdure fino a una salsa liscia, oppure passalo al passaverdure.",
       "Taglia la carne a fette con delicatezza, perché dopo tre ore è tenerissima, e servila ben calda con la salsa."
@@ -2860,24 +2864,24 @@ const RICETTE = [
       { nome: "Fondo aromatico", min: 5, max: 7 },
       { nome: "Sfumatura con il vino", min: 3, max: 4 }
     ],
-    cottura: { tipo: "fornelli", gen: { dettaglio: "Pentola di ghisa sul fuoco", extra: "Fuoco minimo con il coperchio, 2 h – 2 h 30 min" }, dettaglio: "Piano a induzione, pentola di ghisa", extra: "Livello 2 con il coperchio, 2 h – 2 h 30 min" },
+    cottura: { tipo: "fornelli", gen: { dettaglio: GH("Pentola di ghisa sul fuoco", "Pentola dal fondo spesso sul fuoco"), extra: "Fuoco minimo con il coperchio, 2 h – 2 h 30 min" }, dettaglio: GH("Piano a induzione, pentola di ghisa", "Piano a induzione, pentola dal fondo spesso"), extra: "Livello 2 con il coperchio, 2 h – 2 h 30 min" },
     piastra: {
       zona: "La zona con il diametro più vicino al fondo della pentola",
       passi: [
-        { fase: "Scaldare la ghisa vuota, piano piano", livello: "5", tempo: "3–4 min" },
+        GH({ fase: "Scaldare la ghisa vuota, piano piano", livello: "5", tempo: "3–4 min" }, { fase: "Scaldare la pentola vuota", livello: "5", tempo: "3–4 min" }),
         { fase: "Sigillatura con olio e burro", livello: "7–8", tempo: "16–20 min" },
         { fase: "Fondo aromatico", livello: "4–5", tempo: "5–7 min" },
         { fase: "Sfumatura con il vino", livello: "8", tempo: "3–4 min" }
       ],
       attenzioni: [
-        "Non usare il Boost con la ghisa: si scalda troppo in fretta e in modo non uniforme, e lo smalto o il fondo possono rovinarsi.",
-        "Solleva la pentola invece di trascinarla: la ghisa graffia il vetro.",
+        GH("Non usare il Boost con la ghisa: si scalda troppo in fretta e in modo non uniforme, e lo smalto o il fondo possono rovinarsi.", "Non usare il Boost con la pentola vuota: si scalda troppo in fretta e il fondo può rovinarsi."),
+        GH("Solleva la pentola invece di trascinarla: la ghisa graffia il vetro.", "Solleva la pentola invece di trascinarla: il fondo può graffiare il vetro."),
         "Durante la cottura lenta il liquido deve appena fremere: se bolle, scendi a 1–2.",
         "Se il fondo attacca durante la sigillatura, scendi a 7: con l'induzione l'olio arriva a fumare prima che sul gas."
       ],
-      differenza: "Rispetto a un fornello a gas l'induzione scalda prima e più forte: dove la ricetta dice «fuoco medio-alto» usa 7–8, non il massimo, e la «fiamma minima» corrisponde al livello 2. La ghisa però trattiene tanto calore e reagisce lentamente: quando abbassi, aspetta un paio di minuti prima di correggere ancora."
+      differenza: GH("Rispetto a un fornello a gas l'induzione scalda prima e più forte: dove la ricetta dice «fuoco medio-alto» usa 7–8, non il massimo, e la «fiamma minima» corrisponde al livello 2. La ghisa però trattiene tanto calore e reagisce lentamente: quando abbassi, aspetta un paio di minuti prima di correggere ancora.", "Rispetto a un fornello a gas l'induzione scalda prima e più forte: dove la ricetta dice «fuoco medio-alto» usa 7–8, non il massimo, e la «fiamma minima» corrisponde al livello 2. Una pentola dal fondo spesso trattiene il calore: quando abbassi, aspetta un minuto prima di correggere ancora."),
     },
-    strumenti: [{ casa: "fede", si: "Casseruola Slowcook ovale in ghisa 25 × 20 cm (3,3 l), con il coperchio", no: "Pentola di ghisa con coperchio pesante" }, "Spago da cucina", "Pinze", "Cucchiaio di legno", "Frullatore a immersione"],
+    strumenti: [{ casa: "fede", si: "Casseruola Slowcook ovale in ghisa 25 × 20 cm (3,3 l), con il coperchio", no: "Pentola dal fondo spesso con il coperchio pesante" }, "Spago da cucina", "Pinze", "Cucchiaio di legno", "Frullatore a immersione"],
     energia: [],
     gruppi: [
       { nome: "Carne", ingredienti: [
@@ -2902,7 +2906,7 @@ const RICETTE = [
     procedimento: [
       "Togli la scottona dal frigo almeno 1 ora prima. Asciugala bene con carta da cucina e massaggiala su tutti i lati con un generoso pizzico di sale e pepe.",
       "Pulisci le verdure lasciandole intere: sbuccia la cipolla (se è molto grande tagliala a metà), pela la carota e togli i filamenti più duri al sedano. Lega insieme rosmarino, salvia e alloro.",
-      { casa: "induzione", si: "Scalda la pentola di ghisa vuota sulla zona giusta, 3–4 minuti a livello 5, poi aggiungi olio e burro e porta a livello 7–8. Quando il burro schiuma metti la carne e sigillala 4 minuti per lato, compresi i lati corti, girandola con le pinze senza bucarla: deve formarsi una crosta scura. Togli la carne e tienila da parte su un piatto.", no: "Scalda la pentola di ghisa vuota a fuoco medio per 3–4 minuti, poi aggiungi olio e burro e alza a fuoco medio-alto. Quando il burro schiuma metti la carne e sigillala 4 minuti per lato, compresi i lati corti, girandola con le pinze senza bucarla: deve formarsi una crosta scura. Togli la carne e tienila da parte su un piatto." },
+      { casa: "induzione", si: GH("Scalda la pentola di ghisa vuota sulla zona giusta, 3–4 minuti a livello 5, poi aggiungi olio e burro e porta a livello 7–8. Quando il burro schiuma metti la carne e sigillala 4 minuti per lato, compresi i lati corti, girandola con le pinze senza bucarla: deve formarsi una crosta scura. Togli la carne e tienila da parte su un piatto.", "Scalda la pentola vuota sulla zona giusta, 3–4 minuti a livello 5, poi aggiungi olio e burro e porta a livello 7–8. Quando il burro schiuma metti la carne e sigillala 4 minuti per lato, compresi i lati corti, girandola con le pinze senza bucarla: deve formarsi una crosta scura. Togli la carne e tienila da parte su un piatto."), no: GH("Scalda la pentola di ghisa vuota a fuoco medio per 3–4 minuti, poi aggiungi olio e burro e alza a fuoco medio-alto. Quando il burro schiuma metti la carne e sigillala 4 minuti per lato, compresi i lati corti, girandola con le pinze senza bucarla: deve formarsi una crosta scura. Togli la carne e tienila da parte su un piatto.", "Scalda la pentola vuota a fuoco medio per 3–4 minuti, poi aggiungi olio e burro e alza a fuoco medio-alto. Quando il burro schiuma metti la carne e sigillala 4 minuti per lato, compresi i lati corti, girandola con le pinze senza bucarla: deve formarsi una crosta scura. Togli la carne e tienila da parte su un piatto.") },
       { casa: "induzione", si: "Scendi a livello 4–5. Nella stessa pentola metti le verdure intere, l'aglio e il mazzetto di erbe e falle rosolare 5–7 minuti girandole, finché prendono colore su tutti i lati, grattando il fondo con il cucchiaio di legno per staccare i succhi della carne. Intere non si sfaldano e cedono il sapore piano piano durante la cottura lunga.", no: "Abbassa a fuoco medio-basso. Nella stessa pentola metti le verdure intere, l'aglio e il mazzetto di erbe e falle rosolare 5–7 minuti girandole, finché prendono colore su tutti i lati, grattando il fondo con il cucchiaio di legno per staccare i succhi della carne. Intere non si sfaldano e cedono il sapore piano piano durante la cottura lunga." },
       { casa: "induzione", si: "Rimetti la carne nella pentola con i succhi rimasti nel piatto. Porta a livello 8, versa il vino rosso sopra la carne e lascialo evaporare 3–4 minuti, finché non senti più l'odore dell'alcol.", no: "Rimetti la carne nella pentola con i succhi rimasti nel piatto. Alza a fuoco vivo, versa il vino rosso sopra la carne e lascialo evaporare 3–4 minuti, finché non senti più l'odore dell'alcol." }
     ],
@@ -3213,7 +3217,8 @@ function DIMS(r){ if (!r._dims){ const d = []; if (r.condimenti) d.push({ key: "
 function hasDims(r){ return DIMS(r).length > 0; }
 function dimPlur(label){ return ({ Condimento: "condimenti", Versione: "versioni" })[label] || label.toLowerCase(); }
 function condSaved(){ try { return JSON.parse(localStorage.getItem("ricettario-condimenti") || "{}") || {}; } catch (e){ return {}; } }
-function sceltaValida(r, x){ const o = typeof x === "string" ? { c: x } : (x || {}); const out = {}; DIMS(r).forEach(d => { out[d.key] = d.items.some(i => i.id === o[d.key]) ? o[d.key] : d.items[0].id; }); return out; }
+function fedeSicuro(){ try { if (DOT) return showNinja(); } catch (e) {} const p = profilo(); return p === "" || p === "federico"; } // all'avvio DOT non c'è ancora: si guarda il profilo
+function sceltaValida(r, x){ const o = typeof x === "string" ? { c: x } : (x || {}); const out = {}; DIMS(r).forEach(d => { out[d.key] = d.items.some(i => i.id === o[d.key]) ? o[d.key] : (d.items.find(i => !(i.defFede && !fedeSicuro())) || d.items[0]).id; }); return out; }
 function condSel(r){ return sceltaValida(r, condSaved()[r.id]); }
 function sceltaItems(r, sc){ return DIMS(r).map(d => d.items.find(i => i.id === sc[d.key]) || d.items[0]); }
 /* nome del piatto per i menù: il titolo della versione scelta, se c'è, e sotto le altre scelte */
@@ -3354,7 +3359,7 @@ function esc(s){ return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt
 function norm(s){ return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
 function porzLabel(r, n){ return r.unitaPorzioni[Math.abs(n - 1) < 1e-9 ? 0 : 1]; }
 function dur(m){ if (!m) return "0 min"; const h = Math.floor(m / 60), mm = m % 60; return h ? `${h} h${mm ? " " + mm + " min" : ""}` : `${mm} min`; }
-function acciaio(){ try { return localStorage.getItem("ricettario-padelle") !== "antiaderente"; } catch (e){ return true; } }
+function acciaio(){ let d = null; try { d = DOT; } catch (e) {} if (d) return d === "casa"; let v = null; try { v = localStorage.getItem("ricettario-padelle"); } catch (e) {} return v ? v !== "antiaderente" : fedeSicuro(); } // le padelle d'acciaio sono di Federico: per gli altri di serie l'antiaderente
 /* ---------- Valori nutrizionali: stime dalle tabelle CREA e USDA, per 100 g di ingrediente crudo ---------- */
 // [kcal, grassi, di cui saturi, carboidrati, di cui zuccheri, fibre, proteine, sale]
 const NUTR = {
@@ -3482,7 +3487,7 @@ function impostaProfilo(p){ try {
   if (p === "federico"){ localStorage.setItem("ricettario-fornocasa", "si"); localStorage.setItem("ricettario-induzione", "si"); localStorage.setItem("ricettario-consumi", "no"); if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) localStorage.setItem("ricettario-telsveglia", "iphone"); }
   else if (p === "andreina" || p === "marano"){ localStorage.setItem("ricettario-fornocasa", "si"); localStorage.setItem("ricettario-induzione", "si"); localStorage.setItem("ricettario-consumi", "no"); localStorage.setItem("ricettario-telsveglia", "no"); }
   else { localStorage.setItem("ricettario-consumi", "si"); localStorage.setItem("ricettario-telsveglia", "no"); }
-  sessionStorage.setItem("ricettario-chiesto", "1"); } catch (e) {} }
+  sessionStorage.setItem("ricettario-chiesto", "1"); } catch (e) {}  RICETTE.forEach(r => applyCond(r)); }
 /* All'apertura: la copertina del ricettario; un tocco e si sceglie chi sei, poi il ricettario si apre come un libro */
 async function aperturaCopertina(){
   try { if (sessionStorage.getItem("ricettario-chiesto")) return; } catch (e) {}
@@ -3499,7 +3504,7 @@ async function aperturaCopertina(){
     if (!url){ const c = await copertinaCanvas({ titolo: "De (Nova) Mensa Populari", conteggi, sezioni: SEZIONI, deco: true }); url = c.toDataURL("image/jpeg", 0.85); try { localStorage.setItem(chiave, JSON.stringify({ v: ver, url })); } catch (e) {} }
     carta.innerHTML = `<img src="${url}" alt="Copertina del ricettario De (Nova) Mensa Populari. Tocca per aprire.">`;
   } catch (e) {}
-  const mostra = () => { if (!chi.hidden) return; chi.hidden = false; requestAnimationFrame(() => chi.classList.add("su")); chi.querySelector("button").focus(); };
+  const mostra = () => { if (!chi.hidden) return; chi.hidden = false; d.classList.add("chi-on"); requestAnimationFrame(() => chi.classList.add("su")); chi.querySelector("button").focus(); };
   carta.addEventListener("click", mostra); d.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") mostra(); });
   carta.tabIndex = 0;
   chi.addEventListener("click", e => {
@@ -3534,7 +3539,8 @@ function fornoMr(){ return cucina() === "marano" && flagOn("ricettario-fornocasa
 function induzioneCasa(){ return !!cucina() && cucina() !== "marano" && flagOn("ricettario-induzione"); } // a Marano il piano è a gas: testi generici
 function setFlag(k, v){ try { localStorage.setItem(k, v ? "si" : "no"); } catch (e) {} }
 function V(x){ if (x && typeof x === "object" && x.casa){ if (x.casa === "fede") return V(showNinja() ? x.si : cucina() === "marano" && x.kw != null ? x.kw : x.no); if (x.casa === "forno" && fornoMa()) return V(x.ma ?? x.no); return V((x.casa === "forno" ? fornoCasa() : induzioneCasa()) ? x.si : x.no); } return x && typeof x === "object" && x.padella ? V(x[acciaio() ? "acciaio" : "antiaderente"]) : x; }
-function cot(r){ const c = r.cottura;
+function cot(r){ const o = cot0(r); return o.dettaglio && typeof o.dettaglio === "object" || o.extra && typeof o.extra === "object" ? { ...o, dettaglio: V(o.dettaglio), extra: V(o.extra) } : o; }
+function cot0(r){ const c = r.cottura;
   if (c.tipo === "forno" && fornoMa()){ const m = c.ma || {}; return { tipo: c.tipo, dettaglio: m.dettaglio || c.dettaglio, preriscaldo: m.preriscaldo || (c.preriscaldo || "").replace(/([Aa])spetta il segnale acustico/, "$1spetta che si spenga la spia del termostato"), forno: m.forno || c.forno, extra: c.gen && c.gen.extra }; }
   const casa = c.tipo === "forno" ? fornoCasa() : c.tipo === "fornelli" ? induzioneCasa() : true; return casa || !c.gen ? c : { tipo: c.tipo, dettaglio: c.gen.dettaglio, extra: c.gen.extra }; }
 function showPiastra(r){ return !!r.piastra && induzioneCasa(); }
@@ -3775,7 +3781,7 @@ function renderRecipe(r){
   ${mostraNutr() ? nutrBox(r, f, "nutr-pc") : ""}
   ${showPiastra(r) ? `<details class="induzione ind-pc"><summary><span class="ninja-chip ind-chip">Induzione</span> Sul tuo piano a induzione</summary>
     <ul class="fasi" style="columns:1">${VL(r.piastra.passi).map(p => `<li><span>${esc(p.fase)}</span><b>${/^\d/.test(p.livello) ? "livello " : ""}${esc(p.livello)} · ${esc(p.tempo)}</b></li>`).join("")}</ul>
-    ${r.piastra.zona ? `<p class="tip">Zona: ${esc(r.piastra.zona)}</p>` : ""}
+    ${r.piastra.zona ? `<p class="tip">Zona: ${esc(V(r.piastra.zona))}</p>` : ""}
     <p style="margin:10px 0 0"><b>Attenzioni</b></p><ul>${VL(r.piastra.attenzioni).map(a => `<li>${esc(a)}</li>`).join("")}</ul>
     <div class="diff"><b>Rispetto a un fornello normale</b><br>${esc(V(r.piastra.differenza))}</div>
     <a class="tip" href="#elettrodomestici" data-goto="piastra">Il tuo piano a induzione: livelli, pregi e difetti</a></details>` : ""}
@@ -3846,7 +3852,7 @@ function renderRecipe(r){
     ${mostraNutr() ? nutrBox(r, f, "nutr-tel") : ""}
   ${showPiastra(r) ? `<details class="induzione ind-tel"><summary><span class="ninja-chip ind-chip">Induzione</span> Sul tuo piano a induzione</summary>
     <ul class="fasi" style="columns:1">${VL(r.piastra.passi).map(p => `<li><span>${esc(p.fase)}</span><b>${/^\d/.test(p.livello) ? "livello " : ""}${esc(p.livello)} · ${esc(p.tempo)}</b></li>`).join("")}</ul>
-    ${r.piastra.zona ? `<p class="tip">Zona: ${esc(r.piastra.zona)}</p>` : ""}
+    ${r.piastra.zona ? `<p class="tip">Zona: ${esc(V(r.piastra.zona))}</p>` : ""}
     <p style="margin:10px 0 0"><b>Attenzioni</b></p><ul>${VL(r.piastra.attenzioni).map(a => `<li>${esc(a)}</li>`).join("")}</ul>
     <div class="diff"><b>Rispetto a un fornello normale</b><br>${esc(V(r.piastra.differenza))}</div>
     <a class="tip" href="#elettrodomestici" data-goto="piastra">Il tuo piano a induzione: livelli, pregi e difetti</a></details>` : ""}
@@ -4054,7 +4060,7 @@ function writeRecipe(P, r, f){
       doc.setFont("helvetica", "normal"); doc.setTextColor(...C.grey); doc.text(pdfText(x.tempo), P.M + P.CW - 2, P.y, { align: "right" });
       P.y += 6.2;
     });
-    if (r.piastra.zona) P.para(`Zona: ${r.piastra.zona}`, 8.5, "italic", C.grey, 2);
+    if (r.piastra.zona) P.para(`Zona: ${V(r.piastra.zona)}`, 8.5, "italic", C.grey, 2);
     P.y += 1; VL(r.piastra.attenzioni).forEach(a => P.para(`- ${a}`, 9.5, "normal", C.ink, 2));
     P.y += 1; P.para(V(r.piastra.differenza), 9, "italic", C.red, 2);
   }
@@ -5364,7 +5370,7 @@ function contaNum(l, n){ const P = { rametto: "rametti", foglia: "foglie", gambo
 function contaLab(i){ if (/^tuorl/i.test(i.nome)) return "tuorli"; if (/^album/i.test(i.nome)) return "albumi"; if (i.nota && /^[a-zà-ù]+$/i.test(i.nota.trim())) return i.nota.trim(); return ""; }
 /* ---------- Piano di lavoro del menù: una persona in cucina, le attese si sovrappongono ---------- */
 const CONDIVISI = {
-  "stracotto-scottona": "Ragù di stracotto e stracotto di scottona si fanno nello stesso modo: rosola tutta la carne e prepara il fondo una volta sola, poi falla stracuocere nella stessa pentola di ghisa (o in due pentole vicine). Un'ora prima della fine togli la parte per il ragù, sfilacciala nel suo sugo di pomodoro e prepara gli gnocchi."
+  "stracotto-scottona": "Ragù di stracotto e stracotto di scottona si fanno nello stesso modo: rosola tutta la carne e prepara il fondo una volta sola, poi falla stracuocere nella stessa pentola (o in due pentole vicine). Un'ora prima della fine togli la parte per il ragù, sfilacciala nel suo sugo di pomodoro e prepara gli gnocchi."
 };
 function fasePassiva(f, d){
   if (typeof f.attesa === "boolean") return f.attesa;
