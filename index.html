@@ -302,6 +302,7 @@ a{color:inherit}
 .prezzo-box .tip{flex:1 1 100%}
 .chiuso-tip{color:var(--tomato)}
 .pad{display:block;margin-top:8px;border-top:1px dashed var(--line);padding-top:8px}
+.pad select{margin-left:6px;font:inherit;padding:2px 6px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
 .settings{display:flex;flex-direction:column;gap:14px;max-width:640px}
 .settings .ck{align-items:flex-start}
 .settings .ck input{margin-top:3px}
@@ -1001,7 +1002,7 @@ const RICETTE = [
       { nome: "Cremina e peperoncino in padella", min: 2, max: 3, parallelo: true },
       { nome: "Saltare la pasta in padella", min: 2 }
     ],
-    cottura: { tipo: "fornelli", gen: { dettaglio: "Fornelli, padella d'acciaio", extra: "Pasta 9–11 min, aglio sbollentato 8–10 min" }, dettaglio: "Piano a induzione, padella d'acciaio", extra: "Pasta 9–11 min, aglio sbollentato 8–10 min" },
+    cottura: { tipo: "fornelli", gen: { dettaglio: PAD("Fornelli, padella d'acciaio", "Fornelli, padella antiaderente"), extra: "Pasta 9–11 min, aglio sbollentato 8–10 min" }, dettaglio: PAD("Piano a induzione, padella d'acciaio", "Piano a induzione, padella antiaderente"), extra: "Pasta 9–11 min, aglio sbollentato 8–10 min" },
     piastra: {
       zona: "Pentola della pasta sulla zona grande, pentolino dell'aglio e poi padella su una zona media",
       passi: [
@@ -2535,7 +2536,7 @@ const RICETTE = [
       { nome: "Scaldare la padella", min: 2, max: 3 },
       { nome: "Olio e uova in padella", min: 1 }
     ],
-    cottura: { tipo: "fornelli", gen: { dettaglio: "Fornelli, padella d'acciaio", extra: "" }, dettaglio: "Piano a induzione, padella satinata Ø 20", extra: "Livello 3 dall'inizio alla fine: niente crosticina, albume bianco" },
+    cottura: { tipo: "fornelli", gen: { dettaglio: PAD("Fornelli, padella d'acciaio", "Fornelli, padella antiaderente"), extra: "" }, dettaglio: "Piano a induzione, padella satinata Ø 20", extra: "Livello 3 dall'inizio alla fine: niente crosticina, albume bianco" },
     piastra: {
       zona: "Destra dietro (Ø 18 cm) con la padella satinata Ø 20. Con 4 uova o più: padella lucida Ø 24 sulla sinistra davanti (Ø 21).",
       passi: [
@@ -2738,7 +2739,7 @@ const RICETTE = [
   },
   {
     id: "bistecca-padella-acciaio", img: "bistecca",
-    titolo: "Bistecca in padella d'acciaio",
+    titolo: "Bistecca in padella",
     sezione: "Secondi", sottosezione: "Carne",
     fonte: { nome: "Let's Eat su YouTube", url: "https://www.youtube.com/watch?v=n03pKaRj8iQ" },
     porzioni: 2, unitaPorzioni: ["persona","persone"], scDip: true,
@@ -2748,10 +2749,10 @@ const RICETTE = [
       { scf: sc => sc.metodo === "reverse" ? [{ nome: "Preriscaldamento forno a 100 °C", min: 10, max: 15, parallelo: true }, { nome: "Cottura in forno a bassa temperatura", ...revTempo(sc), attesa: true }] : null },
       { nome: "Scaldare la padella", min: 2, max: 5 },
     ],
-    cottura: { tipo: "fornelli", gen: { dettaglio: "Fornelli, padella d'acciaio", extra: "" }, dettaglio: "Piano a induzione, padella d'acciaio", extra: "Padella scaldata a livello 7 per 2–2 min 30, poi a livello 6: 2 minuti per lato al sangue, 3–4 media, 5–6 ben cotta" },
+    cottura: { tipo: "fornelli", gen: { dettaglio: PAD("Fornelli, padella d'acciaio", "Fornelli, padella antiaderente"), extra: "" }, dettaglio: PAD("Piano a induzione, padella d'acciaio", "Piano a induzione, padella antiaderente"), extra: "Padella scaldata a livello 7 per 2–2 min 30, poi a livello 6: 2 minuti per lato al sangue, 3–4 media, 5–6 ben cotta" },
     cotturaSc: { sc: "metodo",
-      padella: { tipo: "fornelli", gen: { dettaglio: "Fornelli, padella d'acciaio", extra: "" }, dettaglio: "Piano a induzione, padella d'acciaio", extra: "Padella scaldata a livello 7 per 2–2 min 30, poi a livello 6: 2 minuti per lato al sangue, 3–4 media, 5–6 ben cotta" },
-      reverse: { tipo: "fornelli", gen: { dettaglio: "Forno a 100 °C, poi padella d'acciaio", extra: "In forno fino alla temperatura al cuore, poi 2–3 minuti di crosta in padella" }, dettaglio: "Forno a 100 °C, poi padella d'acciaio sul piano a induzione", extra: "In forno fino alla temperatura al cuore, poi crosta a livello 7 per 2–3 minuti girando ogni 30 secondi" } },
+      padella: { tipo: "fornelli", gen: { dettaglio: PAD("Fornelli, padella d'acciaio", "Fornelli, padella antiaderente"), extra: "" }, dettaglio: PAD("Piano a induzione, padella d'acciaio", "Piano a induzione, padella antiaderente"), extra: "Padella scaldata a livello 7 per 2–2 min 30, poi a livello 6: 2 minuti per lato al sangue, 3–4 media, 5–6 ben cotta" },
+      reverse: { tipo: "fornelli", gen: { dettaglio: PAD("Forno a 100 °C, poi padella d'acciaio", "Forno a 100 °C, poi padella antiaderente"), extra: "In forno fino alla temperatura al cuore, poi 2–3 minuti di crosta in padella" }, dettaglio: PAD("Forno a 100 °C, poi padella d'acciaio sul piano a induzione", "Forno a 100 °C, poi padella antiaderente sul piano a induzione"), extra: "In forno fino alla temperatura al cuore, poi crosta a livello 7 per 2–3 minuti girando ogni 30 secondi" } },
     piastra: {
       zona: "La zona grande, con una padella che la copra tutta",
       passi: [{ padella: true, acciaio: [
@@ -2802,7 +2803,7 @@ const RICETTE = [
     ] }, { key: "contorno", label: "Contorno", items: [
       { id: "no", nome: "Senza contorno", nascondi: true, ingredienti: [] }
     ].concat(VERD_FONDO.map(v => { const x = verdFondo(v, true); return {
-      id: v.id, nome: v.nome, titolo: "Bistecca in padella d'acciaio con " + (v.id === "broccoli" ? "broccoli" : v.id === "broccoletti" ? "broccoletti" : v.nome.toLowerCase()),
+      id: v.id, nome: v.nome, titolo: "Bistecca in padella con " + (v.id === "broccoli" ? "broccoli" : v.id === "broccoletti" ? "broccoletti" : v.nome.toLowerCase()),
       ingredienti: [{ ...v.ing }].concat(v.nocop ? [] : [{ nome: "Acqua", nota: "per la verdura", qta: 40, u: "g", base: true }], [{ nome: "Sale fino", nota: "per la verdura", qta: 2, u: "g", base: true }]),
       fasiPrima: [{ nome: "Tagliare la verdura", min: 5 }], fasi: x.fasi,
       prima: [x.taglio], dopo: x.passi,
@@ -3483,6 +3484,8 @@ function nutrBreve(v){ return `${nutrFmt(v[0], "kcal")} kcal · proteine ${nutrF
 function mostraConsumi(){ try { return localStorage.getItem("ricettario-consumi") !== "no"; } catch (e){ return true; } }
 function setConsumi(v){ try { localStorage.setItem("ricettario-consumi", v ? "si" : "no"); } catch (e) {} }
 function setPadelle(v){ try { localStorage.setItem("ricettario-padelle", v ? "acciaio" : "antiaderente"); } catch (e) {} }
+// scelta della padella dentro la ricetta: vale per tutte le ricette del dispositivo, come la spunta in Impostazioni
+document.addEventListener("change", e => { if (!e.target.matches || !e.target.matches(".pad-sel")) return; const y = window.scrollY; setPadelle(e.target.value === "acciaio"); route(); requestAnimationFrame(() => window.scrollTo(0, y)); });
 let DOT = null; /* dotazione forzata per il PDF: "casa" (Federico) | "andreina" (Roma) | "marano" | "gen" | null */
 function impostaProfilo(p){ try {
   localStorage.setItem("ricettario-profilo", p);
@@ -3771,7 +3774,7 @@ function renderRecipe(r){
       <ul class="fasi">${(r.fasi || []).filter(f => !f.prima).map(f => `<li class="${f.parallelo ? "par" : ""}"><span>${esc(V(f.nome))}${f.parallelo ? " (in contemporanea)" : ""}</span><b>${faseDur(f)}</b></li>`).join("")}</ul></div>
     <div class="rc"><span class="lab">${cookIcon(cot(r).tipo)}Cottura${cot(r).forno ? " nel tuo forno" : ""}</span><span class="big" style="font-size:18px">${esc(cot(r).dettaglio)}</span>
       ${cot(r).forno ? `<ul class="fasi forno-steps">${cot(r).forno.map(x => `<li><span>${esc(x.fase)}: ${esc(x.funzione)}${scatti(x.funzione)} ${esc(x.temp)}${x.ripiano ? `, ripiano ${esc(x.ripiano)}` : ""}</span><b>${esc(x.tempo)}</b></li>`).join("")}</ul>${cot(r).preriscaldo ? `<span class="sub">${esc(cot(r).preriscaldo)}</span>` : ""}<a class="sub" href="#elettrodomestici" data-goto="forno">Il tuo forno: funzioni, pregi e difetti</a>` : (cot(r).extra ? `<span class="sub">${esc(cot(r).extra)}</span>` : "")}</div>
-    <div class="rc"><span class="lab">${ICON.tools}Strumenti</span><ul>${VL(r.strumenti).map(s => `<li>${esc(s)}</li>`).join("")}</ul>${usaPadelle(r) ? `<a class="sub pad" href="#impostazioni">Ricetta scritta per padelle ${acciaio() ? "in acciaio" : "antiaderenti"} (cambia in Impostazioni)</a>` : ""}</div>
+    <div class="rc"><span class="lab">${ICON.tools}Strumenti</span><ul>${VL(r.strumenti).map(s => `<li>${esc(s)}</li>`).join("")}</ul>${usaPadelle(r) ? `<label class="sub pad">Padella <select class="pad-sel" aria-label="Tipo di padella"><option value="antiaderente"${acciaio() ? "" : " selected"}>antiaderente</option><option value="acciaio"${acciaio() ? " selected" : ""}>acciaio</option></select></label>` : ""}</div>
     <div class="rc"><span class="lab">${ICON.basket}Ingredienti</span><span class="big">${ingCount(r)}</span>
       <span class="sub">${esc(allIng(r).filter(i => !/^Sale /.test(i.nome)).map(i => i.nome.split(/[,(]/)[0].trim()).filter((v, i, a) => a.indexOf(v) === i).join(", "))}</span></div>
     ${r.energia && mostraConsumi() ? (() => { const [a, b] = energiaMain(r); const alt = r.energia.filter(x => x.alt && (x.app !== "ninja" || showNinja())); const main = r.energia.filter(x => !x.alt); return `<div class="rc"><span class="lab">${ICON.bolt}Consumo stimato</span><span class="big">${costoTxt(a, b)}</span>
