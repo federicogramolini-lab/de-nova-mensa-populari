@@ -549,7 +549,7 @@ const RICETTE = [
       { fase: "Fondo", funzione: "Pizza", temp: "250 °C", ripiano: "1 (il più basso)", tempo: "10–14 min" },
       { fase: "Con il fior di latte", funzione: "Pizza", temp: "250 °C", ripiano: "4", tempo: "3–5 min" }
     ] },
-    strumenti: [{ casa: "fede", si: "Planetaria Ariete Moderna con il gancio", no: "Planetaria (foglia o gancio)" }, "Contenitore oliato per la puntata", "Cassette o contenitori per i panetti", "Teglie 30 × 40, meglio in ferro blu", "Tarocco"],
+    strumenti: [{ casa: "fede", si: "Planetaria Ariete Moderna con il gancio", kw: "Planetaria Kenwood Chef XL Elite con il gancio impastatore", no: "Planetaria (foglia o gancio)" }, "Contenitore oliato per la puntata", "Cassette o contenitori per i panetti", "Teglie 30 × 40, meglio in ferro blu", "Tarocco"],
     energia: [{ app: "forno", kwh: [1.1, 1.4], come: "preriscaldamento rapido a 250 °C, 10 minuti di attesa e cottura di una teglia" }, { app: "ninja", kwh: [0.55, 0.7], come: "in alternativa, nel Ninja", alt: true }],
     altreScelte: [{ key: "farina", label: "Farina", items: [
       { id: "0", nome: "Farina 0 forte", nascondi: true, ingredienti: [
@@ -575,7 +575,7 @@ const RICETTE = [
       ]}
     ],
     procedimento: [
-      { casa: "fede", si: "Metti nella ciotola della planetaria tutti gli ingredienti insieme: farina, acqua, sale e lievito. Con il gancio a velocità 1 mescola per un paio di minuti, solo finché non ci sono più grumi. Non serve un impasto liscio: resta appiccicoso e si strappa facilmente, ed è normale. Oltre 900 g di farina (più di due teglie e mezza) fai due impasti: è il massimo della planetaria.", no: "Metti nella vasca della planetaria tutti gli ingredienti insieme: farina, acqua, sale e lievito. Mescola a bassa velocità per un paio di minuti, solo finché non ci sono più grumi. Non serve un impasto liscio: resta appiccicoso e si strappa facilmente, ed è normale." },
+      { casa: "fede", si: "Metti nella ciotola della planetaria tutti gli ingredienti insieme: farina, acqua, sale e lievito. Con il gancio a velocità 1 mescola per un paio di minuti, solo finché non ci sono più grumi. Non serve un impasto liscio: resta appiccicoso e si strappa facilmente, ed è normale. Oltre 900 g di farina (più di due teglie e mezza) fai due impasti: è il massimo della planetaria.", kw: "Metti nella ciotola della Kenwood tutti gli ingredienti insieme: farina, acqua, sale e lievito. Con il gancio impastatore a velocità min mescola per un paio di minuti, solo finché non ci sono più grumi. Non serve un impasto liscio: resta appiccicoso e si strappa facilmente, ed è normale. Oltre 900 g di farina (più di due teglie e mezza) fai due impasti: Kenwood dà 910 g come massimo.", no: "Metti nella vasca della planetaria tutti gli ingredienti insieme: farina, acqua, sale e lievito. Mescola a bassa velocità per un paio di minuti, solo finché non ci sono più grumi. Non serve un impasto liscio: resta appiccicoso e si strappa facilmente, ed è normale." },
       "Lascia riposare 15 minuti a temperatura ambiente, coperto.",
       "Ungi le mani e il piano di lavoro con un po' d'olio, porta l'impasto sul piano e fai delle pieghe di rinforzo. Copri e lascia riposare altri 15–20 minuti.",
       "Fai un secondo giro di pieghe e lascia riposare altri 15 minuti. Poi un ultimo giro, leggero: bastano due pieghe. Non serve farne di più: la forza la dà il riposo in massa.",
@@ -759,7 +759,7 @@ const RICETTE = [
       differenza: "Sul gas il «fuoco medio» corrisponde qui al livello 4, non a 5–6: l'induzione scalda il fondo del pentolino subito e con poca acqua si rischia di cuocere troppo il roux."
     },
     ninja: { ok: false, motivo: "Il pan brioche lievita nello stampo da plumcake ben oltre i 7,5 cm di spazio tra la griglia e la resistenza del Ninja: brucerebbe sopra. Meglio il forno di casa." },
-    strumenti: ["Pentolino e frusta", { casa: "fede", si: "Planetaria Ariete Moderna con il gancio (o a mano)", no: "Planetaria con gancio (o a mano)" }, "Ciotola oliata e pellicola", "Tarocco e mattarello", "Stampo da plumcake", "Pennello da cucina"],
+    strumenti: ["Pentolino e frusta", { casa: "fede", si: "Planetaria Ariete Moderna con il gancio (o a mano)", kw: "Planetaria Kenwood Chef XL Elite con il gancio impastatore (o a mano)", no: "Planetaria con gancio (o a mano)" }, "Ciotola oliata e pellicola", "Tarocco e mattarello", "Stampo da plumcake", "Pennello da cucina"],
     energia: [{ app: "forno", kwh: [0.75, 0.85], come: "preriscaldamento e 25 minuti a 180 °C statico (il water roux sul piano consuma pochissimo)" }],
     gruppi: [
       { nome: "Water roux", ingredienti: [
@@ -782,9 +782,9 @@ const RICETTE = [
     ],
     procedimento: [
       { casa: "induzione", si: "Water roux: in un pentolino mescola con la frusta la farina e l'acqua finché non ci sono più grumi. Mettilo sulla zona più piccola a livello 4 e cuoci per circa un minuto mescolando, senza far bollire, finché diventa una crema liscia. Versalo in una ciotolina e lascialo raffreddare bene.", no: "Water roux: in un pentolino mescola con la frusta la farina e l'acqua finché non ci sono più grumi. Cuoci per circa un minuto mescolando, senza far bollire, finché diventa una crema liscia. Versalo in una ciotolina e lascialo raffreddare bene." },
-      { casa: "fede", si: "Nella ciotola della planetaria metti farina, zucchero, lievito e latte a temperatura ambiente e impasta con il gancio a velocità 1 per 2 minuti, fino a un impasto grezzo.", no: "In una ciotola grande (o in planetaria con il gancio) metti farina, zucchero, lievito e latte a temperatura ambiente e impasta per 2 minuti, fino a un impasto grezzo." },
+      { casa: "fede", si: "Nella ciotola della planetaria metti farina, zucchero, lievito e latte a temperatura ambiente e impasta con il gancio a velocità 1 per 2 minuti, fino a un impasto grezzo.", kw: "Nella ciotola della Kenwood metti farina, zucchero, lievito e latte a temperatura ambiente e impasta con il gancio impastatore a velocità min per 2 minuti, fino a un impasto grezzo.", no: "In una ciotola grande (o in planetaria con il gancio) metti farina, zucchero, lievito e latte a temperatura ambiente e impasta per 2 minuti, fino a un impasto grezzo." },
       "Unisci il water roux freddo e impasta altri 2 minuti.",
-      { casa: "fede", si: "Aggiungi il sale e l'uovo a temperatura ambiente e impasta circa 5 minuti a velocità 2–3 (con il gancio non andare oltre la 3), finché l'impasto si stacca dalle pareti.", no: "Aggiungi il sale e l'uovo a temperatura ambiente e impasta circa 5 minuti, finché l'impasto si stacca dalle pareti." },
+      { casa: "fede", si: "Aggiungi il sale e l'uovo a temperatura ambiente e impasta circa 5 minuti a velocità 2–3 (con il gancio non andare oltre la 3), finché l'impasto si stacca dalle pareti.", kw: "Aggiungi il sale e l'uovo a temperatura ambiente e impasta circa 5 minuti a velocità 1 (con il gancio impastatore non andare oltre la 1), finché l'impasto si stacca dalle pareti.", no: "Aggiungi il sale e l'uovo a temperatura ambiente e impasta circa 5 minuti, finché l'impasto si stacca dalle pareti." },
       "Aggiungi il burro morbido in due volte, aspettando che il primo sia assorbito: l'impasto deve essere molto elastico e morbido. Lascialo riposare 15 minuti nella ciotola.",
       "Ungi le mani e la superficie dell'impasto, rovescialo e piegalo su se stesso un paio di volte, non di più. Forma una palla e lascia riposare altri 5 minuti. Nelle prime fasi lavora sempre con le mani unte, senza aggiungere farina.",
       "Con le mani di nuovo unte fai un altro giro di pieghe e impasta velocemente per un minuto: diventa liscio, elastico e non appiccicoso. Mettilo in una ciotola unta, copri con pellicola e lascia lievitare circa un'ora e mezza, fino al raddoppio.",
@@ -818,7 +818,7 @@ const RICETTE = [
       { fase: "Lievitazione", funzione: "Forno spento, luce accesa", temp: "circa 28–30 °C", ripiano: "", tempo: "circa 2 h" },
       { fase: "Cottura", funzione: "Statico", temp: "185 °C", ripiano: "2", tempo: "55–65 min" }
     ] },
-    strumenti: [{ casa: "fede", si: "Planetaria Ariete Moderna con il gancio", no: "Impastatrice" }, "Stampo da cassetta 30 × 10 × 10 cm, oliato"],
+    strumenti: [{ casa: "fede", si: "Planetaria Ariete Moderna con il gancio", kw: "Planetaria Kenwood Chef XL Elite con il gancio impastatore", no: "Impastatrice" }, "Stampo da cassetta 30 × 10 × 10 cm, oliato"],
     energia: [{ app: "forno", kwh: [1.3, 1.5], come: "2 ore di luce per la lievitazione, preriscaldamento e un'ora a 185 °C" }],
     altreScelte: [{ key: "farina", label: "Farina", items: [
       { id: "0", nome: "Farina 0 o Manitoba", nascondi: true, ingredienti: [
@@ -843,7 +843,7 @@ const RICETTE = [
       { nome: "Impasto", totale: true, cond: "farina", condNome: "Impasto", ingredienti: [] }
     ],
     procedimento: [
-      { casa: "fede", si: "Metti nella ciotola della planetaria la farina, l'acqua tiepida con il lievito sciolto, il miele e il sale. Con il gancio fai amalgamare a velocità 1, poi aggiungi l'olio e impasta a velocità 2–3 finché l'impasto è liscio e si stacca dalle pareti.", no: "Inserisci nell'impastatrice la farina, l'acqua tiepida con il lievito sciolto, il miele e il sale. Fai amalgamare tutto, poi aggiungi l'olio." },
+      { casa: "fede", si: "Metti nella ciotola della planetaria la farina, l'acqua tiepida con il lievito sciolto, il miele e il sale. Con il gancio fai amalgamare a velocità 1, poi aggiungi l'olio e impasta a velocità 2–3 finché l'impasto è liscio e si stacca dalle pareti.", kw: "Metti nella ciotola della Kenwood la farina, l'acqua tiepida con il lievito sciolto, il miele e il sale. Con il gancio impastatore fai amalgamare a velocità min, poi aggiungi l'olio e impasta a velocità 1 finché l'impasto è liscio e si stacca dalle pareti.", no: "Inserisci nell'impastatrice la farina, l'acqua tiepida con il lievito sciolto, il miele e il sale. Fai amalgamare tutto, poi aggiungi l'olio." },
       "Quando l'impasto è pronto, lascialo riposare per un'ora coperto con la ciotola.",
       "Fai delle pieghe all'impasto e stendilo a rettangolo: il lato lungo deve essere uguale a quello dello stampo.",
       "Arrotola l'impasto su se stesso, \"stirandolo\" mentre lo arrotoli.",
@@ -1312,10 +1312,10 @@ const RICETTE = [
           { nome: "Uova da almeno 70 g", qta: 4, u: "", k: ["Uova"] },
           { nome: "Sale fino", nota: "un pizzico", qta: 2, u: "g", base: true }
         ],
-        strumenti: [{ casa: "fede", si: "Imperia Titania (sfoglia larga 15 cm, tagli da 2 e 6,5 mm)", no: "Sfogliatrice a rulli (o il mattarello)" }, { casa: "fede", si: "Planetaria Ariete Moderna con il gancio (oppure a mano)", no: "Spianatoia e forchetta" }, "Tarocco", "Mattarello", "Pellicola"],
+        strumenti: [{ casa: "fede", si: "Imperia Titania (sfoglia larga 15 cm, tagli da 2 e 6,5 mm)", no: "Sfogliatrice a rulli (o il mattarello)" }, { casa: "fede", si: "Planetaria Ariete Moderna con il gancio (oppure a mano)", kw: "Planetaria Kenwood Chef XL Elite con il gancio impastatore (oppure a mano)", no: "Spianatoia e forchetta" }, "Tarocco", "Mattarello", "Pellicola"],
         fasi: [{ nome: "Impastare", min: 15 }, { nome: "Riposo in frigo", min: 30, attesa: true }, { nome: "Tirare la sfoglia e tagliarla", min: 30, max: 40 }],
         procedimento: [
-          { casa: "fede", si: "Metti la farina e il sale nella ciotola della planetaria, sbatti le uova con la forchetta e aggiungile. Impasta col gancio a velocità 1 per 1 minuto, poi a velocità 2–3 per 5–6 minuti, finché l'impasto è compatto e liscio. Se preferisci, fallo a mano come nei passaggi per la spianatoia.", no: "Versa la farina sulla spianatoia e forma una conca al centro con il fondo di una ciotola. Nella stessa ciotola sbatti le uova con la forchetta e versale al centro della farina, poi aggiungi un pizzico di sale." },
+          { casa: "fede", si: "Metti la farina e il sale nella ciotola della planetaria, sbatti le uova con la forchetta e aggiungile. Impasta col gancio a velocità 1 per 1 minuto, poi a velocità 2–3 per 5–6 minuti, finché l'impasto è compatto e liscio. Se preferisci, fallo a mano come nei passaggi per la spianatoia.", kw: "Metti la farina e il sale nella ciotola della Kenwood, sbatti le uova con la forchetta e aggiungile. Impasta col gancio impastatore a velocità min per 1 minuto, poi a velocità 1 per 5–6 minuti, finché l'impasto è compatto e liscio. Se preferisci, fallo a mano come nei passaggi per la spianatoia.", no: "Versa la farina sulla spianatoia e forma una conca al centro con il fondo di una ciotola. Nella stessa ciotola sbatti le uova con la forchetta e versale al centro della farina, poi aggiungi un pizzico di sale." },
           { casa: "fede", si: "Finisci di impastare a mano un minuto sulla spianatoia. Se ci sono crepe, inumidisci le mani con l'acqua e impasta ancora finché è compatto e omogeneo, poi forma un panetto.", no: "Mescola con la forchetta per incorporare la farina, poi raccogli quella sulla spianatoia con il tarocco. Quando le uova sono ben amalgamate continua a mano, portando l'impasto verso il centro e tirandolo con il palmo senza strapparlo. Se ci sono crepe, inumidisci le mani con l'acqua e impasta ancora finché è compatto e omogeneo, poi forma un panetto." },
           "Avvolgi il panetto nella pellicola e mettilo in frigo per 30 minuti.",
           "Dividi l'impasto in pezzi da circa 100 g (con la dose intera ne vengono 8) e lavorane uno alla volta: copri il resto con la ciotola o con la pellicola, perché non si secchi. Ogni pezzo, tirato sottile, diventa una sfoglia lunga circa 70–80 cm; se preferisci sfoglie più corte, circa 40 cm, fai pezzi da 50 g.",
@@ -1332,10 +1332,10 @@ const RICETTE = [
           { nome: "Uova da almeno 70 g", qta: 4, u: "", k: ["Uova"] },
           { nome: "Sale fino", nota: "un pizzico", qta: 2, u: "g", base: true }
         ],
-        strumenti: [{ casa: "fede", si: "Imperia Titania (sfoglia larga 15 cm, tagli da 2 e 6,5 mm)", no: "Sfogliatrice a rulli (o il mattarello)" }, { casa: "fede", si: "Planetaria Ariete Moderna con il gancio (oppure a mano)", no: "Spianatoia e forchetta" }, "Tarocco", "Mattarello", "Pellicola"],
+        strumenti: [{ casa: "fede", si: "Imperia Titania (sfoglia larga 15 cm, tagli da 2 e 6,5 mm)", no: "Sfogliatrice a rulli (o il mattarello)" }, { casa: "fede", si: "Planetaria Ariete Moderna con il gancio (oppure a mano)", kw: "Planetaria Kenwood Chef XL Elite con il gancio impastatore (oppure a mano)", no: "Spianatoia e forchetta" }, "Tarocco", "Mattarello", "Pellicola"],
         fasi: [{ nome: "Impastare", min: 15 }, { nome: "Riposo in frigo", min: 30, max: 45, attesa: true }, { nome: "Tirare la sfoglia e tagliarla", min: 30, max: 40 }],
         procedimento: [
-          { casa: "fede", si: "Metti la farina, la semola e il sale nella ciotola della planetaria, sbatti le uova con la forchetta e aggiungile. Impasta col gancio a velocità 1 per 1 minuto, poi a velocità 2–3 per 5–6 minuti, finché l'impasto è compatto e liscio. Se preferisci, fallo a mano come nei passaggi per la spianatoia.", no: "Mescola la farina con la semola, versale sulla spianatoia e forma una conca al centro con il fondo di una ciotola. Nella stessa ciotola sbatti le uova con la forchetta e versale al centro della farina, poi aggiungi un pizzico di sale." },
+          { casa: "fede", si: "Metti la farina, la semola e il sale nella ciotola della planetaria, sbatti le uova con la forchetta e aggiungile. Impasta col gancio a velocità 1 per 1 minuto, poi a velocità 2–3 per 5–6 minuti, finché l'impasto è compatto e liscio. Se preferisci, fallo a mano come nei passaggi per la spianatoia.", kw: "Metti la farina, la semola e il sale nella ciotola della Kenwood, sbatti le uova con la forchetta e aggiungile. Impasta col gancio impastatore a velocità min per 1 minuto, poi a velocità 1 per 5–6 minuti, finché l'impasto è compatto e liscio. Se preferisci, fallo a mano come nei passaggi per la spianatoia.", no: "Mescola la farina con la semola, versale sulla spianatoia e forma una conca al centro con il fondo di una ciotola. Nella stessa ciotola sbatti le uova con la forchetta e versale al centro della farina, poi aggiungi un pizzico di sale." },
           { casa: "fede", si: "Finisci di impastare a mano un minuto sulla spianatoia. Se ci sono crepe, inumidisci le mani con l'acqua e impasta ancora finché è compatto e omogeneo, poi forma un panetto.", no: "Mescola con la forchetta per incorporare la farina, poi raccogli quella sulla spianatoia con il tarocco. Quando le uova sono ben amalgamate continua a mano, portando l'impasto verso il centro e tirandolo con il palmo senza strapparlo. Se ci sono crepe, inumidisci le mani con l'acqua e impasta ancora finché è compatto e omogeneo, poi forma un panetto." },
           "Avvolgi il panetto nella pellicola e mettilo in frigo per 30–45 minuti: con la semola ha bisogno di qualche minuto in più per diventare elastico.",
           "Dividi l'impasto in pezzi da circa 100 g (con la dose intera ne vengono 8) e lavorane uno alla volta: copri il resto con la ciotola o con la pellicola, perché non si secchi. Ogni pezzo, tirato sottile, diventa una sfoglia lunga circa 70–80 cm; se preferisci sfoglie più corte, circa 40 cm, fai pezzi da 50 g.",
@@ -1922,10 +1922,10 @@ const RICETTE = [
           { nome: "Cottura", min: 25, max: 35 },
           { nome: "Raffreddamento", min: 60, attesa: true }
         ],
-        strumenti: [{ casa: "fede", si: "Planetaria Ariete Moderna con la frusta a foglia (o una ciotola)", no: "Ciotola" }, "Seconda ciotola per la crema", { casa: "fede", si: "Tortiera tonda Ø 24 cm (con la tua Ø 26 imposta 26 nella sezione Ingredienti)", no: "Tortiera tonda Ø 24 cm" }, "Carta forno"],
+        strumenti: [{ casa: "fede", si: "Planetaria Ariete Moderna con la frusta a foglia (o una ciotola)", kw: "Planetaria Kenwood Chef XL Elite con la frusta K (o una ciotola)", no: "Ciotola" }, "Seconda ciotola per la crema", { casa: "fede", si: "Tortiera tonda Ø 24 cm (con la tua Ø 26 imposta 26 nella sezione Ingredienti)", no: "Tortiera tonda Ø 24 cm" }, "Carta forno"],
         energia: [{ app: "forno", kwh: [0.8, 1.0], come: "preriscaldamento e 25–35 minuti a 180 °C" }, { app: "ninja", kwh: [0.45, 0.6], come: "in alternativa, nel Ninja", alt: true }],
         procedimento: [
-          { casa: "fede", si: "Nella ciotola della planetaria con la frusta a foglia mescola farina, zucchero, cacao, lievito e sale a velocità 1. Aggiungi il burro freddo a pezzetti, l'uovo e la vaniglia e lavora a velocità 1–2 solo finché si formano briciole grossolane: fermati prima che diventi un impasto compatto.", no: "In una ciotola mescola farina, zucchero, cacao, lievito e sale. Aggiungi il burro freddo a pezzetti, l'uovo e la vaniglia e lavora con la punta delle dita solo finché si formano briciole grossolane: non deve diventare un impasto compatto." },
+          { casa: "fede", si: "Nella ciotola della planetaria con la frusta a foglia mescola farina, zucchero, cacao, lievito e sale a velocità 1. Aggiungi il burro freddo a pezzetti, l'uovo e la vaniglia e lavora a velocità 1–2 solo finché si formano briciole grossolane: fermati prima che diventi un impasto compatto.", kw: "Nella ciotola della Kenwood con la frusta K mescola farina, zucchero, cacao, lievito e sale a velocità min. Aggiungi il burro freddo a pezzetti, l'uovo e la vaniglia e lavora a velocità 1 solo finché si formano briciole grossolane: fermati prima che diventi un impasto compatto.", no: "In una ciotola mescola farina, zucchero, cacao, lievito e sale. Aggiungi il burro freddo a pezzetti, l'uovo e la vaniglia e lavora con la punta delle dita solo finché si formano briciole grossolane: non deve diventare un impasto compatto." },
           "In un'altra ciotola lavora la ricotta con lo zucchero a velo fino a una crema liscia, poi unisci il cioccolato.",
           "Fodera la tortiera con carta forno. Versa circa due terzi delle briciole e premile appena con le dita, alzandole un poco sul bordo.",
           "Stendi la crema di ricotta lasciando libero un centimetro dal bordo e coprila con le briciole rimaste, senza schiacciarle.",
@@ -3009,7 +3009,7 @@ const RICETTE = [
       { fase: "Prima cottura", funzione: "Termoventilato", temp: "170 °C", ripiano: "2", tempo: "15–18 min" },
       { fase: "Seconda cottura", funzione: "Termoventilato", temp: "150 °C", ripiano: "2", tempo: "35 min" }
     ] },
-    strumenti: [{ casa: "fede", si: "Planetaria Ariete Moderna con la frusta per montare", no: "Planetaria" }, "Setaccio", "Stampo da plumcake", "Termometro da cucina"],
+    strumenti: [{ casa: "fede", si: "Planetaria Ariete Moderna con la frusta per montare", kw: "Planetaria Kenwood Chef XL Elite con la frusta a filo", no: "Planetaria" }, "Setaccio", "Stampo da plumcake", "Termometro da cucina"],
     energia: [{ app: "forno", kwh: [0.95, 1.05], come: "preriscaldamento e 50 minuti tra 170 e 150 °C" }],
     gruppi: [
       { nome: "Ingredienti", ingredienti: [
@@ -3026,9 +3026,9 @@ const RICETTE = [
     ],
     procedimento: [
       "Setaccia la farina e il lievito e mettili da parte in una ciotola.",
-      { casa: "fede", si: "Nella ciotola della planetaria unisci uova, miele, sale, estratto di vaniglia e buccia grattugiata, e monta con la frusta a velocità 8–10 finché il composto è chiaro e spumoso.", no: "In planetaria unisci uova, miele, sale, estratto di vaniglia e buccia grattugiata, e monta." },
+      { casa: "fede", si: "Nella ciotola della planetaria unisci uova, miele, sale, estratto di vaniglia e buccia grattugiata, e monta con la frusta a velocità 8–10 finché il composto è chiaro e spumoso.", kw: "Nella ciotola della Kenwood unisci uova, miele, sale, estratto di vaniglia e buccia grattugiata, e monta con la frusta a filo salendo piano fino a max, finché il composto è chiaro e spumoso.", no: "In planetaria unisci uova, miele, sale, estratto di vaniglia e buccia grattugiata, e monta." },
       { casa: "fede", si: "Aggiungi a filo il latte e l'olio continuando a montare. Il latte vegetale puoi farlo in casa con la My Veggie Drink (ricetta Latte vegetale, quantità 400 ml): preparalo prima, perché tra programma e frigo servono circa 2 ore.", no: "Aggiungi a filo il latte e l'olio continuando a montare." },
-      { casa: "fede", si: "Quando è tutto montato abbassa a velocità 1–2 e aggiungi la farina con il lievito, solo il tempo di amalgamarla: l'impasto risulterà abbastanza liquido. Versalo nello stampo.", no: "Quando è tutto montato aggiungi la farina con il lievito: l'impasto risulterà abbastanza liquido. Versalo nello stampo." },
+      { casa: "fede", si: "Quando è tutto montato abbassa a velocità 1–2 e aggiungi la farina con il lievito, solo il tempo di amalgamarla: l'impasto risulterà abbastanza liquido. Versalo nello stampo.", kw: "Quando è tutto montato passa alla funzione fold (o a velocità min) e aggiungi la farina con il lievito, solo il tempo di amalgamarla: l'impasto risulterà abbastanza liquido. Versalo nello stampo.", no: "Quando è tutto montato aggiungi la farina con il lievito: l'impasto risulterà abbastanza liquido. Versalo nello stampo." },
       { casa: "forno", si: "Scalda il forno in Termoventilato a 170 °C e, al segnale, inforna sul ripiano 2 per una prima cottura di 15 minuti, finché non si forma una cupoletta (può volerci qualche minuto in più o in meno).", ma: "Scalda il forno in Termoventilato a 170 °C e, quando si spegne la spia del termostato, inforna sul ripiano 2 per una prima cottura di 15 minuti, finché non si forma una cupoletta (può volerci qualche minuto in più o in meno).", no: "Scalda il forno ventilato a 170 °C e inforna a metà altezza per una prima cottura di 15 minuti, finché non si forma una cupoletta (può volerci qualche minuto in più o in meno)." },
       "Senza aprire il forno, abbassa a 150 °C e cuoci per altri 35 minuti.",
       "Il plumcake è cotto quando la temperatura al cuore è intorno ai 98 °C."
@@ -3057,7 +3057,7 @@ const RICETTE = [
     cottura: { tipo: "forno", gen: { dettaglio: "Forno statico 180 °C", extra: "A metà altezza, 35 minuti" }, dettaglio: "Statico 180 °C", preriscaldo: "Aspetta il segnale acustico", forno: [
       { fase: "Cottura", funzione: "Statico", temp: "180 °C", ripiano: "2", tempo: "35 min" }
     ] },
-    strumenti: [{ casa: "fede", si: "Planetaria Ariete Moderna con la frusta a foglia (o una ciotola)", no: "Ciotola o planetaria con la foglia" }, "Pellicola", "Mattarello", "Tortiera tonda Ø 26 cm"],
+    strumenti: [{ casa: "fede", si: "Planetaria Ariete Moderna con la frusta a foglia (o una ciotola)", kw: "Planetaria Kenwood Chef XL Elite con la frusta K (o una ciotola)", no: "Ciotola o planetaria con la foglia" }, "Pellicola", "Mattarello", "Tortiera tonda Ø 26 cm"],
     energia: [{ app: "forno", kwh: [0.8, 1.0], come: "preriscaldamento e 35 minuti a 180 °C" }, { app: "ninja", kwh: [0.45, 0.6], come: "in alternativa, nel Ninja", alt: true }],
     gruppi: [
       { nome: "Pasta frolla", totale: true, ingredienti: [
@@ -3077,7 +3077,7 @@ const RICETTE = [
       ]}
     ],
     procedimento: [
-      { casa: "fede", si: "Nella planetaria con la frusta a foglia mescola tutti gli ingredienti a velocità 1–2, aggiungendo il lievito per ultimo, solo finché l'impasto è compatto: non lavorarla troppo.", no: "Mescola tutti gli ingredienti, aggiungendo il lievito per ultimo, fino a un impasto compatto." },
+      { casa: "fede", si: "Nella planetaria con la frusta a foglia mescola tutti gli ingredienti a velocità 1–2, aggiungendo il lievito per ultimo, solo finché l'impasto è compatto: non lavorarla troppo.", kw: "Nella Kenwood con la frusta K mescola tutti gli ingredienti a velocità min–1, aggiungendo il lievito per ultimo, solo finché l'impasto è compatto: non lavorarla troppo.", no: "Mescola tutti gli ingredienti, aggiungendo il lievito per ultimo, fino a un impasto compatto." },
       "Avvolgi l'impasto nella pellicola e lascialo riposare in frigorifero almeno 30 minuti."
     ],
     condLabel: "Farcitura",
@@ -3476,11 +3476,11 @@ function nutrBreve(v){ return `${nutrFmt(v[0], "kcal")} kcal · proteine ${nutrF
 function mostraConsumi(){ try { return localStorage.getItem("ricettario-consumi") !== "no"; } catch (e){ return true; } }
 function setConsumi(v){ try { localStorage.setItem("ricettario-consumi", v ? "si" : "no"); } catch (e) {} }
 function setPadelle(v){ try { localStorage.setItem("ricettario-padelle", v ? "acciaio" : "antiaderente"); } catch (e) {} }
-let DOT = null; /* dotazione forzata per il PDF: "casa" (Federico) | "andreina" | "gen" | null */
+let DOT = null; /* dotazione forzata per il PDF: "casa" (Federico) | "andreina" (Roma) | "marano" | "gen" | null */
 function impostaProfilo(p){ try {
   localStorage.setItem("ricettario-profilo", p);
   if (p === "federico"){ localStorage.setItem("ricettario-fornocasa", "si"); localStorage.setItem("ricettario-induzione", "si"); localStorage.setItem("ricettario-consumi", "no"); if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) localStorage.setItem("ricettario-telsveglia", "iphone"); }
-  else if (p === "andreina"){ localStorage.setItem("ricettario-fornocasa", "si"); localStorage.setItem("ricettario-induzione", "si"); localStorage.setItem("ricettario-consumi", "no"); localStorage.setItem("ricettario-telsveglia", "no"); }
+  else if (p === "andreina" || p === "marano"){ localStorage.setItem("ricettario-fornocasa", "si"); localStorage.setItem("ricettario-induzione", "si"); localStorage.setItem("ricettario-consumi", "no"); localStorage.setItem("ricettario-telsveglia", "no"); }
   else { localStorage.setItem("ricettario-consumi", "si"); localStorage.setItem("ricettario-telsveglia", "no"); }
   sessionStorage.setItem("ricettario-chiesto", "1"); } catch (e) {} }
 /* All'apertura: la copertina del ricettario; un tocco e si sceglie chi sei, poi il ricettario si apre come un libro */
@@ -3488,7 +3488,7 @@ async function aperturaCopertina(){
   try { if (sessionStorage.getItem("ricettario-chiesto")) return; } catch (e) {}
   const d = document.createElement("div"); d.className = "intro"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", "De (Nova) Mensa Populari");
   d.innerHTML = `<div class="intro-libro"><div class="intro-carta"><span class="intro-attesa" aria-hidden="true"></span></div></div>
-    <div class="intro-chi" hidden><button data-pf="federico">Federico</button><button data-pf="andreina">Andreina Roma</button><button data-pf="altro">Altri</button></div>`;
+    <div class="intro-chi" hidden><button data-pf="federico">Federico</button><button data-pf="andreina">Andreina Roma</button><button data-pf="marano">Andreina Marano</button><button data-pf="altro">Altri</button></div>`;
   document.body.appendChild(d); document.body.classList.add("intro-on");
   const carta = d.querySelector(".intro-carta"), chi = d.querySelector(".intro-chi");
   try {
@@ -3516,6 +3516,7 @@ function chiediProfilo(){ try { if (sessionStorage.getItem("ricettario-chiesto")
     <p>Così ti mostro il ricettario giusto.</p>
     <button class="btn" data-pf="federico"><b>Federico</b><small>forno IKEA FXJM6, piano a induzione e Ninja, timer collegato all'orologio del telefono, senza consumi</small></button>
     <button class="btn" data-pf="andreina"><b>Andreina Roma</b><small>forno IKEA MATTRADITION e piano a induzione, senza consumi</small></button>
+    <button class="btn" data-pf="marano"><b>Andreina Marano</b><small>forno Miele H 618, piano a gas e planetaria Kenwood, senza consumi</small></button>
     <button class="btn ghost" data-pf="altro"><b>Altri</b><small>ricette per una cucina qualsiasi, con i consumi; il timer lo imposti tu</small></button></div>`;
   document.body.appendChild(d);
   d.addEventListener("click", e => { const b = e.target.closest("[data-pf]"); if (!b) return; impostaProfilo(b.dataset.pf); d.remove(); if (location.hash === "#elettrodomestici" && b.dataset.pf === "altro") location.hash = ""; route(); });
@@ -3523,15 +3524,16 @@ function chiediProfilo(){ try { if (sessionStorage.getItem("ricettario-chiesto")
 function profilo(){ try { return localStorage.getItem("ricettario-profilo") || ""; } catch (e){ return ""; } }
 /* federico(): una delle cucine conosciute (Federico o Andreina); persona(): chi usa il dispositivo; cucina(): di chi è la dotazione in uso (anche per i PDF) */
 function federico(){ return profilo() !== "altro"; }
-function persona(){ const p = profilo(); return p === "andreina" || p === "altro" ? p : "federico"; }
-function cucina(){ if (DOT) return DOT === "casa" ? "federico" : DOT === "andreina" ? "andreina" : null; return persona() === "altro" ? null : persona(); }
+function persona(){ const p = profilo(); return p === "marano" ? "andreina" : p === "andreina" || p === "altro" ? p : "federico"; }  // Andreina Marano è la stessa persona di Andreina Roma: menù, liste e voti in comune
+function cucina(){ if (DOT) return DOT === "casa" ? "federico" : DOT === "andreina" ? "andreina" : DOT === "marano" ? "marano" : null; if (profilo() === "marano") return "marano"; return persona() === "altro" ? null : persona(); }
 function flagOn(k){ if (DOT) return true; try { return localStorage.getItem(k) !== "no"; } catch (e){ return true; } }
 function showNinja(){ return cucina() === "federico"; }
 function fornoCasa(){ return cucina() === "federico" && flagOn("ricettario-fornocasa"); }
-function fornoMa(){ return cucina() === "andreina" && flagOn("ricettario-fornocasa"); }
-function induzioneCasa(){ return !!cucina() && flagOn("ricettario-induzione"); }
+function fornoMa(){ return (cucina() === "andreina" || cucina() === "marano") && flagOn("ricettario-fornocasa"); } // forni a manopole con la spia del termostato: MATTRADITION (Roma) e Miele H 618 (Marano) usano gli stessi testi "ma"
+function fornoMr(){ return cucina() === "marano" && flagOn("ricettario-fornocasa"); }
+function induzioneCasa(){ return !!cucina() && cucina() !== "marano" && flagOn("ricettario-induzione"); } // a Marano il piano è a gas: testi generici
 function setFlag(k, v){ try { localStorage.setItem(k, v ? "si" : "no"); } catch (e) {} }
-function V(x){ if (x && typeof x === "object" && x.casa){ if (x.casa === "fede") return V(showNinja() ? x.si : x.no); if (x.casa === "forno" && fornoMa()) return V(x.ma ?? x.no); return V((x.casa === "forno" ? fornoCasa() : induzioneCasa()) ? x.si : x.no); } return x && typeof x === "object" && x.padella ? V(x[acciaio() ? "acciaio" : "antiaderente"]) : x; }
+function V(x){ if (x && typeof x === "object" && x.casa){ if (x.casa === "fede") return V(showNinja() ? x.si : cucina() === "marano" && x.kw != null ? x.kw : x.no); if (x.casa === "forno" && fornoMa()) return V(x.ma ?? x.no); return V((x.casa === "forno" ? fornoCasa() : induzioneCasa()) ? x.si : x.no); } return x && typeof x === "object" && x.padella ? V(x[acciaio() ? "acciaio" : "antiaderente"]) : x; }
 function cot(r){ const c = r.cottura;
   if (c.tipo === "forno" && fornoMa()){ const m = c.ma || {}; return { tipo: c.tipo, dettaglio: m.dettaglio || c.dettaglio, preriscaldo: m.preriscaldo || (c.preriscaldo || "").replace(/([Aa])spetta il segnale acustico/, "$1spetta che si spenga la spia del termostato"), forno: m.forno || c.forno, extra: c.gen && c.gen.extra }; }
   const casa = c.tipo === "forno" ? fornoCasa() : c.tipo === "fornelli" ? induzioneCasa() : true; return casa || !c.gen ? c : { tipo: c.tipo, dettaglio: c.gen.dettaglio, extra: c.gen.extra }; }
@@ -3998,7 +4000,7 @@ const C = { green: [47,107,79], ink: [29,38,34], grey: [93,107,100], red: [184,6
 function writeRecipe(P, r, f){
   const { doc } = P;
   P.h1(`${r.sezione}${r.sottosezione ? " - " + r.sottosezione : ""}`, r.titolo);
-  if (DOT) P.para(DOT === "casa" ? "Per la cucina di Federico: forno IKEA, piano a induzione IKEA MATMÄSSIG e Ninja Foodi" : DOT === "andreina" ? "Per la cucina di Andreina, a Roma: forno IKEA MATTRADITION e piano a induzione IKEA MATMÄSSIG" : "Per una cucina qualsiasi", 9, "italic", C.green);
+  if (DOT) P.para(DOT === "casa" ? "Per la cucina di Federico: forno IKEA, piano a induzione IKEA MATMÄSSIG e Ninja Foodi" : DOT === "andreina" ? "Per la cucina di Andreina, a Roma: forno IKEA MATTRADITION e piano a induzione IKEA MATMÄSSIG" : DOT === "marano" ? "Per la cucina di Andreina, a Marano: forno Miele H 618, piano a gas Miele e planetaria Kenwood Chef XL Elite" : "Per una cucina qualsiasi", 9, "italic", C.green);
   if (r.descrizione) P.para(r.descrizione, 10, "normal", C.grey);
   if (r.fonte){ P.para(`Fonte: ${r.fonte.nome}${r.fonte.url ? " - " + r.fonte.url : ""}`, 8.5, "italic", C.grey); P.y += 2; }
   const porz = r.porzioni * f;
@@ -4080,7 +4082,8 @@ function chiediDotazione(){
       <h2 id="dot-t">Per quale cucina?</h2>
       <p>Le ricette nel PDF devono essere scritte per la dotazione di una delle due case oppure per una cucina qualsiasi?</p>
       <button class="btn" data-v="casa"><b>Casa di Federico</b><small>forno IKEA FXJM6 con gli scatti e i ripiani, piano a induzione con i livelli, Ninja Foodi e schede degli elettrodomestici</small></button>
-      <button class="btn" data-v="andreina"><b>Casa di Andreina</b><small>forno IKEA MATTRADITION con funzioni e ripiani, piano a induzione con i livelli e schede degli elettrodomestici</small></button>
+      <button class="btn" data-v="andreina"><b>Casa di Andreina, a Roma</b><small>forno IKEA MATTRADITION con funzioni e ripiani, piano a induzione con i livelli e schede degli elettrodomestici</small></button>
+      <button class="btn" data-v="marano"><b>Casa di Andreina, a Marano</b><small>forno Miele H 618 con funzioni e ripiani, piano a gas, planetaria Kenwood e schede degli elettrodomestici</small></button>
       <button class="btn ghost" data-v="gen"><b>Cucina generica</b><small>forno, fuochi e tempi generici, senza Ninja e senza schede degli elettrodomestici</small></button>
       <button class="link" data-v="">Annulla</button></div>`;
     document.body.appendChild(d);
@@ -4088,7 +4091,7 @@ function chiediDotazione(){
     const esc1 = e => { if (e.key === "Escape") done(null); };
     document.addEventListener("keydown", esc1);
     d.addEventListener("click", e => { const b = e.target.closest("[data-v]"); if (b) done(b.dataset.v); else if (e.target === d) done(null); });
-    d.querySelector(`[data-v=${persona() === "andreina" ? "andreina" : "casa"}]`).focus();
+    d.querySelector(`[data-v=${profilo() === "marano" ? "marano" : persona() === "andreina" ? "andreina" : "casa"}]`).focus();
   });
 }
 async function conDotazione(fn){ const v = await chiediDotazione(); if (!v) return; DOT = v; try { fn(v); } finally { DOT = null; } }
@@ -4238,6 +4241,57 @@ const FORNO_MA = {
   nota: "Funzioni, ripiani e tabella dal manuale IKEA MATTRADITION (forno ventilato IKEA 300), modello verificato dalla foto del pannello. Sulla manopola le funzioni sono indicate con i simboli: scegli quella con il simbolo corrispondente al nome."
 };
 
+/* Cucina di Andreina a Marano (04/12/2026, dalle foto): forno Miele H 618, piano a gas Miele, planetaria Kenwood Chef XL Elite */
+const FORNO_MR = {
+  id: "forno", nome: "Forno Miele De Luxe H 618", path: "Forno da incasso · Miele",
+  intro: "Forno elettrico da incasso Miele De Luxe H 618, nero, tutto a manopole: a sinistra le funzioni (0 in alto), a destra la temperatura da 50 a 270 °C, sopra ogni manopola una spia gialla; più a destra un orologio con il display. È un modello di molti anni fa e il manuale non si trova più: funzioni e dati vengono dai simboli del pannello. Nelle ricette, con il profilo Andreina Marano, le funzioni sono indicate per nome e il preriscaldamento con la spia del termostato, come per il forno di Roma.",
+  dati: [["Temperatura massima", "270 °C", "Nelle ricette al massimo 250 °C"], ["Spie", "2", "Sopra la manopola delle funzioni: forno acceso. Sopra la temperatura: termostato, si spegne quando il forno è caldo (da confermare)"], ["Ripiani", "da contare", "Nelle ricette si contano dal basso: 1 è il più vicino alla resistenza inferiore"], ["Potenza", "circa 3 kW (stima)", "Il dato esatto è sulla targhetta, sul bordo del forno a porta aperta"]],
+  funzioni: [
+    ["", "Statico", "calore sopra e sotto · simbolo in basso, rettangolo con le linee sopra e sotto", "pane, pizza, focaccia, torte, crostate: un ripiano solo, meglio il 2", "fino a 270 °C"],
+    ["", "Termoventilato", "ventola · simbolo a destra", "più ripiani insieme, biscotti, dolci in stampo: 10–20 °C in meno dello statico", ""],
+    ["", "Ventola con resistenza", "ventola e rettangolo · in basso a destra (da confermare)", "probabilmente ventola e calore da sotto: torte con ripieni umidi, pizza in teglia col fondo croccante", ""],
+    ["", "Grill", "linea a zig-zag in alto · in alto a sinistra", "gratinare e dorare", "240–270 °C"],
+    ["", "Simbolo a puntini", "rettangolo pieno di puntini · a sinistra (da confermare)", "forse il grill su tutta la superficie o una funzione per gratinare", "240 °C"],
+    ["", "Simbolo in basso a sinistra", "(da confermare)", "forse scongelamento o calore solo da sotto", ""],
+    ["", "Luce", "lampadina · in alto a destra", "accende solo la lampada: per far lievitare a forno spento", ""]
+  ],
+  liste: [
+    { titolo: "Come si usa", righe: [["Accendere", "manopola di sinistra sulla funzione, manopola di destra sulla temperatura"], ["Forno caldo", "la spia sopra la temperatura si spegne (da confermare); per pane e pizza aspetta altri 10 minuti, così si scaldano anche le pareti"], ["Spegnere", "tutte e due le manopole su 0"]] },
+    { titolo: "Con il contatore da 3 kW", righe: [["Assorbe", "circa 3 kW mentre scalda (stima: guarda la targhetta)"], ["Insieme", "niente planetaria con gli impasti duri mentre il forno preriscalda"], ["I fuochi", "sono a gas: non pesano sul contatore"]] }
+  ],
+  pregi: [["Arriva a 270 °C", "più caldo dei forni di Roma e di Federico: comodo per la pizza (nelle ricette restiamo a 250 °C)."], ["Semplice", "due manopole e via."], ["Luce da sola", "a forno spento scalda appena: buono per far lievitare."]],
+  difetti: [["Niente manuale", "alcuni simboli della manopola delle funzioni sono da confermare."], ["Termostato vecchio", "dopo tanti anni la temperatura può non essere precisa: un termometro da forno aiuta."]],
+  nota: "Funzioni ricavate dalla foto del pannello (04/12/2026): il manuale Miele del modello H 618 non si trova online. Le voci «da confermare» vanno verificate sul forno."
+};
+
+const GAS_MR = {
+  id: "gas", nome: "Piano a gas Miele", path: "Piano cottura · Miele",
+  intro: "Piano a gas Miele in acciaio inox, 4 fuochi con griglie in ferro, manopole sulla destra e pulsante dell'accensione elettrica (⚡) sotto, con il coperchio scuro. Nelle ricette, con il profilo Andreina Marano, le indicazioni sul fuoco sono quelle per il gas: fuoco basso, medio, alto.",
+  dati: [["Fuochi", "4", "1 grande, 2 medi, 1 piccolo"], ["Accensione", "elettrica", "premi il pulsante ⚡ mentre giri e premi la manopola"], ["Contatore", "non pesa", "è a gas: puoi usarlo con il forno acceso"]],
+  liste: [
+    { titolo: "I fuochi", nota: "Dalla foto del piano. Le potenze sono quelle tipiche di questi fuochi, non lette sul piano.", righe: [["Davanti a sinistra, il grande", "rapido, circa 3 kW: acqua della pasta, padelle grandi, rosolare"], ["Dietro a sinistra, il piccolo", "ausiliario, circa 1 kW: moka, sughi che sobbollono, burro, latte, crema"], ["A destra, i due medi", "semirapidi, circa 1,7 kW: pentole e padelle medie"], ["Quale manopola", "di solito accanto a ogni manopola c'è un disegnino con il fuoco segnato"]] },
+    { titolo: "La fiamma", righe: [["Alta", "la fiamma non deve uscire dal fondo della pentola: oltre è gas sprecato e manici che scottano"], ["Al minimo", "sul fuoco piccolo per le cotture lente; per ore di cottura può servire uno spargifiamma"], ["Dall'induzione al gas", "livello 1–2 = minimo del fuoco piccolo · 3–4 basso · 5–6 medio · 7 medio-alto · 8–9 alto sul fuoco grande"]] },
+    { titolo: "Pulizia", righe: [["Spartifiamma e cappellotti", "a fuochi freddi; asciugali bene e rimettili dritti, o la fiamma esce storta"], ["Acciaio", "acqua calda e detergente neutro, panno morbido nel verso della satinatura"]] }
+  ],
+  pregi: [["Subito", "la fiamma si alza e si abbassa all'istante."], ["Ogni pentola", "va bene tutto, anche l'alluminio e la moka."], ["Libero dal contatore", "fuochi e forno insieme senza far saltare la corrente."]],
+  difetti: [["Calore disperso", "scalda bordi e manici: tieni le presine vicine."], ["Il minimo", "per un fuoco davvero basso usa quello piccolo."]],
+  nota: "Dati dalle foto del piano (04/12/2026): modello non indicato, potenze dei fuochi stimate."
+};
+
+const KENWOOD = {
+  id: "planetaria", nome: "Kenwood Chef XL Elite, impastatrice planetaria", path: "Impastatrice · Kenwood",
+  intro: "Impastatrice planetaria Kenwood Chef XL Elite (serie KVL6), argento, 1400 W, ciotola in acciaio inox da 6,7 litri con manici e coperchio paraschizzi. Manopola della velocità sul fianco: O (spenta), fold (mescolamento lentissimo), min, le velocità intermedie e max, più la funzione pulse. Tre attrezzi: gancio impastatore, frusta K e frusta a filo. Nelle ricette, con il profilo Andreina Marano, i passaggi in planetaria hanno attrezzi e velocità della Kenwood.",
+  dati: [["Potenza", "1400 W", "Motore a controllo elettronico"], ["Ciotola", "6,7 litri", "Acciaio inox, con manici"], ["Velocità", "min – max", "più fold e pulse"], ["Farina", "fino a 910 g", "negli impasti lievitati (dato Kenwood)"]],
+  liste: [
+    { titolo: "Attrezzi e velocità", nota: "Dalle indicazioni Kenwood per le impastatrici Chef.", righe: [["Gancio impastatore", "pane, pizza, focaccia, pan brioche, pasta fresca · da min fino a 1"], ["Frusta K", "frolla, torte, sbriciolate, impasti morbidi · da min a max"], ["Frusta a filo", "uova, albumi, panna · sali piano fino a max"], ["Fold", "per unire farina o albumi montati senza smontare"]] },
+    { titolo: "Quantità", righe: [["Farina", "fino a 910 g negli impasti lievitati"], ["Albumi", "fino a 16"], ["Di più", "dividi l'impasto e fallo in due volte"]] },
+    { titolo: "Con il contatore da 3 kW", righe: [["Assorbe", "fino a 1,4 kW con gli impasti duri"], ["Insieme", "non farla impastare mentre il forno preriscalda"]] }
+  ],
+  pregi: [["Ciotola grande", "6,7 litri: impasti grandi e fino a 16 albumi montati."], ["Fold", "mescola piano, come a mano: non smonta."], ["Robusta", "corpo in metallo pressofuso."]],
+  difetti: [["Gancio piano", "con il gancio non andare oltre la velocità 1."], ["Pesante", "meglio tenerla sempre sul piano."]],
+  nota: "Dati dalle schede Kenwood della Chef XL Elite (KVL6300S, KVL6320S): 1400 W, ciotola da 6,7 l, 910 g di farina, 16 albumi. Il codice esatto è sotto la base."
+};
+
 function scatti(nome){ if (!fornoCasa()) return ""; const f = FORNO.funzioni.find(x => x[1] === nome); return f ? ` (${f[0]} scatt${f[0] === 1 ? "o" : "i"})` : ""; }
 
 const GHISA = {
@@ -4311,7 +4365,7 @@ const IMPERIA = {
   nota: "Dati dalle schede dei rivenditori dell'Imperia Titania (art. 190): sfoglia 150 mm, 6 spessori, apertura rulli 0,2–2,2 mm, tagli 2 mm e 6,5 mm."
 };
 
-const ELETTRO = () => [fornoCasa() ? FORNO : fornoMa() ? FORNO_MA : null, induzioneCasa() ? PIASTRA : null, showNinja() ? NINJA : null, showNinja() ? GHISA : null, showNinja() ? VEGGIE : null, showNinja() ? PLANETARIA : null, showNinja() ? PADELLE : null, showNinja() ? IMPERIA : null].filter(Boolean);
+const ELETTRO = () => cucina() === "marano" ? [fornoMr() ? FORNO_MR : null, GAS_MR, KENWOOD].filter(Boolean) : [fornoCasa() ? FORNO : fornoMa() ? FORNO_MA : null, induzioneCasa() ? PIASTRA : null, showNinja() ? NINJA : null, showNinja() ? GHISA : null, showNinja() ? VEGGIE : null, showNinja() ? PLANETARIA : null, showNinja() ? PADELLE : null, showNinja() ? IMPERIA : null].filter(Boolean);
 
 function listeOf(E){ return E.liste || [E.consumi, E.tabella ? { titolo: "Indicazioni del manuale (con preriscaldamento)", righe: E.tabella } : null].filter(Boolean); }
 
@@ -4956,9 +5010,9 @@ function renderImpostazioni(){
   <div class="panel settings">
     <div class="ck"><span><b>Scarica ricettario</b><br><span class="tip">PDF con tutto il ricettario, intere sezioni, singole ricette e le schede degli elettrodomestici. I menù si scaricano dalla loro pagina.</span><br><a class="btn ghost" href="#scarica" style="margin-top:8px;display:inline-block;text-decoration:none">Scarica ricettario</a></span></div>
     <label class="ck"><input type="checkbox" id="set-padelle" ${acciaio() ? "checked" : ""}><span><b>Uso padelle in acciaio</b><br><span class="tip">Con la spunta le ricette sul fuoco sono scritte per l'acciaio, senza per l'antiaderente.</span></span></label>
-    <div class="ck"><span><b>Chi usa il ricettario su questo dispositivo</b><br><span class="seg" style="margin-top:8px;display:inline-flex"><button type="button" data-profilo="federico" aria-pressed="${persona() === "federico"}">Federico</button><button type="button" data-profilo="andreina" aria-pressed="${persona() === "andreina"}">Andreina Roma</button><button type="button" data-profilo="altro" aria-pressed="${persona() === "altro"}">Altri</button></span><br><span class="tip">Te lo chiedo anche a ogni apertura del ricettario.</span></span></div>
-    ${federico() ? `    <label class="ck"><input type="checkbox" id="set-forno" ${flagOn("ricettario-fornocasa") ? "checked" : ""}><span><b>Uso il mio forno di casa</b> (${persona() === "andreina" ? "IKEA MATTRADITION" : "IKEA, tipo FXJM6"})<br><span class="tip">Con la spunta ricette e tempi sono scritti per il tuo forno: ${persona() === "andreina" ? "funzioni della manopola, ripiani, spia del preriscaldamento" : "funzioni con gli scatti della manopola, ripiani, preriscaldamento"}. Senza, indicazioni per un forno generico e niente scheda del forno.</span></span></label>
-    <label class="ck"><input type="checkbox" id="set-induzione" ${induzioneCasa() ? "checked" : ""}><span><b>Uso il mio piano a induzione</b> (IKEA)<br><span class="tip">Con la spunta le ricette sul fuoco hanno i livelli del tuo piano e il riquadro «Sul tuo piano a induzione». Senza, indicazioni per un fornello normale e niente scheda della piastra.</span></span></label>
+    <div class="ck"><span><b>Chi usa il ricettario su questo dispositivo</b><br><span class="seg" style="margin-top:8px;display:inline-flex"><button type="button" data-profilo="federico" aria-pressed="${persona() === "federico"}">Federico</button><button type="button" data-profilo="andreina" aria-pressed="${profilo() === "andreina"}">Andreina Roma</button><button type="button" data-profilo="marano" aria-pressed="${profilo() === "marano"}">Andreina Marano</button><button type="button" data-profilo="altro" aria-pressed="${persona() === "altro"}">Altri</button></span><br><span class="tip">Te lo chiedo anche a ogni apertura del ricettario.</span></span></div>
+    ${federico() ? `    <label class="ck"><input type="checkbox" id="set-forno" ${flagOn("ricettario-fornocasa") ? "checked" : ""}><span><b>Uso il mio forno di casa</b> (${cucina() === "marano" ? "Miele H 618" : persona() === "andreina" ? "IKEA MATTRADITION" : "IKEA, tipo FXJM6"})<br><span class="tip">Con la spunta ricette e tempi sono scritti per il tuo forno: ${persona() === "andreina" ? "funzioni della manopola, ripiani, spia del preriscaldamento" : "funzioni con gli scatti della manopola, ripiani, preriscaldamento"}. Senza, indicazioni per un forno generico e niente scheda del forno.</span></span></label>
+    ${cucina() === "marano" ? "" : `<label class="ck"><input type="checkbox" id="set-induzione" ${induzioneCasa() ? "checked" : ""}><span><b>Uso il mio piano a induzione</b> (IKEA)<br><span class="tip">Con la spunta le ricette sul fuoco hanno i livelli del tuo piano e il riquadro «Sul tuo piano a induzione». Senza, indicazioni per un fornello normale e niente scheda della piastra.</span></span></label>`}
 ` : ""}
     <label class="ck"><input type="checkbox" id="set-nutr" ${mostraNutr() ? "checked" : ""}><span><b>Mostra i valori nutrizionali</b><br><span class="tip">Nelle ricette un riquadro chiuso «Valori nutrizionali» (calorie, grassi, carboidrati, proteine, sale), che si apre toccandolo. Nei menù compare la spunta per vederli piatto per piatto.</span></span></label>
     <label class="ck"><input type="checkbox" id="set-consumi" ${mostraConsumi() ? "checked" : ""}><span><b>Mostra consumi e costi dell'energia</b><br><span class="tip">Nelle ricette, nei menù e nei PDF.</span></span></label>
@@ -4970,7 +5024,7 @@ function renderImpostazioni(){
   </div>`;
   document.getElementById("set-padelle").onchange = e => setPadelle(e.target.checked);
   if (federico()){ document.getElementById("set-forno").onchange = e => setFlag("ricettario-fornocasa", e.target.checked);
-  document.getElementById("set-induzione").onchange = e => setFlag("ricettario-induzione", e.target.checked); }
+  const si = document.getElementById("set-induzione"); if (si) si.onchange = e => setFlag("ricettario-induzione", e.target.checked); }
   document.querySelectorAll("[data-profilo]").forEach(b => b.onclick = () => { impostaProfilo(b.dataset.profilo); renderImpostazioni(); });
   document.getElementById("set-consumi").onchange = e => { setConsumi(e.target.checked); renderImpostazioni(); };
   document.getElementById("set-nutr").onchange = e => { setNutr(e.target.checked); renderImpostazioni(); };
@@ -5309,7 +5363,7 @@ function fasePassiva(f, d){
 }
 /* Contatore: potenza massima che forno e piano possono usare insieme, per cucina (kW) */
 // potenza impegnata 3 kW: il contatore regge senza limiti di tempo fino a 3,3 kW (+10%)
-const CONTATORE = { federico: 3.3, andreina: 3.3 };
+const CONTATORE = { federico: 3.3, andreina: 3.3, marano: 3.3 };
 function limiteKw(){ const c = cucina(); return c && CONTATORE[c] ? CONTATORE[c] : null; }
 // potenza media stimata di una fase (kW) e se occupa il forno
 function caricoFase(r, nome, insieme){
@@ -5320,6 +5374,7 @@ function caricoFase(r, nome, insieme){
   if (/raffredd|fuori dal frigo|in frigo|riposo|marinatura|lievitaz|puntata|appretto|ammollo/.test(n)) return { kw: 0, forno: false };
   if (tipo === "forno" && /cottura|in forno|forno/.test(n)) return { kw: 1.2, forno: true };
   if (/in forno/.test(n)) return { kw: 1, forno: true };
+  if (cucina() === "marano") return { kw: 0, forno: false }; // a Marano i fuochi sono a gas: non pesano sul contatore
   if (tipo !== "fornelli") return { kw: 0, forno: false };
   if (/stracott|cottura lenta|brasatura|sobboll|bollore leggero|stufat|caramell/.test(n)) return { kw: 0.4, forno: false };
   if (/bollore/.test(n)) return { kw: 2.3, forno: false };
