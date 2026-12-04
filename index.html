@@ -1818,53 +1818,121 @@ const RICETTE = [
     note: ["Al posto della focaccia va bene il pane che preferisci, e al posto del timo un'altra erba aromatica."]
   },
   {
-    id: "sbrisolona-nocciole", img: "sbrisolona", aggiunta: "2026-11-11T14:40:00+01:00",
-    titolo: "Sbrisolona con le nocciole",
+    id: "sbrisolona-nocciole", img: "sbrisolona", aggiunta: "2026-12-04T09:45:00+01:00",
+    titolo: "Sbrisolona e sbriciolata",
     sezione: "Dolci", sottosezione: "Torte",
     fonte: BATTISTI("https://www.instagram.com/p/DNizAyqMiFb/"),
     porzioni: 1, unitaPorzioni: ["teglia","teglie"],
     cont: { nome: "teglia", label: "impasto sbriciolato", forma: "rett", a: 30, b: 40, d: 36, n: 1, peso: 951 },
-    fasi: [
-      { nome: "Impasto a briciole", min: 10 },
-      { nome: "Sbriciolare in teglia", min: 5 },
-      { nome: "Preriscaldamento forno", min: 10, max: 15, parallelo: true },
-      { nome: "Cottura", min: 40 },
-      { nome: "Raffreddamento", min: 30 }
-    ],
     ninja: { ok: true, funzione: "Bake", temp: "145 °C", tempo: "circa 28–30 minuti", contenitore: "La teglia in dotazione (33 × 32 cm → circa 835 g di impasto) con carta forno, alta 1–1,5 cm. Imposta la teglia nella sezione Ingredienti e le dosi si ricalcolano.", passi: [
       "Fodera la teglia in dotazione con carta forno (niente stagnola) e sbriciolaci l'impasto senza schiacciarlo.",
       "Ribalta il forno in posizione d'uso, scegli Bake, 145 °C: 10 °C in meno del forno di casa.",
       "A fine preriscaldamento metti la teglia sulla griglia e cuoci circa 28–30 minuti (circa il 30% in meno), finché è dorata.",
       "Lasciala raffreddare nella teglia prima di spezzarla."
     ] },
+    scDip: true,
     cottura: { tipo: "forno", gen: { dettaglio: "Forno statico 155 °C", extra: "" }, dettaglio: "Statico 155 °C", preriscaldo: "Aspetta il segnale acustico", ma: { preriscaldo: "Statico a 155 °C: aspetta che si spenga la spia del termostato" }, forno: [
       { fase: "Cottura", funzione: "Statico", temp: "155 °C", ripiano: "2", tempo: "40 min" }
     ] },
-    strumenti: ["Ciotola", "Teglia rettangolare 30 × 40 cm", "Carta forno", "Coltello per tritare le nocciole"],
-    energia: [{ app: "forno", kwh: [0.75, 0.9], come: "preriscaldamento e 40 minuti a 155 °C" }, { app: "ninja", kwh: [0.5, 0.6], come: "in alternativa, nel Ninja", alt: true }],
+    cotturaSc: { sc: "c",
+      "nocciole": { tipo: "forno", gen: { dettaglio: "Forno statico 155 °C", extra: "" }, dettaglio: "Statico 155 °C", preriscaldo: "Aspetta il segnale acustico", ma: { preriscaldo: "Statico a 155 °C: aspetta che si spenga la spia del termostato" }, forno: [
+        { fase: "Cottura", funzione: "Statico", temp: "155 °C", ripiano: "2", tempo: "40 min" }
+      ] },
+      "ricotta-cioccolato": { tipo: "forno", gen: { dettaglio: "Forno statico 180 °C", extra: "A metà altezza, 25–35 minuti" }, dettaglio: "Statico 180 °C", preriscaldo: "Aspetta il segnale acustico", ma: { preriscaldo: "Statico a 180 °C: aspetta che si spenga la spia del termostato" }, forno: [
+        { fase: "Cottura", funzione: "Statico", temp: "180 °C", ripiano: "2", tempo: "25–35 min" }
+      ] }
+    },
+    fasi: [],
+    strumenti: [],
+    energia: [],
     gruppi: [
-      { nome: "Ingredienti", totale: true, ingredienti: [
-        { nome: "Farina 0", qta: 200, u: "g", k: ["Farina 0"] },
-        { nome: "Farina di mais fioretto", nota: "anche mais rostrato rosso", qta: 200, u: "g", k: ["Farina di mais"] },
-        { nome: "Zucchero", qta: 120, u: "g", k: ["Zucchero"] },
-        { nome: "Sale fino", qta: 2, u: "g", base: true },
-        { nome: "Vaniglia Bourbon", nota: "semi o polvere", qta: 3, u: "g", k: ["Vaniglia"] },
-        { nome: "Tuorli", qta: 2, u: "", k: ["Uova"] },
-        { nome: "Burro morbido", nota: "a temperatura ambiente", qta: 220, u: "g", k: ["Burro"] },
-        { nome: "Nocciole", nota: "metà intere, metà tritate grossolanamente", qta: 170, u: "g", k: ["Nocciole"] }
-      ]}
+      { nome: "Ingredienti", cond: true, condNome: "Ingredienti", totale: true, ingredienti: [] }
     ],
-    procedimento: [
-      "In una ciotola mescola le due farine, lo zucchero, il sale e la vaniglia.",
-      "Aggiungi i tuorli e il burro morbido a pezzetti e lavora con le mani solo finché si formano grosse briciole: non deve diventare un impasto compatto.",
-      "Trita grossolanamente metà delle nocciole e unisci tutte le nocciole alle briciole.",
-      "Sbriciola l'impasto nella teglia foderata di carta forno, senza schiacciarlo, alto 1–1,5 cm.",
-      { casa: "forno", si: "Preriscalda il forno in Statico (2 scatti) a 155 °C. Al segnale inforna sul ripiano 2 e cuoci 40 minuti, finché è dorata.", ma: "Preriscalda il forno in Statico a 155 °C. Quando si spegne la spia del termostato inforna sul ripiano 2 e cuoci 40 minuti, finché è dorata.", no: "Cuoci in forno statico già caldo a 155 °C per 40 minuti, a metà altezza, finché è dorata." },
-      "Lasciala raffreddare nella teglia prima di spezzarla."
-    ],
-    note: [
-      "Nella sbrisolona mantovana tradizionale ci sono le mandorle: qui le nocciole.",
-      "Buona con il gelato alla vaniglia e le ciliegie; in autunno con il sugolo d'uva fragola."
+    procedimento: [],
+    note: [],
+    condLabel: "Versione",
+    condimenti: [
+      { id: "nocciole", nome: "Sbrisolona con le nocciole", titolo: "Sbrisolona con le nocciole", fonte: BATTISTI("https://www.instagram.com/p/DNizAyqMiFb/"),
+        ingredienti: [],
+        gruppi: [
+          { nome: "Ingredienti", totale: true, ingredienti: [
+            { nome: "Farina 0", qta: 200, u: "g", k: ["Farina 0"] },
+            { nome: "Farina di mais fioretto", nota: "anche mais rostrato rosso", qta: 200, u: "g", k: ["Farina di mais"] },
+            { nome: "Zucchero", qta: 120, u: "g", k: ["Zucchero"] },
+            { nome: "Sale fino", qta: 2, u: "g", base: true },
+            { nome: "Vaniglia Bourbon", nota: "semi o polvere", qta: 3, u: "g", k: ["Vaniglia"] },
+            { nome: "Tuorli", qta: 2, u: "", k: ["Uova"] },
+            { nome: "Burro morbido", nota: "a temperatura ambiente", qta: 220, u: "g", k: ["Burro"] },
+            { nome: "Nocciole", nota: "metà intere, metà tritate grossolanamente", qta: 170, u: "g", k: ["Nocciole"] }
+          ]}
+        ],
+        fasi: [
+          { nome: "Impasto a briciole", min: 10 },
+          { nome: "Sbriciolare in teglia", min: 5 },
+          { nome: "Preriscaldamento forno", min: 10, max: 15, parallelo: true },
+          { nome: "Cottura", min: 40 },
+          { nome: "Raffreddamento", min: 30 }
+        ],
+        strumenti: ["Ciotola", "Teglia rettangolare 30 × 40 cm", "Carta forno", "Coltello per tritare le nocciole"],
+        energia: [{ app: "forno", kwh: [0.75, 0.9], come: "preriscaldamento e 40 minuti a 155 °C" }, { app: "ninja", kwh: [0.5, 0.6], come: "in alternativa, nel Ninja", alt: true }],
+        procedimento: [
+          "In una ciotola mescola le due farine, lo zucchero, il sale e la vaniglia.",
+          "Aggiungi i tuorli e il burro morbido a pezzetti e lavora con le mani solo finché si formano grosse briciole: non deve diventare un impasto compatto.",
+          "Trita grossolanamente metà delle nocciole e unisci tutte le nocciole alle briciole.",
+          "Sbriciola l'impasto nella teglia foderata di carta forno, senza schiacciarlo, alto 1–1,5 cm.",
+          { casa: "forno", si: "Preriscalda il forno in Statico (2 scatti) a 155 °C. Al segnale inforna sul ripiano 2 e cuoci 40 minuti, finché è dorata.", ma: "Preriscalda il forno in Statico a 155 °C. Quando si spegne la spia del termostato inforna sul ripiano 2 e cuoci 40 minuti, finché è dorata.", no: "Cuoci in forno statico già caldo a 155 °C per 40 minuti, a metà altezza, finché è dorata." },
+          "Lasciala raffreddare nella teglia prima di spezzarla."
+        ],
+        note: [
+          "Nella sbrisolona mantovana tradizionale ci sono le mandorle: qui le nocciole.",
+          "Buona con il gelato alla vaniglia e le ciliegie; in autunno con il sugolo d'uva fragola."
+        ] },
+      { id: "ricotta-cioccolato", nome: "Sbriciolata ricotta e cioccolato", titolo: "Sbriciolata con ricotta e cioccolato", img: "sbriciolata",
+        fonte: { nome: "Nel cassetto della cucina", url: "https://www.facebook.com/reel/992931420539951" },
+        cont: { nome: "teglia", label: "sbriciolata (base e ripieno)", forma: "tonda", a: 24, b: 24, d: 24, n: 1, peso: 1372 },
+        ninjaV: { ok: true, funzione: "Bake", temp: "170 °C", tempo: "circa 20–25 minuti", contenitore: "Una tortiera tonda non di alluminio, alta al massimo 5–6 cm: sotto la resistenza ci sono circa 7,5 cm. Imposta la misura nella sezione Ingredienti e le dosi si ricalcolano.", passi: [
+          "Prepara la sbriciolata nella tortiera foderata di carta forno, come nella ricetta.",
+          "Ribalta il forno in posizione d'uso, scegli Bake, 170 °C: 10 °C in meno del forno di casa.",
+          "A fine preriscaldamento metti la tortiera sulla griglia e cuoci circa 20–25 minuti, finché la superficie è asciutta.",
+          "Lasciala raffreddare del tutto nella tortiera prima di tagliarla."
+        ] },
+        ingredienti: [],
+        gruppi: [
+          { nome: "Per la base", ingredienti: [
+            { nome: "Farina 00", nota: "va bene anche la 0", qta: 300, u: "g", k: ["Farina 00"] },
+            { nome: "Zucchero", qta: 100, u: "g", k: ["Zucchero"] },
+            { nome: "Cacao amaro in polvere", qta: 25, u: "g", k: ["Cacao amaro"] },
+            { nome: "Lievito per dolci", nota: "mezza bustina", qta: 8, u: "g", k: ["Lievito per dolci"] },
+            { nome: "Sale fino", qta: 2, u: "g", base: true },
+            { nome: "Estratto di vaniglia", nota: "1 cucchiaino", qta: 5, u: "g", k: ["Estratto di vaniglia"] },
+            { nome: "Burro freddo", nota: "a pezzetti", qta: 130, u: "g", k: ["Burro"] },
+            { nome: "Uovo", qta: 1, u: "", k: ["Uova"] }
+          ]},
+          { nome: "Per il ripieno", ingredienti: [
+            { nome: "Ricotta", nota: "ben sgocciolata", qta: 500, u: "g", k: ["Ricotta"] },
+            { nome: "Zucchero a velo", qta: 100, u: "g", k: ["Zucchero a velo"] },
+            { nome: "Cioccolato fondente", nota: "in gocce o tritato", qta: 150, u: "g", k: ["Cioccolato"] }
+          ]}
+        ],
+        fasi: [
+          { nome: "Impasto a briciole", min: 10 },
+          { nome: "Crema di ricotta", min: 5 },
+          { nome: "Montare nella tortiera", min: 5 },
+          { nome: { casa: "forno", si: "Preriscaldamento in Statico", ma: "Preriscaldamento in Statico", no: "Preriscaldamento forno" }, min: 10, max: 15, parallelo: true },
+          { nome: "Cottura", min: 25, max: 35 },
+          { nome: "Raffreddamento", min: 60, attesa: true }
+        ],
+        strumenti: [{ casa: "fede", si: "Planetaria Ariete Moderna con la frusta a foglia (o una ciotola)", no: "Ciotola" }, "Seconda ciotola per la crema", { casa: "fede", si: "Tortiera tonda Ø 24 cm (con la tua Ø 26 imposta 26 nella sezione Ingredienti)", no: "Tortiera tonda Ø 24 cm" }, "Carta forno"],
+        energia: [{ app: "forno", kwh: [0.8, 1.0], come: "preriscaldamento e 25–35 minuti a 180 °C" }, { app: "ninja", kwh: [0.45, 0.6], come: "in alternativa, nel Ninja", alt: true }],
+        procedimento: [
+          { casa: "fede", si: "Nella ciotola della planetaria con la frusta a foglia mescola farina, zucchero, cacao, lievito e sale a velocità 1. Aggiungi il burro freddo a pezzetti, l'uovo e la vaniglia e lavora a velocità 1–2 solo finché si formano briciole grossolane: fermati prima che diventi un impasto compatto.", no: "In una ciotola mescola farina, zucchero, cacao, lievito e sale. Aggiungi il burro freddo a pezzetti, l'uovo e la vaniglia e lavora con la punta delle dita solo finché si formano briciole grossolane: non deve diventare un impasto compatto." },
+          "In un'altra ciotola lavora la ricotta con lo zucchero a velo fino a una crema liscia, poi unisci il cioccolato.",
+          "Fodera la tortiera con carta forno. Versa circa due terzi delle briciole e premile appena con le dita, alzandole un poco sul bordo.",
+          "Stendi la crema di ricotta lasciando libero un centimetro dal bordo e coprila con le briciole rimaste, senza schiacciarle.",
+          { casa: "forno", si: "Preriscalda il forno in Statico (2 scatti) a 180 °C. Al segnale inforna sul ripiano 2 e cuoci circa 25 minuti; se la superficie non è ancora asciutta, lasciala altri 5–10 minuti.", ma: "Preriscalda il forno in Statico a 180 °C. Quando si spegne la spia del termostato inforna sul ripiano 2 e cuoci circa 25 minuti; se la superficie non è ancora asciutta, lasciala altri 5–10 minuti.", no: "Cuoci in forno statico già caldo a 180 °C, a metà altezza, per circa 25 minuti; se la superficie non è ancora asciutta, lasciala altri 5–10 minuti." },
+          "Lasciala raffreddare del tutto nella tortiera, meglio ancora qualche ora in frigo: il ripieno si rassoda e si taglia a fette pulite."
+        ],
+        note: ["Se la ricotta è molto umida, lasciala scolare in un colino in frigo per qualche ora: il ripieno resta più compatto."] }
     ]
   },
   {
@@ -3077,6 +3145,7 @@ const ART = {
   spaghettifreddi: `<svg viewBox="0 0 160 120" aria-hidden="true"><ellipse cx="80" cy="108" rx="62" ry="6" fill="#000" opacity=".08"/><ellipse cx="80" cy="64" rx="64" ry="44" fill="#f3f1ec" stroke="#d7d2c8" stroke-width="2"/><g fill="none" stroke="#e9c766" stroke-width="3" stroke-linecap="round"><path d="M44 62c10-14 30-16 44-6s28 8 32-2"/><path d="M46 72c12-10 32-10 44-2s26 6 30-4"/><path d="M52 80c14-8 30-6 40 0s20 4 26-4"/><path d="M50 54c14-10 34-10 46 0"/></g><g fill="#d33a2a"><circle cx="62" cy="62" r="6"/><circle cx="86" cy="58" r="5"/><circle cx="100" cy="72" r="6"/><circle cx="72" cy="78" r="5"/></g><g fill="#f0a32a"><circle cx="78" cy="68" r="4"/></g><g fill="#3f7a35"><ellipse cx="90" cy="46" rx="7" ry="3.5" transform="rotate(-20 90 46)"/><ellipse cx="98" cy="48" rx="6" ry="3" transform="rotate(30 98 48)"/></g></svg>`,
   brasato: `<svg viewBox="0 0 160 120" aria-hidden="true"><ellipse cx="80" cy="108" rx="62" ry="6" fill="#000" opacity=".08"/><ellipse cx="80" cy="64" rx="64" ry="44" fill="#f3f1ec" stroke="#d7d2c8" stroke-width="2"/><path d="M34 70c0-16 18-24 34-22 14 2 20 14 16 26-4 12-22 16-34 12-10-3-16-8-16-16z" fill="#f4e6b8"/><path d="M42 68c4-6 12-10 22-8" stroke="#e6d39c" stroke-width="3" fill="none"/><path d="M78 52c12-8 34-6 42 6 6 10-2 24-18 26-16 2-30-6-30-18 0-6 2-10 6-14z" fill="#5b2a1c"/><path d="M84 58c10-6 26-4 32 4" stroke="#7a3a24" stroke-width="3" fill="none"/><path d="M70 82c20 4 44 2 56-8" stroke="#6e2c1c" stroke-width="7" fill="none" stroke-linecap="round" opacity=".8"/><circle cx="56" cy="66" r="5" fill="#7a3a24" opacity=".85"/></svg>`,
   toastcipolle: `<svg viewBox="0 0 160 120" aria-hidden="true"><ellipse cx="80" cy="108" rx="62" ry="6" fill="#000" opacity=".08"/><rect x="18" y="46" width="124" height="54" rx="10" fill="#c99a5c"/><rect x="22" y="50" width="116" height="46" rx="8" fill="#e2b778"/><path d="M36 70c0-14 12-22 30-22s30 8 30 22-12 20-30 20-30-6-30-20z" fill="#d79a3c"/><path d="M38 70h56" stroke="#7a4a1c" stroke-width="5"/><path d="M40 72c8 4 16 2 22 6s18 2 30-4" stroke="#f4dd8a" stroke-width="3" fill="none"/><g stroke="#b27a2a" stroke-width="1.6" opacity=".6"><path d="M48 58l10 8M60 54l12 10M74 54l10 8"/></g><path d="M86 66c4-14 20-22 34-14 10 6 10 22-2 30-12 8-30 4-32-6z" fill="#c78a34"/><path d="M90 70c6 2 18 2 26-4" stroke="#f4dd8a" stroke-width="3" fill="none"/><path d="M92 68c8-2 16-6 24-2" stroke="#6b3a14" stroke-width="3" fill="none"/></svg>`,
+  sbriciolata: `<svg viewBox="0 0 160 120" aria-hidden="true"><ellipse cx="80" cy="108" rx="64" ry="6" fill="#000" opacity=".08"/><ellipse cx="80" cy="98" rx="70" ry="13" fill="#f3f1ec" stroke="#d7d2c8" stroke-width="2"/><path d="M34 66h92v24H34z" fill="#5b3622"/><path d="M34 50h92v16H34z" fill="#fbf6ea"/><g fill="#3b2416"><circle cx="46" cy="58" r="2.4"/><circle cx="60" cy="55" r="2"/><circle cx="72" cy="61" r="2.4"/><circle cx="88" cy="56" r="2"/><circle cx="100" cy="61" r="2.4"/><circle cx="114" cy="56" r="2"/></g><path d="M34 52c2-8 8-12 13-8 3-6 10-8 14-2 4-6 11-6 14 0 4-6 11-6 14 1 4-5 11-5 14 1 4-4 10-3 12 3 3 0 4 2 4 5z" fill="#6b3f26"/><g fill="#4a2a18"><circle cx="44" cy="44" r="3"/><circle cx="66" cy="42" r="3.4"/><circle cx="90" cy="43" r="3"/><circle cx="110" cy="45" r="3.2"/></g><g fill="#8a5a3a" opacity=".8"><circle cx="54" cy="47" r="2"/><circle cx="78" cy="46" r="2.2"/><circle cx="100" cy="47" r="2"/><circle cx="120" cy="48" r="1.8"/></g></svg>`,
   sbrisolona: `<svg viewBox="0 0 160 120" aria-hidden="true"><ellipse cx="80" cy="108" rx="62" ry="6" fill="#000" opacity=".08"/><ellipse cx="80" cy="66" rx="64" ry="40" fill="#f3f1ec" stroke="#d7d2c8" stroke-width="2"/><g fill="#d9a441"><path d="M30 64l18-14 16 8-6 18-20 2z"/><path d="M62 52l22-8 14 12-12 14-20-4z"/><path d="M98 52l20 2 8 14-14 10-16-8z"/><path d="M50 78l18-4 12 12-12 10-16-6z"/><path d="M84 76l20 0 6 12-16 8-14-8z"/></g><g fill="#b98128" opacity=".7"><circle cx="46" cy="62" r="2"/><circle cx="74" cy="56" r="2"/><circle cx="108" cy="62" r="2"/><circle cx="62" cy="86" r="2"/><circle cx="96" cy="84" r="2"/></g><g fill="#8a5a2a"><ellipse cx="56" cy="68" rx="4" ry="3.3"/><ellipse cx="88" cy="64" rx="4" ry="3.3"/><ellipse cx="116" cy="72" rx="4" ry="3.3"/><ellipse cx="74" cy="86" rx="4" ry="3.3"/></g><g fill="#a4142a"><circle cx="128" cy="44" r="6"/><circle cx="138" cy="50" r="5"/></g><path d="M128 38c2-8 8-12 12-12M138 45c0-6 2-12 2-19" stroke="#3f6a2a" stroke-width="1.6" fill="none"/></svg>`,
   pastapollo: `<svg viewBox="0 0 160 120" aria-hidden="true"><ellipse cx="80" cy="108" rx="62" ry="6" fill="#000" opacity=".08"/><ellipse cx="80" cy="64" rx="64" ry="44" fill="#f3f1ec" stroke="#d7d2c8" stroke-width="2"/><g fill="none" stroke="#efd38a" stroke-width="7" stroke-linecap="round"><path d="M42 62c14-12 32-12 46-2s28 8 34-2"/><path d="M44 76c14-10 34-10 46-2s24 6 30-4"/></g><g fill="none" stroke="#e0bd6a" stroke-width="2"><path d="M42 62c14-12 32-12 46-2s28 8 34-2"/></g><g fill="#c99a68"><path d="M58 56l10-3 4 8-10 3z"/><path d="M92 62l12-2 2 8-12 2z"/><path d="M70 74l10 0 1 8-11 0z"/></g><g fill="#7a5232"><ellipse cx="80" cy="56" rx="6" ry="4"/><ellipse cx="104" cy="78" rx="5" ry="3.5"/><ellipse cx="56" cy="80" rx="5" ry="3.5"/></g><g fill="#f4f1e8"><circle cx="66" cy="66" r="1.6"/><circle cx="88" cy="70" r="1.6"/><circle cx="98" cy="58" r="1.4"/><circle cx="76" cy="82" r="1.4"/></g></svg>`,
   pure: `<svg viewBox="0 0 160 120" aria-hidden="true"><ellipse cx="80" cy="108" rx="62" ry="6" fill="#000" opacity=".08"/><ellipse cx="80" cy="64" rx="64" ry="44" fill="#f3f1ec" stroke="#d7d2c8" stroke-width="2"/><path d="M40 70c-2-16 14-28 40-28s44 12 40 28c-4 14-22 20-40 20s-38-6-40-20z" fill="#f6e7b0"/><path d="M50 64c8-10 22-14 34-12M60 74c12 4 28 4 40-4M54 56c6-4 14-6 22-6" stroke="#e8d38a" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="82" cy="62" rx="9" ry="5" fill="#f7d36a"/><ellipse cx="80" cy="61" rx="4" ry="2" fill="#fbe7a0"/><g fill="#3f7a35"><circle cx="66" cy="60" r="1.4"/><circle cx="96" cy="68" r="1.4"/><circle cx="72" cy="72" r="1.2"/></g></svg>`,
@@ -3172,6 +3241,7 @@ const CONSERVA = {
   "brasato": { a: "No: appena tiepido va in frigo.", f: "3 giorni con il suo sugo, in un contenitore chiuso: il giorno dopo è ancora più buono.", z: "Fino a 3 mesi, a fette con il sugo.", r: "Dal frigo: a fette nel suo sugo, in un tegame col coperchio a fuoco basso, 8–10 minuti. Dal freezer: scongela in frigo la notte prima, poi come dal frigo." },
   "toast-zuppa-cipolle": { a: "No: il toast va mangiato caldo.", f: "La zuppa di cipolle 3 giorni in un contenitore chiuso; il toast si fa al momento.", z: "La zuppa di cipolle fino a 3 mesi.", r: "La zuppa di cipolle dal frigo: in un pentolino a fuoco basso, 5 minuti. Dal freezer: direttamente nel pentolino col coperchio a fuoco basso. Il toast si prepara al momento." },
   "sbrisolona-nocciole": { a: "Fino a 2 settimane in una scatola di latta o in un barattolo chiuso.", f: "No: si ammorbidisce.", z: "Fino a 2 mesi.", r: "Non serve. Se si è ammorbidita, 5 minuti in forno a 150 °C la fanno tornare croccante; dal freezer basta mezz'ora a temperatura ambiente." },
+  "sbrisolona-nocciole|ricotta-cioccolato": { a: "No: con la ricotta va in frigo appena fredda.", f: "3 giorni, coperta o in un contenitore chiuso.", z: "Fino a 1 mese, a fette avvolte una per una.", r: "Dal frigo è buona così, fredda; se la preferisci meno compatta tirala fuori 15–20 minuti prima. Dal freezer: in frigo la notte prima." },
   "pasta-pollo-funghi": { a: "No.", f: "1–2 giorni in un contenitore chiuso.", z: "No.", r: "Dal frigo: in padella a fuoco medio con un goccio d'acqua o di latte, 3–4 minuti, mescolando." },
   "scaloppine": { a: "No.", f: "1–2 giorni con il loro sughetto; scaldale in padella con un goccio d'acqua.", z: "No.", r: "Dal frigo: in padella con il loro sughetto e un cucchiaio d'acqua, a fuoco basso col coperchio, 3–4 minuti." },
   "maionese-aglio-orsino": { a: "No: con l'uovo crudo mai fuori dal frigo.", f: "Al massimo 1–2 giorni in un barattolo chiuso.", z: "No: l'emulsione si separa.", r: "Non si scalda: mescolala un attimo prima di servirla." },
@@ -3207,11 +3277,16 @@ function scRes(x, sc){
 }
 function applyCond(r, sc){
   if (!hasDims(r)) return;
-  if (!r._base) r._base = { gruppi: r.gruppi.slice(), fonte: r.fonte, proc: r.procedimento.slice(), note: (r.noteFisse || r.note || []).slice(), fasi: r.fasi.map(f => ({ ...f })), strumenti: (r.strumenti || []).slice(), energia: (r.energia || []).slice(), passi: r.piastra ? r.piastra.passi.slice() : null, attenzioni: r.piastra ? (r.piastra.attenzioni || []).slice() : null };
+  if (!r._base) r._base = { gruppi: r.gruppi.slice(), fonte: r.fonte, proc: r.procedimento.slice(), note: (r.noteFisse || r.note || []).slice(), fasi: r.fasi.map(f => ({ ...f })), strumenti: (r.strumenti || []).slice(), energia: (r.energia || []).slice(), passi: r.piastra ? r.piastra.passi.slice() : null, attenzioni: r.piastra ? (r.piastra.attenzioni || []).slice() : null, cont: r.cont, ninja: r.ninja, img: r.img };
   sc = sceltaValida(r, sc || condSel(r)); r.scelta = sc; r.condScelto = sc.c;
   const its = sceltaItems(r, sc), B = r._base, cat = k => its.flatMap(i => i[k] || []);
   DIMS(r).forEach((d, k) => { const g = B.gruppi.find(x => d.key === "c" ? x.cond === true : x.cond === d.key); if (g){ g.ingredienti = its[k].ingredienti; g.nome = (g.condNome || d.label) + ": " + its[k].nome.toLowerCase(); } });
-  r.gruppi = B.gruppi.filter(g => g.ingredienti.length);
+  // una versione può avere più gruppi di ingredienti (gruppi: […]) al posto del gruppo della scelta
+  r.gruppi = B.gruppi.flatMap(g => { const k = DIMS(r).findIndex(d => d.key === "c" ? g.cond === true : g.cond === d.key); return k >= 0 && its[k].gruppi ? its[k].gruppi : [g]; }).filter(g => g.ingredienti.length);
+  // tortiera o teglia, Ninja e disegno propri della versione
+  const ci = its.find(i => i.cont); r.cont = ci ? ci.cont : B.cont;
+  const ii = its.find(i => i.img); r.img = ii ? ii.img : B.img;
+  const nv = its.find(i => i.ninjaV); r.ninja = nv ? nv.ninjaV : B.ninja;
   const fi = its.find(i => i.fonte); r.fonte = fi ? fi.fonte : B.fonte;
   r.procedimento = cat("prima").concat(B.proc, cat("procedimento"), cat("dopo"));
   r.note = cat("note").concat(B.note);
@@ -3316,7 +3391,7 @@ const NUTR = {
   "Bicarbonato": [0, 0, 0, 0, 0, 0, 0, 68], "Lievito per dolci": [100, 0, 0, 25, 0, 0, 0, 17], "Lievito di birra": [100, 0.4, 0.1, 11, 0, 7, 12, 0.05],
   "Brodo": [5, 0.2, 0.1, 0.3, 0.2, 0, 0.5, 0.8], "Brodo vegetale": [5, 0, 0, 1, 0.5, 0, 0.2, 0],
   "Marmellata": [250, 0, 0, 62, 58, 1, 0.4, 0], "Miele": [304, 0, 0, 81, 80, 0, 0.4, 0], "Sciroppo d'acero": [260, 0.1, 0, 67, 60, 0, 0, 0],
-  "Zucchero": [400, 0, 0, 100, 100, 0, 0, 0], "Zucchero a velo": [400, 0, 0, 100, 100, 0, 0, 0], "Zucchero di canna": [390, 0, 0, 98, 97, 0, 0, 0],
+  "Zucchero": [400, 0, 0, 100, 100, 0, 0, 0], "Zucchero a velo": [400, 0, 0, 100, 100, 0, 0, 0], "Ricotta": [146, 10.9, 7, 3.5, 3.5, 0, 8.8, 0.25], "Zucchero di canna": [390, 0, 0, 98, 97, 0, 0, 0],
   // vino e marsala in cottura: l'alcol evapora quasi tutto, restano gli zuccheri
   "Marsala": [50, 0, 0, 12, 12, 0, 0, 0], "Vino bianco": [5, 0, 0, 0.6, 0.6, 0, 0, 0], "Vino rosso": [5, 0, 0, 0.6, 0.6, 0, 0, 0],
   "Limone": [30, 0.2, 0, 6, 2.5, 2, 0.6, 0]
@@ -3621,7 +3696,7 @@ function renderList(){
 }
 
 /* ---------- Scheda ricetta ---------- */
-function tgState(r){ if (!state.tg) state.tg = {}; if (!state.tg[r.id]) state.tg[r.id] = { ...r.cont, h: 0 }; return state.tg[r.id]; }
+function tgState(r){ if (!state.tg) state.tg = {}; if (!state.tg[r.id] || (state.tg[r.id].label && state.tg[r.id].label !== r.cont.label)) state.tg[r.id] = { ...r.cont, h: 0 }; return state.tg[r.id]; }
 function tgUsaH(r){ const t = tgState(r); return r.cont.nome === "stampo" && t.h > 0 && r.cont.h > 0; }
 function tgArea(t){ return t.forma === "tonda" ? (t.d / 2) * (t.d / 2) * 3.14 : t.a * t.b; }
 function tgDens(r){ return r.cont.peso / (r.cont.n * tgArea(r.cont)); }
@@ -3795,7 +3870,7 @@ function renderRecipe(r){
 
   const setF = nf => { if (!(nf > 0)) return;
     if (mc){
-      if (r.cont){ const tt = state.tg[r.id] || {}; setDish(mc, r, { tg: Object.fromEntries(["forma", "a", "b", "d", "n", "h", "chiuso"].filter(k => tt[k] != null).map(k => [k, tt[k]])) }); }
+      if (r.cont){ const tt = state.tg[r.id] || {}; setDish(mc, r, { tg: { ...Object.fromEntries(["forma", "a", "b", "d", "n", "h", "chiuso"].filter(k => tt[k] != null).map(k => [k, tt[k]])), lab: r.cont.label } }); }
       else if (perPersone(r)){ const n = Math.max(1, Math.round(nf * r.porzioni)), c = dishCfg(mc, r); if (n === menuPersone(mc)){ delete c.persone; setDish(mc, r, {}); } else setDish(mc, r, { persone: n }); }
       else setDish(mc, r, { porz: nf * r.porzioni });
     } else state.factor[r.id] = nf;
@@ -3829,7 +3904,7 @@ function renderRecipe(r){
   app.querySelectorAll("[data-x]").forEach(b => b.onclick = () => setF(parseFloat(b.dataset.x)));
   renderRecipeVotoBind(r);
   nutrBind(r);
-  app.querySelectorAll("select.cond-sel[data-dim]").forEach(cs => cs.onchange = () => { const y = scrollY; if (mc) setDish(mc, r, { sc: { ...dishSc(mc, r), [cs.dataset.dim]: cs.value } }); else setCond(r, { ...r.scelta, [cs.dataset.dim]: cs.value }); renderRecipe(r); scrollTo(0, y); });
+  app.querySelectorAll("select.cond-sel[data-dim]").forEach(cs => cs.onchange = () => { const y = scrollY; if (mc) setDish(mc, r, { sc: { ...dishSc(mc, r), [cs.dataset.dim]: cs.value } }); else { const c0 = r.cont; setCond(r, { ...r.scelta, [cs.dataset.dim]: cs.value }); if (r.cont !== c0){ delete state.factor[r.id]; if (state.tg) delete state.tg[r.id]; } } renderRecipe(r); scrollTo(0, y); });
   const reset = document.getElementById("reset"); if (reset) reset.onclick = () => setF(1);
   app.querySelectorAll(".qty input").forEach(inp => {
     const base = parseFloat(inp.dataset.base);
@@ -5201,20 +5276,23 @@ function dishCfg(m, r){ return (m.dish && m.dish[r.id]) || {}; }
 function setDish(m, r, patch){ m.dish = m.dish || {}; m.dish[r.id] = { ...dishCfg(m, r), ...patch }; persist(); }
 function perPersone(r){ return r.unitaPorzioni[0] === "persona"; }
 function dishSc(m, r){ return hasDims(r) ? sceltaValida(r, dishCfg(m, r).sc || r.scelta) : null; }
-function dishTg(m, r){ return r.cont ? { ...r.cont, h: 0, ...(dishCfg(m, r).tg || {}) } : null; }
+// teglia o stampo della versione scelta nel menù (può cambiare da una versione all'altra)
+function dishCont(m, r){ return hasDims(r) ? conCond(r, dishSc(m, r), () => r.cont, false) : r.cont; }
+function dishTgOwn(m, r){ const t = dishCfg(m, r).tg || {}, c = dishCont(m, r); return t.lab && c && t.lab !== c.label ? {} : t; }
+function dishTg(m, r){ const c = dishCont(m, r); if (!c) return null; const t = dishCfg(m, r).tg || {}; return { ...c, h: 0, ...(t.lab && t.lab !== c.label ? {} : t), label: c.label }; }
 /* esegue fn(f) con la ricetta impostata come nel menù (scelte, teglia) e f = fattore delle dosi */
 function conDish(m, r, fn, conTitolo = false){
   if (!state.tg) state.tg = {};
-  const t = dishTg(m, r), had = r.id in state.tg, old = state.tg[r.id];
-  if (t) state.tg[r.id] = t;
+  const had = r.id in state.tg, old = state.tg[r.id];
   try {
     return conCond(r, dishSc(m, r), () => {
+      const t = dishTg(m, r); if (t) state.tg[r.id] = t; // dopo la scelta: la teglia può dipendere dalla versione
       const c = dishCfg(m, r), pr = c.pronti || {}, savedF = r.fasi;
       if (Object.values(pr).some(Boolean)) r.fasi = (r.fasi || []).filter(x => !(x.sub && pr[x.sub]));
       const f = r.cont ? tgFactor(r) : perPersone(r) ? (c.persone || menuPersone(m)) / r.porzioni : (c.porz || r.porzioni) / r.porzioni;
       try { return fn(f); } finally { r.fasi = savedF; }
     }, conTitolo);
-  } finally { if (t){ if (had) state.tg[r.id] = old; else delete state.tg[r.id]; } }
+  } finally { if (had) state.tg[r.id] = old; else delete state.tg[r.id]; }
 }
 function dishDose(m, r){ return conDish(m, r, f => r.cont ? tgText(r) : `${fmt(r.porzioni * f)} ${porzLabel(r, r.porzioni * f)}`); }
 function qtaTxt(q){ return [...q].map(([u, v]) => { if (u.startsWith("#") || PEZZI[u]){ const n = Math.max(1, Math.ceil(v - 0.05)), l = PEZZI[u] ? uLab(u, n) : contaNum(u.slice(1), n); return `${n}${l ? " " + l : ""}`; } return `${fmt(v)} ${u}`; }).join(" + "); }
@@ -5369,11 +5447,11 @@ function dishCtl(m, r){
   let h = DIMS(r).map(d => `<label class="dc"><span>${esc(d.label)}</span><select class="cond-sel" data-mdim="${d.key}" data-r="${id}">${d.items.map(it => `<option value="${it.id}" ${dishSc(m, r)[d.key] === it.id ? "selected" : ""}>${esc(it.nome)}</option>`).join("")}</select></label>`).join("");
   h += subCtl("msub", id, conDish(m, r, () => subPrep(r)), c.pronti || {});
   if (r.cont){
-    const t = dishTg(m, r);
-    h += `<label class="dc"><span>${r.cont.nome === "teglia" ? "Teglia" : "Stampo"}</span><select class="cond-sel" data-mforma="${id}"><option value="rett" ${t.forma === "rett" ? "selected" : ""}>Rettangolare</option><option value="tonda" ${t.forma === "tonda" ? "selected" : ""}>Tondo</option></select></label>
+    const t = dishTg(m, r), cn = t.nome;
+    h += `<label class="dc"><span>${cn === "teglia" ? "Teglia" : "Stampo"}</span><select class="cond-sel" data-mforma="${id}"><option value="rett" ${t.forma === "rett" ? "selected" : ""}>Rettangolare</option><option value="tonda" ${t.forma === "tonda" ? "selected" : ""}>Tondo</option></select></label>
       <span class="dc dims">${t.forma === "rett" ? `<span class="qty"><input data-mtg="a" data-r="${id}" inputmode="decimal" value="${fmt(t.a)}" aria-label="Primo lato in cm"></span><span>×</span><span class="qty"><input data-mtg="b" data-r="${id}" inputmode="decimal" value="${fmt(t.b)}" aria-label="Secondo lato in cm"><span class="u">cm</span></span>`
         : `<span>Ø</span><span class="qty"><input data-mtg="d" data-r="${id}" inputmode="decimal" value="${fmt(t.d)}" aria-label="Diametro in cm"><span class="u">cm</span></span>`}
-      ${r.cont.nome === "stampo" ? `<span>h</span><span class="qty"><input data-mtg="h" data-r="${id}" inputmode="decimal" value="${fmt(t.h)}" aria-label="Altezza in cm, 0 per non considerarla"><span class="u">cm</span></span>` : ""}
+      ${cn === "stampo" ? `<span>h</span><span class="qty"><input data-mtg="h" data-r="${id}" inputmode="decimal" value="${fmt(t.h)}" aria-label="Altezza in cm, 0 per non considerarla"><span class="u">cm</span></span>` : ""}
       <span>quante?</span><span class="qty"><input data-mtg="n" data-r="${id}" inputmode="numeric" value="${fmt(t.n)}" aria-label="Quante" style="width:40px"></span></span>`;
   } else if (perPersone(r)) h += `<span class="dc"><span>Persone</span>${miniStep("mpers", id, c.persone || menuPersone(m), "Persone per " + r.titolo)}${c.persone && c.persone !== menuPersone(m) ? ` <button type="button" class="mreset" data-mreset="${id}">come il menù (${menuPersone(m)})</button>` : ""}</span>`;
   else h += `<span class="dc"><span>Quantità</span><span class="qty"><input data-mporz="${id}" inputmode="decimal" value="${fmt(c.porz || r.porzioni)}" aria-label="Quantità"><span class="u">${esc(r.unitaPorzioni[1])}</span></span></span>`;
@@ -5431,8 +5509,8 @@ function renderMenu(m){
   const R = id => RICETTE.find(x => x.id === id);
   app.querySelectorAll("[data-mdim]").forEach(el => el.onchange = () => { const r = R(el.dataset.r); setDish(m, r, { sc: { ...dishSc(m, r), [el.dataset.mdim]: el.value } }); redraw(); });
   app.querySelectorAll("[data-msub]").forEach(el => el.onchange = () => { const r = R(el.dataset.sr), c = dishCfg(m, r); setDish(m, r, { pronti: { ...(c.pronti || {}), [el.dataset.msub]: el.value === "pronta" } }); redraw(); });
-  app.querySelectorAll("[data-mforma]").forEach(el => el.onchange = () => { const r = R(el.dataset.mforma); setDish(m, r, { tg: { ...(dishCfg(m, r).tg || {}), forma: el.value } }); redraw(); });
-  app.querySelectorAll("[data-mtg]").forEach(el => el.addEventListener("change", () => { const r = R(el.dataset.r), k = el.dataset.mtg, v = parseNum(el.value); if (v != null || (k === "h" && String(el.value).trim() === "0")) setDish(m, r, { tg: { ...(dishCfg(m, r).tg || {}), [k]: k === "n" ? Math.max(1, Math.round(v)) : (v || 0) } }); redraw(); }));
+  app.querySelectorAll("[data-mforma]").forEach(el => el.onchange = () => { const r = R(el.dataset.mforma); setDish(m, r, { tg: { ...dishTgOwn(m, r), forma: el.value, lab: dishCont(m, r).label } }); redraw(); });
+  app.querySelectorAll("[data-mtg]").forEach(el => el.addEventListener("change", () => { const r = R(el.dataset.r), k = el.dataset.mtg, v = parseNum(el.value); if (v != null || (k === "h" && String(el.value).trim() === "0")) setDish(m, r, { tg: { ...dishTgOwn(m, r), lab: dishCont(m, r).label, [k]: k === "n" ? Math.max(1, Math.round(v)) : (v || 0) } }); redraw(); }));
   const setDP = (r, v) => { v = Math.max(1, Math.min(99, Math.round(v))); if (v === menuPersone(m)){ const c = dishCfg(m, r); delete c.persone; setDish(m, r, {}); } else setDish(m, r, { persone: v }); redraw(); };
   app.querySelectorAll("[data-mpers]").forEach(el => el.addEventListener("change", () => { const v = parseNum(el.value); if (v) setDP(R(el.dataset.mpers), v); else redraw(); }));
   app.querySelectorAll("[data-mpers-btn]").forEach(b => b.onclick = () => { const r = R(b.dataset.id); setDP(r, (dishCfg(m, r).persone || menuPersone(m)) + Number(b.dataset.mpersBtn)); });
