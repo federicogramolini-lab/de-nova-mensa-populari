@@ -3516,7 +3516,7 @@ function chiediProfilo(){ try { if (sessionStorage.getItem("ricettario-chiesto")
     <p>Così ti mostro il ricettario giusto.</p>
     <button class="btn" data-pf="federico"><b>Federico</b><small>forno IKEA FXJM6, piano a induzione e Ninja, timer collegato all'orologio del telefono, senza consumi</small></button>
     <button class="btn" data-pf="andreina"><b>Andreina Roma</b><small>forno IKEA MATTRADITION e piano a induzione, senza consumi</small></button>
-    <button class="btn" data-pf="marano"><b>Andreina Marano</b><small>forno Miele H 618, piano a gas e planetaria Kenwood, senza consumi</small></button>
+    <button class="btn" data-pf="marano"><b>Andreina Marano</b><small>forno Miele H 618 B, piano a gas e planetaria Kenwood, senza consumi</small></button>
     <button class="btn ghost" data-pf="altro"><b>Altri</b><small>ricette per una cucina qualsiasi, con i consumi; il timer lo imposti tu</small></button></div>`;
   document.body.appendChild(d);
   d.addEventListener("click", e => { const b = e.target.closest("[data-pf]"); if (!b) return; impostaProfilo(b.dataset.pf); d.remove(); if (location.hash === "#elettrodomestici" && b.dataset.pf === "altro") location.hash = ""; route(); });
@@ -4241,41 +4241,51 @@ const FORNO_MA = {
   nota: "Funzioni, ripiani e tabella dal manuale IKEA MATTRADITION (forno ventilato IKEA 300), modello verificato dalla foto del pannello. Sulla manopola le funzioni sono indicate con i simboli: scegli quella con il simbolo corrispondente al nome."
 };
 
-/* Cucina di Andreina a Marano (04/12/2026, dalle foto): forno Miele H 618, piano a gas Miele, planetaria Kenwood Chef XL Elite */
+/* Cucina di Andreina a Marano (04/12/2026, dalle foto): forno Miele H 618 B, piano a gas Miele, planetaria Kenwood Chef XL Elite */
 const FORNO_MR = {
-  id: "forno", nome: "Forno Miele De Luxe H 618", path: "Forno da incasso · Miele",
-  intro: "Forno elettrico da incasso Miele De Luxe H 618, nero, tutto a manopole: a sinistra le funzioni (0 in alto), a destra la temperatura da 50 a 270 °C, sopra ogni manopola una spia gialla; più a destra un orologio con il display. È un modello di molti anni fa e il manuale non si trova più: funzioni e dati vengono dai simboli del pannello. Nelle ricette, con il profilo Andreina Marano, le funzioni sono indicate per nome e il preriscaldamento con la spia del termostato, come per il forno di Roma.",
-  dati: [["Temperatura massima", "270 °C", "Nelle ricette al massimo 250 °C"], ["Spie", "2", "Sopra la manopola delle funzioni: forno acceso. Sopra la temperatura: termostato, si spegne quando il forno è caldo (da confermare)"], ["Ripiani", "da contare", "Nelle ricette si contano dal basso: 1 è il più vicino alla resistenza inferiore"], ["Potenza", "circa 3 kW (stima)", "Il dato esatto è sulla targhetta, sul bordo del forno a porta aperta"]],
+  id: "forno", nome: "Forno Miele De Luxe H 618 B", path: "Forno da incasso · Miele",
+  intro: "Forno elettrico da incasso Miele De Luxe, tipo H 618 B, nero, tutto a manopole: a sinistra le funzioni (0 in alto), a destra la temperatura da 50 a 270 °C, sopra ogni manopola una spia gialla; più a destra un orologio con il display. È un modello di molti anni fa e il manuale non si trova online: funzioni, potenze e tempi vengono dalla legenda e dalla tabella stampate sul bordo del forno e dalla targhetta. Nelle ricette, con il profilo Andreina Marano, le funzioni sono indicate per nome e il preriscaldamento con la spia del termostato, come per il forno di Roma.",
+  dati: [["Temperatura massima", "270 °C", "Nelle ricette al massimo 250 °C"], ["Ripiani", "4", "Si contano dal basso: 1 è il più vicino alla resistenza inferiore"], ["Potenza massima", "2,785 kW", "Dalla targhetta: statico 2,785 kW, termoventilato 2,5 kW, grill 2,15 kW"], ["Spie", "2", "Sopra la manopola delle funzioni: forno acceso. Sopra la temperatura: termostato, si spegne quando il forno è caldo (da confermare)"], ["Targhetta", "H 618 B · n. 10/643117", "Sul bordo del forno, a porta aperta"]],
   funzioni: [
-    ["", "Statico", "calore sopra e sotto · simbolo in basso, rettangolo con le linee sopra e sotto", "pane, pizza, focaccia, torte, crostate: un ripiano solo, meglio il 2", "fino a 270 °C"],
-    ["", "Termoventilato", "ventola · simbolo a destra", "più ripiani insieme, biscotti, dolci in stampo: 10–20 °C in meno dello statico", ""],
-    ["", "Ventola con resistenza", "ventola e rettangolo · in basso a destra (da confermare)", "probabilmente ventola e calore da sotto: torte con ripieni umidi, pizza in teglia col fondo croccante", ""],
-    ["", "Grill", "linea a zig-zag in alto · in alto a sinistra", "gratinare e dorare", "240–270 °C"],
-    ["", "Simbolo a puntini", "rettangolo pieno di puntini · a sinistra (da confermare)", "forse il grill su tutta la superficie o una funzione per gratinare", "240 °C"],
-    ["", "Simbolo in basso a sinistra", "(da confermare)", "forse scongelamento o calore solo da sotto", ""],
-    ["", "Luce", "lampadina · in alto a destra", "accende solo la lampada: per far lievitare a forno spento", ""]
+    ["", "Luce", "lampadina · in alto a destra", "accende solo la lampada: per far lievitare a forno spento", ""],
+    ["", "Termoventilato", "Heißluft · ventola, a destra", "più ripiani insieme (1, 2 e 4), biscotti, dolci in stampo: 20–30 °C in meno dello statico", ""],
+    ["", "Arrosto automatico", "Bratautomatik · ventola e ovale, in basso a destra", "solo per gli arrosti: parte molto caldo per rosolare la carne, poi scende da solo alla temperatura che imposti", ""],
+    ["", "Statico", "Ober- und Unterhitze · rettangolo con le linee sopra e sotto, in basso", "pane, pizza, focaccia, torte, crostate: un ripiano solo", "fino a 270 °C"],
+    ["", "Scongelamento", "Auftauen · fiocco e goccia, in basso a sinistra", "solo ventola, senza calore: scongela", ""],
+    ["", "Autopulizia", "Selbstreinigung · puntini, a sinistra", "NON serve per cucinare: è la pulizia del forno", "240 °C"],
+    ["", "Grill", "Grillen · zig-zag, in alto a sinistra", "gratinare e dorare, porta chiusa", "240–270 °C"]
   ],
   liste: [
     { titolo: "Come si usa", righe: [["Accendere", "manopola di sinistra sulla funzione, manopola di destra sulla temperatura"], ["Forno caldo", "la spia sopra la temperatura si spegne (da confermare); per pane e pizza aspetta altri 10 minuti, così si scaldano anche le pareti"], ["Spegnere", "tutte e due le manopole su 0"]] },
-    { titolo: "Con il contatore da 3 kW", righe: [["Assorbe", "circa 3 kW mentre scalda (stima: guarda la targhetta)"], ["Insieme", "niente planetaria con gli impasti duri mentre il forno preriscalda"], ["I fuochi", "sono a gas: non pesano sul contatore"]] }
+    { titolo: "Tabella Miele stampata sulla porta", nota: "Tempi e temperature indicati da Miele per questo forno.", righe: [
+    ["Pane e torte: Statico, ripiano 1", "180–200 °C · 45–55 min"], ["Pane e torte: Termoventilato, ripiano 1", "150–170 °C · 45–55 min"],
+    ["Biscotti: Statico, ripiano 3", "200–220 °C · 15–25 min"], ["Biscotti: Termoventilato, ripiani 1, 2 e 4", "160–180 °C · 25–35 min"],
+    ["Plumcake e torte alte: Statico, ripiano 1", "170–190 °C · 55–70 min"], ["Plumcake e torte alte: Termoventilato, ripiano 1", "150–170 °C · 50–70 min"],
+    ["Meringhe e pasticcini: Statico, ripiano 2", "140–160 °C · 45–60 min"], ["Meringhe e pasticcini: Termoventilato, ripiani 1, 2 e 4", "130–150 °C · 40–55 min"],
+    ["Manzo: Statico, ripiano 1", "210–230 °C · 15–18 min per cm di spessore"], ["Maiale, vitello, agnello: Statico, ripiano 1", "200–220 °C · 12–15 min per cm"],
+    ["Pollo: Statico, ripiano 2", "210–230 °C · 60–70 min"], ["Anatra e oca: Statico, ripiano 1", "190–210 °C · 150–180 min"], ["Pesce: Statico, ripiano 1", "190–210 °C · 30–50 min"],
+    ["Arrosto automatico: manzo / maiale e pollame / agnello e pesce", "170–190 / 160–180 / 150–170 °C"],
+    ["Arrosto automatico, tempo per peso", "0,5 kg 90 min · 1 kg 120 · 1,5 kg 150 · 2 kg 180"]
+  ] },
+    { titolo: "Con il contatore da 3 kW", righe: [["Assorbe", "al massimo 2,785 kW in statico, 2,5 kW in termoventilato, 2,15 kW con il grill (targhetta)"], ["Insieme", "niente planetaria con gli impasti duri mentre il forno preriscalda"], ["I fuochi", "sono a gas: non pesano sul contatore"]] }
   ],
-  pregi: [["Arriva a 270 °C", "più caldo dei forni di Roma e di Federico: comodo per la pizza (nelle ricette restiamo a 250 °C)."], ["Semplice", "due manopole e via."], ["Luce da sola", "a forno spento scalda appena: buono per far lievitare."]],
-  difetti: [["Niente manuale", "alcuni simboli della manopola delle funzioni sono da confermare."], ["Termostato vecchio", "dopo tanti anni la temperatura può non essere precisa: un termometro da forno aiuta."]],
-  nota: "Funzioni ricavate dalla foto del pannello (04/12/2026): il manuale Miele del modello H 618 non si trova online. Le voci «da confermare» vanno verificate sul forno."
+  pregi: [["Arriva a 270 °C", "più caldo dei forni di Roma e di Federico: comodo per la pizza (nelle ricette restiamo a 250 °C)."], ["Semplice", "due manopole e via."], ["Arrosto automatico", "rosola e poi cuoce da solo, senza cambiare temperatura a metà."], ["Luce da sola", "a forno spento scalda appena: buono per far lievitare."]],
+  difetti: [["Niente funzione Pizza", "non c'è il calore solo da sotto: per pizza e pane usa lo Statico, teglia sul ripiano 1."], ["4 ripiani", "uno in meno dei forni di Roma e di Federico."], ["Termostato vecchio", "dopo tanti anni la temperatura può non essere precisa: un termometro da forno aiuta."]],
+  nota: "Funzioni dalla legenda Miele sul bordo del forno e dalla foto della manopola; potenze dalla targhetta; tabella dei tempi stampata sulla porta (04/12/2026). Il manuale Miele del modello H 618 B non si trova online."
 };
 
 const GAS_MR = {
   id: "gas", nome: "Piano a gas Miele", path: "Piano cottura · Miele",
-  intro: "Piano a gas Miele in acciaio inox, 4 fuochi con griglie in ferro, manopole sulla destra e pulsante dell'accensione elettrica (⚡) sotto, con il coperchio scuro. Nelle ricette, con il profilo Andreina Marano, le indicazioni sul fuoco sono quelle per il gas: fuoco basso, medio, alto.",
-  dati: [["Fuochi", "4", "1 grande, 2 medi, 1 piccolo"], ["Accensione", "elettrica", "premi il pulsante ⚡ mentre giri e premi la manopola"], ["Contatore", "non pesa", "è a gas: puoi usarlo con il forno acceso"]],
+  intro: "Piano a gas Miele in acciaio inox, 4 fuochi con griglie in ferro, manopole sulla destra e pulsante dell'accensione con la saetta (⚡), con il coperchio scuro. Nelle ricette, con il profilo Andreina Marano, le indicazioni sul fuoco sono quelle per il gas: fuoco basso, medio, alto.",
+  dati: [["Fuochi", "4", "1 grande, 2 medi, 1 piccolo"], ["Accensione", "con la saetta ⚡", "premi il pulsante ⚡ mentre giri e premi la manopola: la scintilla accende la fiamma"], ["Contatore", "non pesa", "è a gas: i kW dei fuochi sono calore della fiamma, non corrente. Puoi usarlo con il forno acceso"]],
   liste: [
-    { titolo: "I fuochi", nota: "Dalla foto del piano. Le potenze sono quelle tipiche di questi fuochi, non lette sul piano.", righe: [["Davanti a sinistra, il grande", "rapido, circa 3 kW: acqua della pasta, padelle grandi, rosolare"], ["Dietro a sinistra, il piccolo", "ausiliario, circa 1 kW: moka, sughi che sobbollono, burro, latte, crema"], ["A destra, i due medi", "semirapidi, circa 1,7 kW: pentole e padelle medie"], ["Quale manopola", "di solito accanto a ogni manopola c'è un disegnino con il fuoco segnato"]] },
+    { titolo: "I fuochi", nota: "Potenze tipiche dei piani a gas Miele a 4 fuochi (scheda Miele KM 3010); il modello esatto è sulla targhetta sotto il piano.", righe: [["Davanti a sinistra, il grande", "rapido, circa 2,7 kW: acqua della pasta, padelle grandi, rosolare"], ["Dietro a sinistra, il piccolo", "ausiliario, circa 1 kW: moka, sughi che sobbollono, burro, latte, crema"], ["A destra, i due medi", "semirapidi, circa 1,7 kW: pentole e padelle medie"], ["Quale manopola", "di solito accanto a ogni manopola c'è un disegnino con il fuoco segnato"]] },
     { titolo: "La fiamma", righe: [["Alta", "la fiamma non deve uscire dal fondo della pentola: oltre è gas sprecato e manici che scottano"], ["Al minimo", "sul fuoco piccolo per le cotture lente; per ore di cottura può servire uno spargifiamma"], ["Dall'induzione al gas", "livello 1–2 = minimo del fuoco piccolo · 3–4 basso · 5–6 medio · 7 medio-alto · 8–9 alto sul fuoco grande"]] },
     { titolo: "Pulizia", righe: [["Spartifiamma e cappellotti", "a fuochi freddi; asciugali bene e rimettili dritti, o la fiamma esce storta"], ["Acciaio", "acqua calda e detergente neutro, panno morbido nel verso della satinatura"]] }
   ],
   pregi: [["Subito", "la fiamma si alza e si abbassa all'istante."], ["Ogni pentola", "va bene tutto, anche l'alluminio e la moka."], ["Libero dal contatore", "fuochi e forno insieme senza far saltare la corrente."]],
   difetti: [["Calore disperso", "scalda bordi e manici: tieni le presine vicine."], ["Il minimo", "per un fuoco davvero basso usa quello piccolo."]],
-  nota: "Dati dalle foto del piano (04/12/2026): modello non indicato, potenze dei fuochi stimate."
+  nota: "Dati dalle foto del piano (04/12/2026); potenze dei fuochi dalle schede Miele dei piani a 4 fuochi, modello da leggere sulla targhetta."
 };
 
 const KENWOOD = {
