@@ -664,7 +664,33 @@ const RICETTE = [
           "Teglia sulla griglia: cuoci 14–17 minuti, finché il fondo è ben dorato e le patate sono morbide. Il Ninja ha un solo ripiano: guarda il fondo.",
           "Aggiungi la provola e passa a Grill HI per 4–5 minuti, finché è sciolta e le patate sono dorate. Sforna subito dalla teglia."
         ],
-        note: ["Le patate devono essere davvero sottili: se sono spesse restano crude prima che il fondo sia cotto."] }
+        note: ["Le patate devono essere davvero sottili: se sono spesse restano crude prima che il fondo sia cotto."] },
+      { id: "bianca", nome: "Bianca",
+        ingredienti: [
+          { nome: "Olio extravergine d'oliva", qta: 30, u: "g", k: ["Olio extravergine"] },
+          { nome: "Sale grosso", qta: 4, u: "g", base: true },
+          { nome: "Rosmarino", nota: "facoltativo", qta: 1, u: "rametti", k: ["Rosmarino"] }
+        ],
+        procedimento: [
+          "Versa l'olio sulla pizza stesa e distribuiscilo con i polpastrelli, premendo un po' per lasciare le fossette. Spolvera con il sale grosso e, se vuoi, con gli aghi di rosmarino.",
+          { casa: "forno", si: "Accendi il forno in Preriscaldamento rapido (9 scatti) a 250 °C e poi passa alla funzione Pizza (7 scatti), 250 °C. Quando suona il segnale aspetta altri 10 minuti, così anche le pareti sono calde. Inforna sul ripiano 1 (il più basso) per 12–15 minuti, finché il fondo non è ben dorato.", ma: "Accendi il forno in Statico a 250 °C. Quando si spegne la spia del termostato aspetta altri 10 minuti, così anche le pareti sono calde. Inforna sul ripiano 1 (il più basso) per 12–15 minuti, finché il fondo non è ben dorato.", no: "Preriscalda il forno statico alla temperatura massima (250 °C). Quando arriva in temperatura aspetta altri 10 minuti, così anche le pareti sono calde. Inforna sul ripiano più basso per 12–15 minuti, finché il fondo non è ben dorato." },
+          { casa: "forno", si: "Sposta la teglia sul ripiano 4, sempre funzione Pizza a 250 °C, per 2–3 minuti, finché la superficie è dorata. Togli subito la pizza dalla teglia, perché il vapore non ammorbidisca il fondo.", ma: "Sposta la teglia sul ripiano 4, sempre Statico a 250 °C, per 2–3 minuti, finché la superficie è dorata. Togli subito la pizza dalla teglia, perché il vapore non ammorbidisca il fondo.", no: "Sposta la teglia in alto, sempre statico al massimo, per 2–3 minuti, finché la superficie è dorata. Togli subito la pizza dalla teglia, perché il vapore non ammorbidisca il fondo." }
+        ],
+        cottura: { min: 14, max: 18, extra: "Ripiano basso 12–15 min, poi in alto 2–3 min", forno: [
+          { fase: "Fondo", funzione: "Pizza", temp: "250 °C", ripiano: "1 (il più basso)", tempo: "12–15 min" },
+          { fase: "Superficie", funzione: "Pizza", temp: "250 °C", ripiano: "4", tempo: "2–3 min" }
+        ], ma: [
+          { fase: "Fondo", funzione: "Statico", temp: "250 °C", ripiano: "1 (il più basso)", tempo: "12–15 min" },
+          { fase: "Superficie", funzione: "Statico", temp: "250 °C", ripiano: "4", tempo: "2–3 min" }
+        ] },
+        ninja: [
+          "Ungi con poco olio di semi la teglia in dotazione o una tua teglia fino a 33 × 32 cm. Una 30 × 40 non entra.",
+          "Stendi l'impasto e condiscilo con olio, sale grosso e, se vuoi, rosmarino come da ricetta.",
+          "Ribalta il forno in posizione d'uso, scegli Bake, 230 °C, e aspetta la fine del preriscaldamento (PRE smette di lampeggiare).",
+          "Teglia sulla griglia: cuoci 14–17 minuti, finché il fondo è ben dorato. Il Ninja ha un solo ripiano: guarda il fondo.",
+          "Se vuoi la superficie più colorata, passa a Grill HI per 1–2 minuti. Sforna subito dalla teglia."
+        ],
+        note: ["La bianca è buonissima anche aperta a metà e farcita, per esempio con mortadella o prosciutto crudo, quando è ancora tiepida."] }
     ]
   },
   {
@@ -749,7 +775,22 @@ const RICETTE = [
           "Se vuoi, finisci con una macinata di pepe. Taglia e servi subito.",
           { sc: "forno", casa: "Inforna la pizza successiva quando la pietra è tornata calda, dopo 5 minuti.", legna: "Prima della pizza successiva ravviva appena la fiamma e controlla che la platea sia tornata in temperatura." }
         ],
-        note: ["Le patate devono essere davvero sottili: se sono spesse restano crude prima che il fondo sia cotto."] }
+        note: ["Le patate devono essere davvero sottili: se sono spesse restano crude prima che il fondo sia cotto."] },
+      { id: "bianca", nome: "Bianca",
+        ingredienti: [
+          { nome: "Olio extravergine d'oliva", qta: 90, u: "g", k: ["Olio extravergine"] },
+          { nome: "Sale grosso", qta: 12, u: "g", base: true },
+          { nome: "Rosmarino", nota: "facoltativo", qta: 3, u: "rametti", k: ["Rosmarino"] }
+        ],
+        dopo: [
+          "Versa l'olio sulla pizza già sulla pala e distribuiscilo con i polpastrelli. Spolvera con il sale grosso e, se vuoi, con gli aghi di rosmarino.",
+          { sc: "forno",
+            casa: [{ casa: "forno", si: "Fai scivolare la pizza dalla pala sulla pietra e cuocila 7–9 minuti, sempre funzione Pizza a 250 °C, finché è dorata in modo uniforme, sopra e sotto.", ma: "Fai scivolare la pizza dalla pala sulla pietra e cuocila 7–9 minuti, sempre Statico a 250 °C, finché è dorata in modo uniforme, sopra e sotto.", no: "Fai scivolare la pizza dalla pala sulla pietra e cuocila 7–9 minuti, finché è dorata in modo uniforme, sopra e sotto." }],
+            legna: ["Fai scivolare la pizza dalla pala direttamente sulla platea, non troppo vicino alla brace, e cuocila 5–7 minuti, finché è dorata in modo uniforme, sopra e sotto. A metà cottura girala con la paletta: il lato verso il fuoco colora prima."] },
+          "Se vuoi, finisci con un filo d'olio a crudo. Tagliala a tranci e servila calda o tiepida.",
+          { sc: "forno", casa: "Inforna la pizza successiva quando la pietra è tornata calda, dopo 5 minuti.", legna: "Prima della pizza successiva ravviva appena la fiamma e controlla che la platea sia tornata in temperatura." }
+        ],
+        note: ["La bianca è buonissima anche aperta a metà e farcita, come nel video, con mortadella o prosciutto crudo."] }
     ],
     altreScelte: [
       { key: "farina", label: "Farina", items: [
@@ -786,14 +827,14 @@ const RICETTE = [
       ] },
       { key: "forno", label: "Forno", items: [
         { id: "casa", nome: "Forno di casa", nascondi: true, ingredienti: [],
-          fasi: [{ nome: { casa: "forno", si: "Preriscaldamento rapido con la pietra + 20 minuti", ma: "Preriscaldamento con la pietra + 20 minuti", no: "Preriscaldamento con la pietra + 20 minuti" }, min: 40, max: 50, parallelo: true }, { scf: sc => ({ nome: "Cottura in due fasi", ...PALA_T[sc.c || "mortadella"].casa }) }],
+          fasi: [{ nome: { casa: "forno", si: "Preriscaldamento rapido con la pietra + 20 minuti", ma: "Preriscaldamento con la pietra + 20 minuti", no: "Preriscaldamento con la pietra + 20 minuti" }, min: 40, max: 50, parallelo: true }, { scf: sc => ({ nome: sc.c === "bianca" ? "Cottura" : "Cottura in due fasi", ...PALA_T[sc.c || "mortadella"].casa }) }],
           strumenti: ["Pietra refrattaria (o una teglia rovesciata)"],
           energia: [{ app: "forno", kwh: [1.1, 1.4], come: "preriscaldamento a 250 °C con la pietra, 20 minuti di attesa e cottura di una pizza" }],
           procedimento: [
             { casa: "forno", si: "Almeno 45 minuti prima di infornare, durante l'appretto, metti sul ripiano 1 (il più basso) la pietra refrattaria o una teglia rovesciata. Accendi il forno in Preriscaldamento rapido (9 scatti) a 250 °C, poi passa alla funzione Pizza (7 scatti), 250 °C. Dopo il segnale aspetta altri 20 minuti: la pietra deve scaldarsi bene.", ma: "Almeno 45 minuti prima di infornare, durante l'appretto, metti sul ripiano 1 (il più basso) la pietra refrattaria o una teglia rovesciata. Accendi il forno in Statico a 250 °C. Quando si spegne la spia del termostato aspetta altri 20 minuti: la pietra deve scaldarsi bene.", no: "Almeno 45 minuti prima di infornare, durante l'appretto, metti sul ripiano più basso la pietra refrattaria o una teglia rovesciata e accendi il forno statico al massimo (250 °C). Quando è in temperatura aspetta altri 20 minuti: la pietra deve scaldarsi bene." }
           ] },
         { id: "legna", nome: "Forno a legna", ingredienti: [],
-          fasi: [{ nome: "Accendere e scaldare il forno a legna (2–3 ore)", min: 120, max: 180, parallelo: true }, { scf: sc => ({ nome: "Cottura sulla platea in due fasi", ...PALA_T[sc.c || "mortadella"].legna }) }],
+          fasi: [{ nome: "Accendere e scaldare il forno a legna (2–3 ore)", min: 120, max: 180, parallelo: true }, { scf: sc => ({ nome: sc.c === "bianca" ? "Cottura sulla platea" : "Cottura sulla platea in due fasi", ...PALA_T[sc.c || "mortadella"].legna }) }],
           strumenti: ["Paletta tonda per girare la pizza", "Spazzola per la platea", "Termometro a infrarossi (se ce l'hai)"],
           procedimento: [
             "Accendi il forno a legna 2–3 ore prima di infornare: dipende dal forno, quindi annota quanto ci mette il tuo. Quando è ben caldo sposta la brace di lato, pulisci la platea con la spazzola e tieni una fiamma bassa.",
@@ -3450,12 +3491,12 @@ const CONSERVA = {
 function conservaDi(r){ const sc = hasDims(r) ? (r.scelta || {}) : {}; for (const v of Object.values(sc)) if (CONSERVA[r.id + "|" + v]) return CONSERVA[r.id + "|" + v]; return CONSERVA[r.id] || null; }
 const CONS_LAB = [["a", "A temperatura ambiente"], ["f", "In frigo"], ["z", "In freezer"], ["r", "Come riportarla in tavola"]];
 /* testi che dipendono da più scelte insieme: {sc:"chiave", idVoce: valore, altro: valore} oppure {scf: sc => valore}; null toglie la voce */
-const PALA_T = { mortadella: { casa: { min: 9, max: 11 }, legna: { min: 8, max: 10 } }, margherita: { casa: { min: 9, max: 12 }, legna: { min: 7, max: 10 } }, patate: { casa: { min: 12, max: 15 }, legna: { min: 9, max: 12 } } };
+const PALA_T = { mortadella: { casa: { min: 9, max: 11 }, legna: { min: 8, max: 10 } }, margherita: { casa: { min: 9, max: 12 }, legna: { min: 7, max: 10 } }, patate: { casa: { min: 12, max: 15 }, legna: { min: 9, max: 12 } }, bianca: { casa: { min: 7, max: 9 }, legna: { min: 5, max: 7 } } };
 function palaCottura(sc){
-  const c = sc.c || "mortadella", N = { mortadella: ["Base", "Farcita, sulla griglia", "6–8 min", "3 min", "5–7 min sulla platea, poi 3 min su una griglia"], margherita: ["Con il pomodoro", "Con il fior di latte, sulla griglia", "6–8 min", "3–4 min", "5–7 min sulla platea, poi 2–3 min su una griglia con il fior di latte"], patate: ["Con le patate", "Con la provola, sulla griglia", "9–11 min", "3–4 min", "7–9 min sulla platea, poi 2–3 min su una griglia con la provola"] }[c] || [];
+  const c = sc.c || "mortadella", N = { mortadella: ["Base", "Farcita, sulla griglia", "6–8 min", "3 min", "5–7 min sulla platea, poi 3 min su una griglia"], margherita: ["Con il pomodoro", "Con il fior di latte, sulla griglia", "6–8 min", "3–4 min", "5–7 min sulla platea, poi 2–3 min su una griglia con il fior di latte"], patate: ["Con le patate", "Con la provola, sulla griglia", "9–11 min", "3–4 min", "7–9 min sulla platea, poi 2–3 min su una griglia con la provola"], bianca: ["Cottura", null, "7–9 min", null, "5–7 min sulla platea, in una sola volta"] }[c] || [];
   if (sc.forno === "legna") return { tipo: "legna", dettaglio: "Forno a legna, platea a circa 300–320 °C", extra: N[4] };
-  const f = fn => [{ fase: N[0], funzione: fn, temp: "250 °C", ripiano: "1 (il più basso)", tempo: N[2] }, { fase: N[1], funzione: fn, temp: "250 °C", ripiano: fn === "Pizza" ? "4" : "3", tempo: N[3] }];
-  return { tipo: "forno", gen: { dettaglio: "Forno statico al massimo (250 °C), su pietra o teglia rovesciata", extra: "Ripiano basso " + N[2] + ", poi " + N[3] + " su una griglia in alto" }, dettaglio: "Funzione Pizza 250 °C, su pietra o teglia rovesciata", preriscaldo: "Preriscaldamento rapido (9 scatti) a 250 °C con la pietra già sul ripiano 1, poi funzione Pizza (7 scatti); dopo il segnale aspetta altri 20 minuti", ma: { dettaglio: "Statico 250 °C, su pietra o teglia rovesciata", preriscaldo: "Statico a 250 °C con la pietra già sul ripiano 1; quando si spegne la spia del termostato aspetta altri 20 minuti", forno: f("Statico") }, forno: f("Pizza") };
+  const f = fn => [{ fase: N[0], funzione: fn, temp: "250 °C", ripiano: "1 (il più basso)", tempo: N[2] }, { fase: N[1], funzione: fn, temp: "250 °C", ripiano: fn === "Pizza" ? "4" : "3", tempo: N[3] }].filter(x => x.fase);
+  return { tipo: "forno", gen: { dettaglio: "Forno statico al massimo (250 °C), su pietra o teglia rovesciata", extra: "Ripiano basso " + N[2] + (N[3] ? ", poi " + N[3] + " su una griglia in alto" : "") }, dettaglio: "Funzione Pizza 250 °C, su pietra o teglia rovesciata", preriscaldo: "Preriscaldamento rapido (9 scatti) a 250 °C con la pietra già sul ripiano 1, poi funzione Pizza (7 scatti); dopo il segnale aspetta altri 20 minuti", ma: { dettaglio: "Statico 250 °C, su pietra o teglia rovesciata", preriscaldo: "Statico a 250 °C con la pietra già sul ripiano 1; quando si spegne la spia del termostato aspetta altri 20 minuti", forno: f("Statico") }, forno: f("Pizza") };
 }
 function scRes(x, sc){
   if (Array.isArray(x)) return x.flatMap(y => { const v = scRes(y, sc); return v == null ? [] : (y && typeof y === "object" && (y.sc || y.scf) && Array.isArray(v)) ? v : [v]; });
