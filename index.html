@@ -541,8 +541,6 @@ const RICETTE = [
       "Aggiungi il fior di latte e passa a Grill HI per 3–4 minuti, finché il latticino è sciolto e la superficie colorata. Sforna subito dalla teglia."
     ] },
     fasi: [
-      { nome: "Mescolare in planetaria", min: 5 },
-      { nome: "Riposi e tre giri di pieghe", min: 45, max: 55 },
       { nome: "Puntata fino al raddoppio (oppure 12–24 h in frigo)", min: 120, max: 180 },
       { nome: "Staglio e panetti", min: 10 },
       { nome: "Appretto fino al raddoppio (oppure 6–8 h in frigo)", min: 120, max: 180 },
@@ -570,6 +568,24 @@ const RICETTE = [
         { nome: "Sale", qta: 6.7530, u: "g", base: true },
         { nome: "Lievito di birra fresco", qta: 2.3635, u: "g", k: ["Lievito di birra"] }
       ], note: ["Con un quinto di semola rimacinata il fondo viene più croccante e dorato e il sapore un po' più rustico; l'impasto resta facile da lavorare. Non andare oltre: con più semola la pizza diventa più dura e meno alveolata."] }
+    ] },
+    { key: "impasto", label: "Impasto", items: [
+      { id: "pieghe", nome: "Con le pieghe", nascondi: true, ingredienti: [],
+        fasiPrima: [{ nome: "Mescolare in planetaria", min: 5 }, { nome: "Riposi e tre giri di pieghe", min: 45, max: 55 }],
+        prima: [
+          { casa: "fede", si: "Metti nella ciotola della planetaria tutti gli ingredienti insieme: farina, acqua, sale e lievito. Con il gancio a velocità 1 mescola per un paio di minuti, solo finché non ci sono più grumi. Non serve un impasto liscio: resta appiccicoso e si strappa facilmente, ed è normale. Oltre 900 g di farina (più di due teglie e mezza) fai due impasti: è il massimo della planetaria.", kw: "Metti nella ciotola della Kenwood tutti gli ingredienti insieme: farina, acqua, sale e lievito. Con il gancio impastatore a velocità min mescola per un paio di minuti, solo finché non ci sono più grumi. Non serve un impasto liscio: resta appiccicoso e si strappa facilmente, ed è normale. Oltre 900 g di farina (più di due teglie e mezza) fai due impasti: Kenwood dà 910 g come massimo.", no: "Metti nella vasca della planetaria tutti gli ingredienti insieme: farina, acqua, sale e lievito. Mescola a bassa velocità per un paio di minuti, solo finché non ci sono più grumi. Non serve un impasto liscio: resta appiccicoso e si strappa facilmente, ed è normale." },
+          "Lascia riposare 15 minuti a temperatura ambiente, coperto.",
+          "Ungi le mani e il piano di lavoro con un po' d'olio, porta l'impasto sul piano e fai delle pieghe di rinforzo. Copri e lascia riposare altri 15–20 minuti.",
+          "Fai un secondo giro di pieghe e lascia riposare altri 15 minuti. Poi un ultimo giro, leggero: bastano due pieghe. Non serve farne di più: la forza la dà il riposo in massa."
+        ] },
+      { id: "planetaria", nome: "Tutto in planetaria", ingredienti: [],
+        fasiPrima: [{ nome: "Impastare in planetaria", min: 12, max: 15 }, { nome: "Un giro di pieghe e riposo", min: 15, max: 20 }],
+        prima: [
+          { casa: "fede", si: "Metti nella ciotola della planetaria la farina, il lievito sbriciolato e circa quattro quinti dell'acqua, fredda di frigo. Con il gancio a velocità 1 impasta finché la farina è tutta assorbita, poi passa a velocità 2 e aggiungi l'acqua rimasta a filo, un po' alla volta: aspetta che ogni aggiunta sia assorbita prima di versare la successiva. A metà dell'acqua aggiungi il sale. Continua finché l'impasto è liscio, lucido e si stacca dalle pareti della ciotola: in tutto 12–15 minuti. Oltre 900 g di farina (più di due teglie e mezza) fai due impasti: è il massimo della planetaria.", kw: "Metti nella ciotola della Kenwood la farina, il lievito sbriciolato e circa quattro quinti dell'acqua, fredda di frigo. Con il gancio impastatore a velocità min impasta finché la farina è tutta assorbita, poi passa a velocità 1 e aggiungi l'acqua rimasta a filo, un po' alla volta: aspetta che ogni aggiunta sia assorbita prima di versare la successiva. A metà dell'acqua aggiungi il sale. Continua finché l'impasto è liscio, lucido e si stacca dalle pareti della ciotola: in tutto 12–15 minuti. Oltre 900 g di farina (più di due teglie e mezza) fai due impasti: Kenwood dà 910 g come massimo.", no: "Metti nella vasca della planetaria la farina, il lievito sbriciolato e circa quattro quinti dell'acqua, fredda di frigo. Con il gancio a velocità bassa impasta finché la farina è tutta assorbita, poi alza appena la velocità e aggiungi l'acqua rimasta a filo, un po' alla volta: aspetta che ogni aggiunta sia assorbita prima di versare la successiva. A metà dell'acqua aggiungi il sale. Continua finché l'impasto è liscio, lucido e si stacca dalle pareti della vasca: in tutto 12–15 minuti." },
+          "Non far scaldare l'impasto: se al tatto diventa tiepido o smette di legare, ferma la planetaria 5 minuti e poi riparti.",
+          "Ungi le mani e il piano di lavoro con un po' d'olio, porta l'impasto sul piano e fai un solo giro di pieghe, per dargli forma. Copri e lascia riposare 15 minuti."
+        ],
+        note: ["Tutto in planetaria l'impasto prende forza già mentre lo lavori e regge bene la puntata lunga in frigo. Con le pieghe si impasta pochissimo e la forza arriva dai riposi: la planetaria lavora meno, l'impasto non si scalda e di solito viene un po' più alveolato."] }
     ] }],
     gruppi: [
       { nome: "Impasto", totale: true, cond: "farina", condNome: "Impasto", ingredienti: [] },
@@ -580,10 +596,6 @@ const RICETTE = [
       ]}
     ],
     procedimento: [
-      { casa: "fede", si: "Metti nella ciotola della planetaria tutti gli ingredienti insieme: farina, acqua, sale e lievito. Con il gancio a velocità 1 mescola per un paio di minuti, solo finché non ci sono più grumi. Non serve un impasto liscio: resta appiccicoso e si strappa facilmente, ed è normale. Oltre 900 g di farina (più di due teglie e mezza) fai due impasti: è il massimo della planetaria.", kw: "Metti nella ciotola della Kenwood tutti gli ingredienti insieme: farina, acqua, sale e lievito. Con il gancio impastatore a velocità min mescola per un paio di minuti, solo finché non ci sono più grumi. Non serve un impasto liscio: resta appiccicoso e si strappa facilmente, ed è normale. Oltre 900 g di farina (più di due teglie e mezza) fai due impasti: Kenwood dà 910 g come massimo.", no: "Metti nella vasca della planetaria tutti gli ingredienti insieme: farina, acqua, sale e lievito. Mescola a bassa velocità per un paio di minuti, solo finché non ci sono più grumi. Non serve un impasto liscio: resta appiccicoso e si strappa facilmente, ed è normale." },
-      "Lascia riposare 15 minuti a temperatura ambiente, coperto.",
-      "Ungi le mani e il piano di lavoro con un po' d'olio, porta l'impasto sul piano e fai delle pieghe di rinforzo. Copri e lascia riposare altri 15–20 minuti.",
-      "Fai un secondo giro di pieghe e lascia riposare altri 15 minuti. Poi un ultimo giro, leggero: bastano due pieghe. Non serve farne di più: la forza la dà il riposo in massa.",
       "Puntata: metti l'impasto in un contenitore unto d'olio e lascialo raddoppiare. A temperatura ambiente ci vogliono circa 2–3 ore, in frigorifero puoi lasciarlo 12–24 ore. Guarda l'impasto più che l'orologio.",
       "Staglio: infarina il piano, rovescia l'impasto e dividilo in panetti. Peso del panetto: per una teglia rettangolare lato × lato ÷ 2 (30 × 40 → 600 g), per una tonda raggio × raggio × 3,14 ÷ 2 (Ø 30 cm → circa 353 g). L'app lo calcola da sola quando scegli la teglia. Chiudi i panetti ben stretti, con una forma un po' allungata.",
       "Appretto: metti i panetti in cassette o contenitori unti o con un velo di semola e falli raddoppiare: circa 2–3 ore a temperatura ambiente, oppure 6–8 ore in frigorifero. Nei primi 30 minuti controllali: se si allargano troppo, richiudi il panetto.",
@@ -654,6 +666,163 @@ const RICETTE = [
         ],
         note: ["Le patate devono essere davvero sottili: se sono spesse restano crude prima che il fondo sia cotto."] }
     ]
+  },
+  {
+    id: "pizza-pala", img: "pala", aggiunta: "2026-12-05T11:45:00+01:00",
+    titolo: "Pizza alla pala",
+    sezione: "Lievitati", sottosezione: "Pizze",
+    fonte: { nome: "Malati di Pizza su YouTube", url: "https://www.youtube.com/watch?v=TtTo1mqCgxc" },
+    porzioni: 6, unitaPorzioni: ["pizza","pizze"], scDip: true,
+    ninja: { ok: false, motivo: "La pizza alla pala si allunga quanto la pala, ben oltre i 33 × 32 cm della teglia del Ninja, e vuole tanto calore da sotto: meglio il forno di casa con la pietra o il forno a legna." },
+    fasi: [
+      { nome: "Puntata fino al raddoppio (oppure 12–24 h in frigo)", min: 120, max: 150 },
+      { nome: "Staglio e panetti", min: 10 },
+      { nome: "Appretto fino al raddoppio", min: 120, max: 180 },
+      { nome: "Stesura sulla pala", min: 5, max: 10 }
+    ],
+    cottura: { tipo: "forno", gen: { dettaglio: "Forno statico al massimo (250 °C), su pietra o teglia rovesciata", extra: "Ripiano basso 6–8 min, poi 3 min su una griglia in alto" }, dettaglio: "Funzione Pizza 250 °C, su pietra o teglia rovesciata", preriscaldo: "Preriscaldamento rapido (9 scatti) a 250 °C con la pietra già sul ripiano 1, poi funzione Pizza (7 scatti); dopo il segnale aspetta altri 20 minuti", ma: { dettaglio: "Statico 250 °C, su pietra o teglia rovesciata", preriscaldo: "Statico a 250 °C con la pietra già sul ripiano 1; quando si spegne la spia del termostato aspetta altri 20 minuti", forno: [
+      { fase: "Base", funzione: "Statico", temp: "250 °C", ripiano: "1 (il più basso)", tempo: "6–8 min" },
+      { fase: "Farcita, sulla griglia", funzione: "Statico", temp: "250 °C", ripiano: "3", tempo: "3 min" }
+    ] }, forno: [
+      { fase: "Base", funzione: "Pizza", temp: "250 °C", ripiano: "1 (il più basso)", tempo: "6–8 min" },
+      { fase: "Farcita, sulla griglia", funzione: "Pizza", temp: "250 °C", ripiano: "4", tempo: "3 min" }
+    ] },
+    strumenti: [{ casa: "fede", si: "Planetaria Ariete Moderna con il gancio", kw: "Planetaria Kenwood Chef XL Elite con il gancio impastatore", no: "Planetaria con il gancio" }, "Contenitore oliato per la puntata", "Cassetta 30 × 40 o contenitore con il coperchio per i panetti", "Pala per pizza lunga", "Griglia o retina per pizza", "Coltello seghettato lungo", "Pennello da cucina"],
+    energia: [],
+    condimenti: [
+      { id: "mortadella", nome: "Mortadella e burrata",
+        ingredienti: [
+          { nome: "Mortadella", nota: "a fette sottili", qta: 480, u: "g", k: ["Mortadella"] },
+          { nome: "Burrata", qta: 360, u: "g", k: ["Burrata"] },
+          { nome: "Olio extravergine d'oliva", nota: "sulla pizza prima di infornarla e per spennellarla alla fine", qta: 30, u: "g", k: ["Olio extravergine"] }
+        ],
+        dopo: [
+          "Finisci la pizza stesa con un filo d'olio d'oliva.",
+          { sc: "forno",
+            casa: ["Fai scivolare la pizza dalla pala sulla pietra e cuocila 6–8 minuti, finché è dorata in modo uniforme, anche sotto."],
+            legna: ["Fai scivolare la pizza dalla pala direttamente sulla platea, non troppo vicino alla brace, e cuocila 5–7 minuti, finché è dorata in modo uniforme, anche sotto. A metà cottura girala con la paletta: il lato verso il fuoco colora prima."] },
+          "Sforna e, finché è croccante, tagliala a metà nello spessore con il coltello seghettato e aprila come un panino. Distribuisci la mortadella su tutta la base, aggiungi la burrata a pezzetti e richiudi con l'altra metà.",
+          { sc: "forno",
+            casa: [{ casa: "forno", si: "Rimetti la pizza in forno su una griglia, sul ripiano 4, sempre funzione Pizza a 250 °C, per circa 3 minuti: così il sotto smette di cuocere e il sopra diventa croccante.", ma: "Rimetti la pizza in forno su una griglia, sul ripiano 3, sempre Statico a 250 °C, per circa 3 minuti: così il sotto smette di cuocere e il sopra diventa croccante.", no: "Rimetti la pizza in forno su una griglia, in alto, sempre a 250 °C, per circa 3 minuti: così il sotto smette di cuocere e il sopra diventa croccante." }],
+            legna: ["Rimetti la pizza nel forno su una griglia o una retina, lontano dalla fiamma, per circa 3 minuti: così il sotto smette di cuocere e il sopra diventa croccante."] },
+          "Spennella la superficie con un filo d'olio d'oliva per farla lucida, taglia e servi subito.",
+          { sc: "forno", casa: "Inforna la pizza successiva quando la pietra è tornata calda, dopo 5 minuti.", legna: "Prima della pizza successiva ravviva appena la fiamma e controlla che la platea sia tornata in temperatura." }
+        ] },
+      { id: "margherita", nome: "Pomodoro e fior di latte",
+        ingredienti: [
+          { nome: "Pomodoro (passata o polpa)", qta: 600, u: "g", k: ["Passata di pomodoro"] },
+          { nome: "Sale nel pomodoro", nota: "1 g ogni 100 g di pomodoro", qta: 6, u: "g", base: true },
+          { nome: "Fior di latte", nota: "ben asciutto, a listarelle o a cubetti", qta: 720, u: "g", k: ["Fior di latte"] },
+          { nome: "Olio extravergine d'oliva", qta: 40, u: "g", k: ["Olio extravergine"] },
+          { nome: "Basilico", qta: 18, u: "foglie", k: ["Basilico"] }
+        ],
+        dopo: [
+          "Taglia il fior di latte e mettilo in un colino mentre stendi: perde il siero e non bagna la pizza.",
+          "Sala il pomodoro (1 g ogni 100 g) e stendine un velo sottile sulla pizza già sulla pala, senza lasciare spazi bianchi. Finisci con un filo d'olio d'oliva.",
+          { sc: "forno",
+            casa: ["Fai scivolare la pizza dalla pala sulla pietra e cuocila 6–8 minuti, finché il fondo è ben dorato.",
+              { casa: "forno", si: "Distribuisci il fior di latte e rimetti la pizza in forno su una griglia, sul ripiano 4, sempre funzione Pizza a 250 °C, per 3–4 minuti, finché il fior di latte è sciolto e i bordi sono colorati.", ma: "Distribuisci il fior di latte e rimetti la pizza in forno su una griglia, sul ripiano 3, sempre Statico a 250 °C, per 3–4 minuti, finché il fior di latte è sciolto e i bordi sono colorati.", no: "Distribuisci il fior di latte e rimetti la pizza in forno su una griglia, in alto, sempre a 250 °C, per 3–4 minuti, finché il fior di latte è sciolto e i bordi sono colorati." }],
+            legna: ["Fai scivolare la pizza dalla pala direttamente sulla platea, non troppo vicino alla brace, e cuocila 5–7 minuti, finché il fondo è ben dorato. A metà cottura girala con la paletta: il lato verso il fuoco colora prima.",
+              "Distribuisci il fior di latte e rimetti la pizza nel forno su una griglia o una retina, per 2–3 minuti, finché il fior di latte è sciolto. Se vuoi più colore sopra, avvicinala per qualche secondo alla fiamma."] },
+          "Finisci con il basilico e un filo d'olio a crudo, taglia e servi subito.",
+          { sc: "forno", casa: "Inforna la pizza successiva quando la pietra è tornata calda, dopo 5 minuti.", legna: "Prima della pizza successiva ravviva appena la fiamma e controlla che la platea sia tornata in temperatura." }
+        ],
+        note: ["Il pomodoro va steso sottile: con troppo pomodoro la pizza si inzuppa e non viene croccante."] },
+      { id: "patate", nome: "Patate e provola",
+        ingredienti: [
+          { nome: "Patate a pasta gialla", nota: "crude, affettate sottilissime (1–2 mm)", qta: 720, u: "g", k: ["Patate"] },
+          { nome: "Olio extravergine d'oliva", nota: "per condire le patate", qta: 45, u: "g", k: ["Olio extravergine"] },
+          { nome: "Sale per le patate", qta: 6, u: "g", base: true },
+          { nome: "Rosmarino", nota: "aghi tritati grossolanamente", qta: 3, u: "rametti", k: ["Rosmarino"] },
+          { nome: "Provola affumicata", nota: "a dadini o a fette sottili, ben scolata", qta: 600, u: "g", k: ["Provola affumicata"] },
+          { nome: "Pepe nero", nota: "facoltativo", qta: null, u: "", k: ["Pepe nero"] }
+        ],
+        dopo: [
+          "Taglia la provola a dadini o a fette sottili e mettila in un colino: perde il siero e non bagna la pizza.",
+          "Pela le patate e affettale sottilissime, 1–2 mm (meglio con la mandolina). Sciacquale in acqua fredda per togliere l'amido e asciugale bene con un canovaccio. In una ciotola condiscile con l'olio, il sale e il rosmarino.",
+          "Stendi le patate sulla pizza già sulla pala, sovrapponendole appena come le tegole di un tetto, fino ai bordi.",
+          { sc: "forno",
+            casa: ["Fai scivolare la pizza dalla pala sulla pietra e cuocila 9–11 minuti, finché il fondo è ben dorato e le patate sono morbide.",
+              { casa: "forno", si: "Distribuisci la provola e rimetti la pizza in forno su una griglia, sul ripiano 4, sempre funzione Pizza a 250 °C, per 3–4 minuti, finché la provola è sciolta e le patate sono dorate sui bordi.", ma: "Distribuisci la provola e rimetti la pizza in forno su una griglia, sul ripiano 3, sempre Statico a 250 °C, per 3–4 minuti, finché la provola è sciolta e le patate sono dorate sui bordi.", no: "Distribuisci la provola e rimetti la pizza in forno su una griglia, in alto, sempre a 250 °C, per 3–4 minuti, finché la provola è sciolta e le patate sono dorate sui bordi." }],
+            legna: ["Fai scivolare la pizza dalla pala direttamente sulla platea, non troppo vicino alla brace, e cuocila 7–9 minuti, finché il fondo è ben dorato e le patate sono morbide. A metà cottura girala con la paletta: il lato verso il fuoco colora prima.",
+              "Distribuisci la provola e rimetti la pizza nel forno su una griglia o una retina, per 2–3 minuti, finché la provola è sciolta e le patate sono dorate sui bordi."] },
+          "Se vuoi, finisci con una macinata di pepe. Taglia e servi subito.",
+          { sc: "forno", casa: "Inforna la pizza successiva quando la pietra è tornata calda, dopo 5 minuti.", legna: "Prima della pizza successiva ravviva appena la fiamma e controlla che la platea sia tornata in temperatura." }
+        ],
+        note: ["Le patate devono essere davvero sottili: se sono spesse restano crude prima che il fondo sia cotto."] }
+    ],
+    altreScelte: [
+      { key: "farina", label: "Farina", items: [
+        { id: "0", nome: "Farina 0", nascondi: true, ingredienti: [
+          { nome: "Farina 0 di media forza o forte", nota: "va bene qualsiasi farina 0 o 00 per pizza", qta: 1000, u: "g", k: ["Farina 0"] },
+          { nome: "Acqua fredda", qta: 720, u: "g", base: true },
+          { nome: "Sale", qta: 25, u: "g", base: true },
+          { nome: "Lievito di birra fresco", qta: 7, u: "g", k: ["Lievito di birra"] }
+        ] },
+        { id: "0-semola", nome: "Farina 0 e semola rimacinata", ingredienti: [
+          { nome: "Farina 0 di media forza o forte", qta: 800, u: "g", k: ["Farina 0"] },
+          { nome: "Semola rimacinata di grano duro", qta: 200, u: "g", k: ["Semola rimacinata"] },
+          { nome: "Acqua fredda", qta: 740, u: "g", base: true },
+          { nome: "Sale", qta: 25, u: "g", base: true },
+          { nome: "Lievito di birra fresco", qta: 7, u: "g", k: ["Lievito di birra"] }
+        ], note: ["Con un quinto di semola rimacinata la crosta viene ancora più croccante e dorata, e il sapore più rustico; la semola beve un po' più d'acqua, per questo 740 g. Non andare oltre il 20%: la pizza diventerebbe dura."] }
+      ] },
+      { key: "impasto", label: "Impasto", items: [
+        { id: "planetaria", nome: "Tutto in planetaria", nascondi: true, ingredienti: [],
+          fasiPrima: [{ nome: "Impastare in planetaria", min: 15, max: 20 }, { nome: "Un giro di pieghe", min: 5 }],
+          prima: [
+            { casa: "fede", si: "Metti nella ciotola della planetaria la farina, il lievito sbriciolato, tutta l'acqua fredda di frigo e anche il sale. Con il gancio a velocità 1 impasta finché la farina è assorbita, poi passa a velocità 2 e continua finché l'impasto è liscio, non si attacca alle mani e si stacca dalla ciotola: in tutto 15–20 minuti. Se non sei sicuro della farina, versa l'acqua poco alla volta, ma senza metterci troppo, se no l'impasto si scalda. Oltre 900 g di farina (più di cinque pizze) fai due impasti: è il massimo della planetaria.", kw: "Metti nella ciotola della Kenwood la farina, il lievito sbriciolato, tutta l'acqua fredda di frigo e anche il sale. Con il gancio impastatore a velocità min impasta finché la farina è assorbita, poi passa a velocità 1 e continua finché l'impasto è liscio, non si attacca alle mani e si stacca dalla ciotola: in tutto 15–20 minuti. Se non sei sicuro della farina, versa l'acqua poco alla volta, ma senza metterci troppo, se no l'impasto si scalda. Oltre 900 g di farina (più di cinque pizze) fai due impasti: Kenwood dà 910 g come massimo.", no: "Metti nella vasca della planetaria la farina, il lievito sbriciolato, tutta l'acqua fredda di frigo e anche il sale. Con il gancio a velocità bassa impasta finché la farina è assorbita, poi alza appena la velocità e continua finché l'impasto è liscio, non si attacca alle mani e si stacca dalla vasca: in tutto 15–20 minuti. Se non sei sicuro della farina, versa l'acqua poco alla volta, ma senza metterci troppo, se no l'impasto si scalda." },
+            "Ungi il piano di lavoro con un goccio d'olio, porta l'impasto sul piano e fai un giro di pieghe."
+          ] },
+        { id: "pieghe", nome: "Con le pieghe", ingredienti: [],
+          fasiPrima: [{ nome: "Mescolare in planetaria", min: 4 }, { nome: "Riposi e tre giri di pieghe", min: 45, max: 55 }],
+          prima: [
+            { casa: "fede", si: "Metti nella ciotola della planetaria tutti gli ingredienti insieme: farina, lievito sbriciolato, acqua fredda di frigo e sale. Con il gancio a velocità 1 mescola per 3–4 minuti, solo finché non vedi più farina asciutta: l'impasto resta grezzo, ed è normale. Oltre 900 g di farina (più di cinque pizze) fai due impasti: è il massimo della planetaria.", kw: "Metti nella ciotola della Kenwood tutti gli ingredienti insieme: farina, lievito sbriciolato, acqua fredda di frigo e sale. Con il gancio impastatore tra min e 1 mescola per 3–4 minuti, solo finché non vedi più farina asciutta: l'impasto resta grezzo, ed è normale. Oltre 900 g di farina (più di cinque pizze) fai due impasti: Kenwood dà 910 g come massimo.", no: "Metti nella vasca della planetaria tutti gli ingredienti insieme: farina, lievito sbriciolato, acqua fredda di frigo e sale. Con il gancio a velocità bassa mescola per 3–4 minuti, solo finché non vedi più farina asciutta: l'impasto resta grezzo, ed è normale. Puoi farlo anche a mano in una ciotola." },
+            "Lascia riposare 15 minuti a temperatura ambiente, coperto.",
+            "Ungi le mani e il piano di lavoro con un po' d'olio, porta l'impasto sul piano e fai un giro di pieghe di rinforzo. Copri e lascia riposare altri 15–20 minuti.",
+            "Fai un secondo giro di pieghe e lascia riposare altri 15 minuti, poi un ultimo giro leggero. Non andare oltre: con troppe pieghe l'impasto diventa elastico e sulla pala si ritira invece di allungarsi."
+          ],
+          note: ["Con le pieghe si impasta pochissimo e la forza arriva dai riposi: la planetaria lavora meno e l'impasto non si scalda. Tutto in planetaria, come nel video, l'impasto prende forza già mentre lo lavori."] }
+      ] },
+      { key: "forno", label: "Forno", items: [
+        { id: "casa", nome: "Forno di casa", nascondi: true, ingredienti: [],
+          fasi: [{ nome: { casa: "forno", si: "Preriscaldamento rapido con la pietra + 20 minuti", ma: "Preriscaldamento con la pietra + 20 minuti", no: "Preriscaldamento con la pietra + 20 minuti" }, min: 40, max: 50, parallelo: true }, { scf: sc => ({ nome: "Cottura in due fasi", ...PALA_T[sc.c || "mortadella"].casa }) }],
+          strumenti: ["Pietra refrattaria (o una teglia rovesciata)"],
+          energia: [{ app: "forno", kwh: [1.1, 1.4], come: "preriscaldamento a 250 °C con la pietra, 20 minuti di attesa e cottura di una pizza" }],
+          procedimento: [
+            { casa: "forno", si: "Almeno 45 minuti prima di infornare, durante l'appretto, metti sul ripiano 1 (il più basso) la pietra refrattaria o una teglia rovesciata. Accendi il forno in Preriscaldamento rapido (9 scatti) a 250 °C, poi passa alla funzione Pizza (7 scatti), 250 °C. Dopo il segnale aspetta altri 20 minuti: la pietra deve scaldarsi bene.", ma: "Almeno 45 minuti prima di infornare, durante l'appretto, metti sul ripiano 1 (il più basso) la pietra refrattaria o una teglia rovesciata. Accendi il forno in Statico a 250 °C. Quando si spegne la spia del termostato aspetta altri 20 minuti: la pietra deve scaldarsi bene.", no: "Almeno 45 minuti prima di infornare, durante l'appretto, metti sul ripiano più basso la pietra refrattaria o una teglia rovesciata e accendi il forno statico al massimo (250 °C). Quando è in temperatura aspetta altri 20 minuti: la pietra deve scaldarsi bene." }
+          ] },
+        { id: "legna", nome: "Forno a legna", ingredienti: [],
+          fasi: [{ nome: "Accendere e scaldare il forno a legna (2–3 ore)", min: 120, max: 180, parallelo: true }, { scf: sc => ({ nome: "Cottura sulla platea in due fasi", ...PALA_T[sc.c || "mortadella"].legna }) }],
+          strumenti: ["Paletta tonda per girare la pizza", "Spazzola per la platea", "Termometro a infrarossi (se ce l'hai)"],
+          procedimento: [
+            "Accendi il forno a legna 2–3 ore prima di infornare: dipende dal forno, quindi annota quanto ci mette il tuo. Quando è ben caldo sposta la brace di lato, pulisci la platea con la spazzola e tieni una fiamma bassa.",
+            "Questa pizza vuole una cottura più lenta della napoletana: la platea deve stare intorno a 300–320 °C e la volta non deve essere rovente. Se la platea è più calda, aspetta che scenda prima di infornare."
+          ],
+          note: ["Nel video la pizza cuoce in un forno elettrico da pizzeria a 300 °C sotto e 260 °C sopra: nel forno a legna l'idea è la stessa, tanto calore dalla platea e meno dalla volta."] }
+      ] }
+    ],
+    gruppi: [
+      { nome: "Impasto", totale: true, cond: "farina", condNome: "Impasto", ingredienti: [] },
+      { nome: "Condimento", cond: true, ingredienti: [] },
+      { nome: "Per ungere e per lo spolvero", ingredienti: [
+        { nome: "Olio di semi", nota: "per ungere i contenitori e il piano", qta: null, u: "", k: ["Olio di semi"] },
+        { nome: "Semola rimacinata o farina di riso", nota: "per lo spolvero", qta: null, u: "", k: ["Semola rimacinata"] }
+      ]}
+    ],
+    procedimento: [
+      "Puntata: metti l'impasto in un contenitore unto d'olio e coprilo. Puoi lasciarlo raddoppiare a temperatura ambiente (20–22 °C, circa 2 ore), oppure lasciarlo fuori 30 minuti, perché la lievitazione parta, e poi metterlo in frigorifero: farai i panetti quando ti è comodo, dopo 12–24 ore. Guarda il volume, non le ore: è pronto quando è raddoppiato.",
+      "Staglio: se l'impasto viene dal frigo, lavoralo subito da freddo, così non si attacca e non servono farina né olio. Se dopo il frigo non è ancora raddoppiato, lascialo a temperatura ambiente finché raddoppia. Dividilo in panetti da circa 300 g.",
+      "Chiudi ogni panetto piegandolo su sé stesso e aiutandoti con il tavolo, con la chiusura sotto, poi stringilo sui lati per dargli una forma allungata. Queste pieghe danno forza al panetto, che così in lievitazione non si allarga troppo. Se l'impasto è a temperatura ambiente e si attacca, aiutati con poca semola o un goccio d'olio.",
+      "Appretto: metti i panetti vicini in una cassetta 30 × 40 o in un contenitore con un velo d'olio sul fondo, non farina: così poi, rovesciando il contenitore, si staccano da soli. Lasciali raddoppiare: circa 2 ore e mezza a 24 °C. Se vuoi cuocere più tardi, quando sono quasi pronti mettili in frigo e cuoci 1–2 ore dopo.",
+      "Rovescia un panetto su abbondante semola rimacinata (o farina di riso). Pareggialo un po' con le mani, poi stendilo con le dita larghe, lasciando i solchi come se suonassi il pianoforte, e allungalo. Sollevalo sul dorso delle mani e scuotilo per togliere la semola in eccesso: un impasto ben fatto non si strappa e non torna indietro.",
+      "Mettilo sulla pala e allungalo più che puoi, fino a occuparla tutta (nel forno di casa non più lungo della pietra). Bucherellalo un po' dappertutto, così cresce in modo uniforme."
+    ],
+    note: [
+      "Proporzioni dell'impasto: per 1 kg di farina 720 g di acqua fredda, 25 g di sale e 7 g di lievito fresco (circa 1.750 g di impasto, sei panetti da circa 300 g).",
+      "Al posto della farina 0 vanno bene anche una tipo 1 o una tipo 2."
+    ],
+    cotturaSc: { scf: sc => palaCottura(sc) }
   },
   {
     id: "focaccia-barese", img: "focaccia",
@@ -3139,6 +3308,7 @@ const RICETTE = [
    ===================================================================== */
 const ART = {
   pizza: `<svg viewBox="0 0 160 120" aria-hidden="true"><ellipse cx="80" cy="108" rx="66" ry="6" fill="#000" opacity=".08"/><rect x="16" y="20" width="128" height="84" rx="7" fill="#3c4147"/><rect x="21" y="25" width="118" height="74" rx="5" fill="#e6b26a"/><rect x="27" y="31" width="106" height="62" rx="4" fill="#c7402b"/><g fill="#a3301e" opacity=".55"><circle cx="45" cy="45" r="5"/><circle cx="98" cy="40" r="4"/><circle cx="72" cy="78" r="6"/><circle cx="118" cy="74" r="4"/></g><g fill="#f4d47a" opacity=".5"><ellipse cx="60" cy="52" rx="6" ry="2.5"/><ellipse cx="108" cy="58" rx="5" ry="2"/><ellipse cx="42" cy="80" rx="5" ry="2"/></g><g fill="#3d7a3a"><ellipse cx="56" cy="64" rx="7" ry="3.6" transform="rotate(-30 56 64)"/><ellipse cx="95" cy="72" rx="7" ry="3.6" transform="rotate(25 95 72)"/><ellipse cx="86" cy="46" rx="6" ry="3.2" transform="rotate(-10 86 46)"/><ellipse cx="116" cy="46" rx="6" ry="3.2" transform="rotate(40 116 46)"/></g><g fill="#5c6b2c"><circle cx="36" cy="60" r="1.3"/><circle cx="66" cy="40" r="1.3"/><circle cx="80" cy="62" r="1.3"/><circle cx="104" cy="84" r="1.3"/><circle cx="124" cy="62" r="1.3"/><circle cx="50" cy="86" r="1.3"/></g></svg>`,
+  pala: `<svg viewBox="0 0 160 120" aria-hidden="true"><ellipse cx="80" cy="108" rx="70" ry="6" fill="#000" opacity=".08"/><rect x="120" y="56" width="38" height="9" rx="4.5" fill="#a8743f"/><rect x="6" y="34" width="120" height="58" rx="10" fill="#c99560"/><rect x="6" y="34" width="120" height="58" rx="10" fill="none" stroke="#a8743f" stroke-width="2"/><path d="M14 63 Q14 44 34 43 L100 41 Q120 41 120 62 Q120 84 100 84 L34 83 Q14 82 14 63 Z" fill="#e7b25e"/><path d="M18 66 Q20 76 34 78 L100 79 Q116 79 117 68" fill="none" stroke="#e98f9a" stroke-width="4" stroke-linecap="round"/><path d="M18 64 Q18 48 34 47 L100 45 Q116 45 116 62 Q116 76 100 76 L34 75 Q18 74 18 64 Z" fill="#f0c46e"/><g fill="#d4923a" opacity=".75"><ellipse cx="36" cy="56" rx="5" ry="3"/><ellipse cx="58" cy="64" rx="6" ry="3.5"/><ellipse cx="82" cy="54" rx="5" ry="3"/><ellipse cx="100" cy="66" rx="5.5" ry="3"/><ellipse cx="46" cy="70" rx="4" ry="2.5"/><ellipse cx="74" cy="70" rx="4" ry="2.4"/></g><g fill="#fbe7b0" opacity=".8"><circle cx="30" cy="52" r="1.6"/><circle cx="66" cy="52" r="1.4"/><circle cx="92" cy="58" r="1.5"/><circle cx="54" cy="58" r="1.2"/><circle cx="108" cy="54" r="1.3"/></g><g fill="#fffaf0"><circle cx="64" cy="80" r="3"/><circle cx="90" cy="80.5" r="2.6"/></g></svg>`,
   margherita: `<svg viewBox="0 0 160 120" aria-hidden="true"><ellipse cx="80" cy="108" rx="66" ry="6" fill="#000" opacity=".08"/><rect x="16" y="20" width="128" height="84" rx="7" fill="#2f3a4a"/><rect x="21" y="25" width="118" height="74" rx="5" fill="#d99a4e"/><rect x="25" y="29" width="110" height="66" rx="4" fill="#c4402a"/><g fill="#fbf6ea"><rect x="34" y="38" width="22" height="7" rx="3.5" transform="rotate(-12 45 41)"/><rect x="66" y="50" width="24" height="7" rx="3.5" transform="rotate(8 78 53)"/><rect x="100" y="36" width="20" height="7" rx="3.5" transform="rotate(-5 110 39)"/><rect x="40" y="70" width="24" height="7" rx="3.5" transform="rotate(10 52 73)"/><rect x="92" y="72" width="26" height="7" rx="3.5" transform="rotate(-10 105 75)"/></g><g fill="#e5a33f" opacity=".55"><circle cx="58" cy="40" r="3"/><circle cx="86" cy="80" r="3"/><circle cx="118" cy="56" r="3"/></g><g fill="#3d7a3a"><ellipse cx="62" cy="58" rx="6.5" ry="3.4" transform="rotate(-30 62 58)"/><ellipse cx="96" cy="58" rx="6.5" ry="3.4" transform="rotate(25 96 58)"/><ellipse cx="80" cy="36" rx="6" ry="3.2" transform="rotate(-10 80 36)"/></g></svg>`,
   arrosto: `<svg viewBox="0 0 160 120" aria-hidden="true"><ellipse cx="80" cy="108" rx="62" ry="6" fill="#000" opacity=".08"/><rect x="8" y="58" width="18" height="8" rx="4" fill="#2b2f33"/><rect x="134" y="58" width="18" height="8" rx="4" fill="#2b2f33"/><path d="M22 54 H138 V92 Q138 104 124 104 H36 Q22 104 22 92 Z" fill="#33383d"/><ellipse cx="80" cy="54" rx="58" ry="12" fill="#23272b"/><ellipse cx="80" cy="56" rx="52" ry="9" fill="#6b2a1e"/><ellipse cx="80" cy="50" rx="34" ry="13" fill="#8a4a2b"/><ellipse cx="74" cy="46" rx="20" ry="6" fill="#a55e36" opacity=".8"/><g stroke="#e9dcc3" stroke-width="2" fill="none"><path d="M62 38 q2 12 0 24"/><path d="M80 37 q2 13 0 26"/><path d="M98 38 q2 12 0 24"/></g><g fill="#e07a2f"><rect x="40" y="55" width="6" height="4" rx="1"/><rect x="114" y="54" width="6" height="4" rx="1"/></g><g fill="#3d7a3a"><ellipse cx="50" cy="52" rx="5" ry="2" transform="rotate(-20 50 52)"/><ellipse cx="110" cy="50" rx="5" ry="2" transform="rotate(20 110 50)"/></g></svg>`,
   minestrone: `<svg viewBox="0 0 160 120" aria-hidden="true"><ellipse cx="80" cy="108" rx="60" ry="6" fill="#000" opacity=".08"/><path d="M18 58h124c0 26-26 46-62 46S18 84 18 58z" fill="#f3f1ec" stroke="#d7d2c8" stroke-width="2"/><ellipse cx="80" cy="58" rx="62" ry="16" fill="#d7d2c8"/><ellipse cx="80" cy="59" rx="56" ry="13" fill="#b9892f"/><rect x="40" y="52" width="9" height="7" rx="2" fill="#e8873a"/><rect x="58" y="56" width="10" height="8" rx="2" fill="#f1dca0"/><rect x="92" y="53" width="9" height="7" rx="2" fill="#e8873a"/><rect x="108" y="58" width="10" height="7" rx="2" fill="#f1dca0"/><circle cx="76" cy="52" r="3.5" fill="#7fb24a"/><circle cx="84" cy="62" r="3.5" fill="#7fb24a"/><circle cx="52" cy="64" r="3" fill="#7fb24a"/><path d="M98 64c6-4 12-3 16 0-6 3-11 3-16 0z" fill="#3f7a35"/><path d="M62 50c5-4 11-4 15 0-5 3-10 3-15 0z" fill="#3f7a35"/><rect x="70" y="60" width="16" height="3" rx="1.5" fill="#5d9a3c" transform="rotate(-20 78 61)"/><rect x="118" y="20" width="8" height="40" rx="4" fill="#cfc6b6" transform="rotate(25 122 40)"/></svg>`,
@@ -3231,6 +3401,8 @@ function versioneSotto(r, sc){ const t = sceltaNome(r, sc); return t ? t[0].toLo
 function sceltaNome(r, sc){ return sceltaItems(r, sc).map((it, k) => k ? it.nome.toLowerCase() : it.nome).join(", "); }
 /* Come conservare ogni ricetta (a temperatura ambiente, in frigo, in freezer). Chiave "id" o "id|scelta" per una versione. */
 const CONSERVA = {
+  "pizza-pala": { a: "In giornata, coperta con un canovaccio.", f: "2–3 giorni in un contenitore chiuso.", z: "Fino a 1 mese, a pezzi avvolti uno per uno; si scalda in forno caldo senza scongelarla.", r: { casa: "fede", si: "Dal frigo: Ninja in Bake a 190 °C con la teglia preriscaldata, 4–6 minuti (a pezzi), oppure forno statico a 220 °C sulla pietra o su una teglia calda, 5–7 minuti. Dal freezer: forno caldo a 220 °C, 8–10 minuti, senza scongelarla.", no: "Dal frigo: forno statico a 220 °C su una teglia già calda, 5–7 minuti. Dal freezer: forno caldo a 220 °C, 8–10 minuti, senza scongelarla." } },
+  "pizza-pala|mortadella": { a: "Mangiala subito: con mortadella e burrata non lasciarla fuori più di un paio d'ore.", f: "1–2 giorni in un contenitore chiuso; la burrata però si ammorbidisce e bagna la pizza: se sai che avanza, conserva la base senza farcitura.", z: "Solo la base cotta, senza farcitura: fino a 1 mese, avvolta nella pellicola.", r: { casa: "fede", si: "Scalda la base nel Ninja in Bake a 190 °C con la teglia preriscaldata per 4–6 minuti (tagliala a pezzi se non entra), oppure in forno statico a 220 °C per 5 minuti; poi farciscila con mortadella e burrata fredde.", no: "Scalda la base in forno statico a 220 °C per 5 minuti (dal freezer 8–10, senza scongelarla), poi farciscila con mortadella e burrata fredde." } },
   "pizza-teglia-malati-di-pizza": { a: "In giornata, coperta con un canovaccio.", f: "2–3 giorni in un contenitore chiuso; scaldala in forno a 200 °C per 5–8 minuti.", z: "Fino a 1 mese, a tranci avvolti uno per uno; si scalda in forno caldo senza scongelarla.", r: { casa: "fede", si: "Dal frigo: Ninja in Bake a 190 °C con la teglia preriscaldata, 5–9 minuti, poi se vuoi 1–2 minuti di Air Broil; oppure forno statico a 220 °C sulla teglia calda, 5–8 minuti. Dal freezer: direttamente nel forno caldo a 220 °C, 10–12 minuti, senza scongelarla.", no: "Dal frigo: forno statico a 220 °C su una teglia già calda, 5–8 minuti, oppure in padella col coperchio a fuoco medio-basso. Dal freezer: direttamente nel forno caldo a 220 °C, 10–12 minuti, senza scongelarla." } },
   "focaccia-barese": { a: "1 giorno, avvolta in un canovaccio o in un sacchetto di carta.", f: "Meglio di no, si indurisce; se serve 2 giorni ben chiusa, poi ripassata in forno.", z: "Fino a 1 mese a pezzi; si scalda in forno caldo senza scongelarla.", r: "Dal frigo o raffermata: spruzzala con poca acqua e passala in forno a 200 °C per 5 minuti. Dal freezer: direttamente in forno a 200 °C, 8–10 minuti." },
   "pan-brioche-water-roux": { a: "3–4 giorni in un sacchetto per alimenti ben chiuso o sotto una campana.", f: "Meglio di no: si secca.", z: "Fino a 1 mese già a fette: si scongelano in pochi minuti o direttamente nel tostapane.", r: "Dal freezer: lascia le fette 15–20 minuti a temperatura ambiente, oppure tostale direttamente. Se è un po' secco, 1–2 minuti nel tostapane lo ravvivano." },
@@ -3278,6 +3450,13 @@ const CONSERVA = {
 function conservaDi(r){ const sc = hasDims(r) ? (r.scelta || {}) : {}; for (const v of Object.values(sc)) if (CONSERVA[r.id + "|" + v]) return CONSERVA[r.id + "|" + v]; return CONSERVA[r.id] || null; }
 const CONS_LAB = [["a", "A temperatura ambiente"], ["f", "In frigo"], ["z", "In freezer"], ["r", "Come riportarla in tavola"]];
 /* testi che dipendono da più scelte insieme: {sc:"chiave", idVoce: valore, altro: valore} oppure {scf: sc => valore}; null toglie la voce */
+const PALA_T = { mortadella: { casa: { min: 9, max: 11 }, legna: { min: 8, max: 10 } }, margherita: { casa: { min: 9, max: 12 }, legna: { min: 7, max: 10 } }, patate: { casa: { min: 12, max: 15 }, legna: { min: 9, max: 12 } } };
+function palaCottura(sc){
+  const c = sc.c || "mortadella", N = { mortadella: ["Base", "Farcita, sulla griglia", "6–8 min", "3 min", "5–7 min sulla platea, poi 3 min su una griglia"], margherita: ["Con il pomodoro", "Con il fior di latte, sulla griglia", "6–8 min", "3–4 min", "5–7 min sulla platea, poi 2–3 min su una griglia con il fior di latte"], patate: ["Con le patate", "Con la provola, sulla griglia", "9–11 min", "3–4 min", "7–9 min sulla platea, poi 2–3 min su una griglia con la provola"] }[c] || [];
+  if (sc.forno === "legna") return { tipo: "legna", dettaglio: "Forno a legna, platea a circa 300–320 °C", extra: N[4] };
+  const f = fn => [{ fase: N[0], funzione: fn, temp: "250 °C", ripiano: "1 (il più basso)", tempo: N[2] }, { fase: N[1], funzione: fn, temp: "250 °C", ripiano: fn === "Pizza" ? "4" : "3", tempo: N[3] }];
+  return { tipo: "forno", gen: { dettaglio: "Forno statico al massimo (250 °C), su pietra o teglia rovesciata", extra: "Ripiano basso " + N[2] + ", poi " + N[3] + " su una griglia in alto" }, dettaglio: "Funzione Pizza 250 °C, su pietra o teglia rovesciata", preriscaldo: "Preriscaldamento rapido (9 scatti) a 250 °C con la pietra già sul ripiano 1, poi funzione Pizza (7 scatti); dopo il segnale aspetta altri 20 minuti", ma: { dettaglio: "Statico 250 °C, su pietra o teglia rovesciata", preriscaldo: "Statico a 250 °C con la pietra già sul ripiano 1; quando si spegne la spia del termostato aspetta altri 20 minuti", forno: f("Statico") }, forno: f("Pizza") };
+}
 function scRes(x, sc){
   if (Array.isArray(x)) return x.flatMap(y => { const v = scRes(y, sc); return v == null ? [] : (y && typeof y === "object" && (y.sc || y.scf) && Array.isArray(v)) ? v : [v]; });
   if (x && typeof x === "object"){ if (x.scf) return scRes(x.scf(sc), sc); if (x.sc) return scRes(x[sc[x.sc]] !== undefined ? x[sc[x.sc]] : x.altro, sc); }
@@ -3375,7 +3554,7 @@ const NUTR = {
   "Burro": [740, 82, 52, 0.6, 0.6, 0, 0.7, 0.02], "Burro chiarificato": [880, 99.5, 63, 0, 0, 0, 0.3, 0], "Olio extravergine": [899, 99.9, 14, 0, 0, 0, 0, 0], "Olio di semi": [899, 99.9, 11, 0, 0, 0, 0, 0],
   "Latte": [64, 3.6, 2.3, 4.8, 4.8, 0, 3.3, 0.1], "Latte intero": [64, 3.6, 2.3, 4.8, 4.8, 0, 3.3, 0.1], "Latte vegetale": [40, 1.9, 0.3, 1.5, 0.5, 0.6, 3.5, 0.1], "Yogurt bianco": [66, 3.5, 2.2, 4.5, 4.5, 0, 3.8, 0.1],
   "Uova": [143, 9.5, 3, 0.7, 0.4, 0, 12.6, 0.35], "Parmigiano": [390, 28, 18, 0, 0, 0, 33, 1.6], "Grana": [390, 28, 18, 0, 0, 0, 33, 1.5], "Pecorino": [390, 32, 20, 0, 0, 0, 26, 4.5], "Pecorino romano": [390, 32, 20, 0, 0, 0, 26, 4.5],
-  "Fior di latte": [250, 19, 13, 1, 1, 0, 18, 0.5], "Provola affumicata": [320, 25, 16, 1, 1, 0, 25, 1.6], "Groviera": [390, 30, 18, 0.4, 0.4, 0, 29, 0.8],
+  "Fior di latte": [250, 19, 13, 1, 1, 0, 18, 0.5], "Mortadella": [310, 25, 9.5, 0.5, 0.5, 0, 17, 2], "Burrata": [250, 20, 13, 1.5, 1.5, 0, 15, 0.5], "Provola affumicata": [320, 25, 16, 1, 1, 0, 25, 1.6], "Groviera": [390, 30, 18, 0.4, 0.4, 0, 29, 0.8],
   "Guanciale": [650, 69, 25, 0, 0, 0, 7, 3], "Pancetta fresca": [450, 45, 17, 0, 0, 0, 13, 1.5], "Macinato di maiale": [260, 21, 8, 0, 0, 0, 17, 0.15], "Macinato di manzo": [220, 15, 6, 0, 0, 0, 20, 0.15],
   "Manzo": [140, 5, 2, 0, 0, 0, 21, 0.15], "Bistecca": [170, 8, 3.3, 0, 0, 0, 22, 0.15], "Fassona": [120, 3, 1.2, 0, 0, 0, 22, 0.15], "Scottona": [150, 6, 2.5, 0, 0, 0, 22, 0.15],
   "Vitello": [110, 2.7, 1, 0, 0, 0, 21, 0.2], "Lonza di maiale": [150, 6, 2.2, 0, 0, 0, 22, 0.15], "Pollo": [200, 13, 3.8, 0, 0, 0, 18, 0.2],
@@ -3455,7 +3634,7 @@ function nutrParte(r, f, n){
   const u = r.unitaPorzioni[0];
   if (perPersone(r)) return { div: r.porzioni * f, lab: "A persona" };
   if (r.nutr100) return { div: n.peso / 100, lab: "Ogni 100 g" };
-  if (u === "toast" || u === "uovo") return { div: r.porzioni * f, lab: "A " + u };
+  if (u === "toast" || u === "uovo" || u === "pizza") return { div: r.porzioni * f, lab: "A " + u };
   if (["teglia", "stampo", "pagnotta"].includes(u)){ const pezzi = r.cont ? tgState(r).n : r.porzioni * f, fette = nutrFette(r); return { div: pezzi * fette, lab: "A fetta", fette, pezzi, u }; }
   return { div: n.peso / 100, lab: /ml|giro/.test(u) ? "Ogni 100 ml" : "Ogni 100 g" };
 }
@@ -3777,7 +3956,7 @@ function renderRecipe(r){
     <div class="rc"><span class="lab">${ICON.tools}Strumenti</span><ul>${VL(r.strumenti).map(s => `<li>${esc(s)}</li>`).join("")}</ul>${usaPadelle(r) ? `<label class="sub pad">Padella <select class="pad-sel" aria-label="Tipo di padella"><option value="antiaderente"${acciaio() ? "" : " selected"}>antiaderente</option><option value="acciaio"${acciaio() ? " selected" : ""}>acciaio</option></select></label>` : ""}</div>
     <div class="rc"><span class="lab">${ICON.basket}Ingredienti</span><span class="big">${ingCount(r)}</span>
       <span class="sub">${esc(allIng(r).filter(i => !/^Sale /.test(i.nome)).map(i => i.nome.split(/[,(]/)[0].trim()).filter((v, i, a) => a.indexOf(v) === i).join(", "))}</span></div>
-    ${r.energia && mostraConsumi() ? (() => { const [a, b] = energiaMain(r); const alt = r.energia.filter(x => x.alt && (x.app !== "ninja" || showNinja())); const main = r.energia.filter(x => !x.alt); return `<div class="rc"><span class="lab">${ICON.bolt}Consumo stimato</span><span class="big">${costoTxt(a, b)}</span>
+    ${r.energia && r.energia.length && mostraConsumi() ? (() => { const [a, b] = energiaMain(r); const alt = r.energia.filter(x => x.alt && (x.app !== "ninja" || showNinja())); const main = r.energia.filter(x => !x.alt); return `<div class="rc"><span class="lab">${ICON.bolt}Consumo stimato</span><span class="big">${costoTxt(a, b)}</span>
       <span class="sub">${main.map(x => `${kwhTxt(x.kwh[0], x.kwh[1])} kWh${x.app === "altro" ? "" : " con il " + appNome(x.app)}: ${esc(V(x.come))}`).join("; ")}</span>
       ${alt.map(x => `<span class="sub">Nel ${appNome(x.app)}: ${kwhTxt(x.kwh[0], x.kwh[1])} kWh, ${costoTxt(x.kwh[0], x.kwh[1])}</span>`).join("")}
       <a class="sub" href="#impostazioni">Prezzo usato: ${prezzo().toLocaleString("it-IT", { minimumFractionDigits: 2, maximumFractionDigits: 3 })} €/kWh (cambialo)</a></div>`; })() : ""}
@@ -4016,7 +4195,7 @@ function writeRecipe(P, r, f){
   if (r.fonte){ P.para(`Fonte: ${r.fonte.nome}${r.fonte.url ? " - " + r.fonte.url : ""}`, 8.5, "italic", C.grey); P.y += 2; }
   const porz = r.porzioni * f;
   const dosi = r.cont && Math.abs(tgFactor(r) - f) < 1e-6 ? tgText(r) : `${fmt(porz)} ${porzLabel(r, porz)}${Math.abs(f - 1) > 1e-9 ? ` (ricetta originale x ${fmt(Math.round(f * 100) / 100)})` : ""}`;
-  const en = r.energia && mostraConsumi() ? (() => { const [a, b] = energiaMain(r); return `${kwhTxt(a, b)} kWh, ${costoTxt(a, b)}`; })() : null;
+  const en = r.energia && r.energia.length && mostraConsumi() ? (() => { const [a, b] = energiaMain(r); return `${kwhTxt(a, b)} kWh, ${costoTxt(a, b)}`; })() : null;
   P.box([[r.cont && Math.abs(tgFactor(r) - f) < 1e-6 ? (r.cont.nome === "teglia" ? "Teglia" : "Stampo") : "Dosi per", dosi], ["Tempo totale", durR(r)], ["Cottura", cot(r).dettaglio], en ? ["Consumo stimato", en] : null]);
   const fz = (r.fasi || []).filter(x => !x.prima);
   if (fz.length > 1){ P.para("TEMPI", 7.5, "bold", C.green); fz.forEach(x => P.para(`${V(x.nome)}${x.parallelo ? " (in contemporanea)" : ""}: ${faseDur(x)}`, 9, "normal", x.parallelo ? C.grey : C.ink, 3, 1.35)); P.y += 2; }
