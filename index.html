@@ -232,7 +232,7 @@ a{color:inherit}
 .recipe-body{display:grid;grid-template-columns:1fr;gap:18px}
 /* sezione induzione: sul telefono sotto gli ingredienti, sul computer sopra come prima */
 @media (max-width:859px){.ind-pc{display:none}} @media (min-width:860px){.ind-tel{display:none}}
-@media (min-width:860px){.recipe-body{grid-template-columns:minmax(330px,410px) 1fr;align-items:start}.panel.ing{position:sticky;top:12px}}
+@media (min-width:860px){.recipe-body{grid-template-columns:minmax(330px,410px) 1fr;align-items:start}.sez-r.ing{position:sticky;top:12px}}
 .panel{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:16px}
 .scaler{display:flex;flex-direction:column;gap:10px;padding-bottom:14px;margin-bottom:6px;border-bottom:1.5px solid var(--line)}
 .scaler-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -374,9 +374,19 @@ a{color:inherit}
 .pick-ctl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:-4px 0 4px;padding:10px 12px 12px;border:1.5px solid var(--accent);border-top:none;border-radius:0 0 14px 14px;background:var(--surface);font-size:14px}
 .pick-wrap .pick[aria-pressed="true"]{border-radius:14px 14px 0 0}
 .pick-ctl .dc{display:flex;align-items:center;gap:6px}.pick-ctl .dc>span{color:var(--muted)}
-.conserva{margin:16px 0 0;padding:12px 14px;border:1.5px dashed var(--accent);border-radius:12px;background:var(--surface)}
-.conserva h3{margin:0 0 6px;font-size:16px;color:var(--accent)}
 .conserva ul{margin:0;padding-left:18px}
+/* sezioni richiudibili della ricetta */
+.sez-r{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:12px 16px}
+.sez-r summary{cursor:pointer;font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px}
+.sez-r[open] > summary{margin-bottom:14px}
+details[data-sez-r] > summary{list-style:none}
+details[data-sez-r] > summary::-webkit-details-marker{display:none}
+details[data-sez-r] > summary::after{content:"";flex:0 0 auto;width:8px;height:8px;margin:-4px 3px 0 auto;border:solid var(--accent);border-width:0 2.4px 2.4px 0;transform:rotate(45deg)}
+details[data-sez-r][open] > summary::after{margin-top:4px;transform:rotate(225deg)}
+.recipe-body > details,.sez-col > details{margin:0}
+.sez-col{display:flex;flex-direction:column;gap:18px;min-width:0}
+.sez-col .actions{margin-top:0}
+.sez-r.notes ul{margin-top:0}
 .conserva li{margin:3px 0}
 .conserva li.cons-r{margin-top:8px}
 .menu-ctx{margin:6px 0 14px;padding:10px 14px;border:1.5px solid var(--accent);border-radius:12px;background:var(--accent-soft);font-size:14px}
@@ -2587,6 +2597,109 @@ const RICETTE = [
     note: ["Con il brasato, fai un incavo nel purè per tenere il sugo."]
   },
   {
+    id: "pasta-lenticchie", img: "pastalenticchie", aggiunta: "2026-12-16T19:40:00+01:00",
+    titolo: "Pasta e lenticchie",
+    sezione: "Primi", sottosezione: "Pasta",
+    fonte: { nome: "GialloZafferano", url: "https://ricette.giallozafferano.it/Pasta-e-lenticchie.html" },
+    porzioni: 4, unitaPorzioni: ["persona","persone"],
+    condLabel: "Versione", scDip: true,
+    fasi: [
+      { sc: "c", pancetta: { nome: "Tritare le verdure e tagliare la pancetta", min: 15, max: 20 }, altro: { nome: "Tritare le verdure", min: 15 } },
+      { sc: "pentola", ghisa: { nome: "Scaldare piano la pentola di ghisa con l'olio", min: 5 }, altro: null },
+      { nome: "Soffritto, poi stufato con il brodo", min: 8, max: 10 },
+      { sc: "c", pancetta: { nome: "Rosolare la pancetta", min: 4, max: 5 }, altro: null },
+      { nome: "Cottura lenta delle lenticchie col coperchio", min: 40 },
+      { nome: "Cottura della pasta con le lenticchie", min: 10, max: 12 },
+      { nome: "Riposo", min: 2 }
+    ],
+    cottura: { tipo: "fornelli", dettaglio: "Fornelli, pentola con coperchio", extra: "" },
+    cotturaSc: { scf: sc => ({ tipo: "fornelli",
+      gen: { dettaglio: "Fornelli, " + ({ ghisa: "pentola di ghisa", acciaio: "pentola d'acciaio" }[sc.pentola] || "pentola") + " con coperchio", extra: "Lenticchie 40 minuti col coperchio a fuoco medio-basso, poi la pasta nella stessa pentola" },
+      dettaglio: "Piano a induzione, " + ({ ghisa: "pentola di ghisa", acciaio: "pentola d'acciaio" }[sc.pentola] || "pentola") + " con coperchio",
+      extra: "Lenticchie 40 minuti col coperchio a livello " + (sc.pentola === "ghisa" ? "2" : "3") + ", poi la pasta nella stessa pentola a livello 5" }) },
+    piastra: {
+      zona: "Sinistra davanti (Ø 21 cm); il brodo in caldo su una zona piccola",
+      passi: [
+        { fase: "Brodo in caldo nel pentolino", livello: "2", tempo: "per tutta la cottura" },
+        { sc: "pentola", ghisa: { fase: "Ghisa con l'olio (un terzo della potenza)", livello: "3", tempo: "5 min" }, altro: { fase: "Olio nella pentola", livello: "5", tempo: "1 min" } },
+        { fase: "Soffritto, poi stufato con un mestolo di brodo", livello: "4", tempo: "8–10 min" },
+        { sc: "c", pancetta: { fase: "Rosolare la pancetta", livello: "6", tempo: "4–5 min" }, altro: null },
+        { fase: "Brodo fino al bollore", livello: "6", tempo: "3–5 min" },
+        { sc: "pentola", ghisa: { fase: "Lenticchie col coperchio", livello: "2", tempo: "40 min" }, altro: { fase: "Lenticchie col coperchio", livello: "3", tempo: "40 min" } },
+        { fase: "Pasta, senza coperchio, mescolando", livello: "5", tempo: "10–12 min" },
+        { fase: "Parmigiano e riposo", livello: "spento", tempo: "2 min" }
+      ],
+      attenzioni: [
+        { sc: "pentola", ghisa: ["Ghisa: i primi 5 minuti a livello 3, niente Boost.", "La ghisa trattiene il calore: abbassa il livello un paio di minuti prima del previsto e, a fuoco spento, ricorda che la pasta continua a cuocere."], acciaio: ["Nell'acciaio il soffritto lascia un po' di fondo attaccato: stacca tutto con il mestolo quando versi il brodo.", "Con la pasta mescola più spesso che nella ghisa, arrivando fino al fondo: l'amido si attacca in fretta."], altro: ["Con la pasta mescola spesso, arrivando fino al fondo: l'amido si attacca in fretta."] },
+        "Le lenticchie devono solo sobbollire: se bolle forte si rompono e il brodo si asciuga."
+      ],
+      differenza: { casa: "fede", si: "Il «fuoco medio-basso» del gas, col coperchio, sull'induzione è il livello 2 nella ghisa, che trattiene il calore, e il livello 3 nell'acciaio. Il «fuoco medio-alto» della pancetta è il livello 6.", no: "Il «fuoco medio-basso» del gas, col coperchio, sull'induzione è il livello 3. Il «fuoco medio-alto» della pancetta è il livello 6." }
+    },
+    strumenti: [
+      { sc: "pentola", ghisa: "Casseruola Slowcook in ghisa Agnelli 25 × 20 cm con il coperchio", acciaio: "Pentola d'acciaio con il coperchio, Ø 22–24 cm (4–5 litri), col fondo spesso", altro: "Pentola capiente dal fondo spesso con il coperchio (4–5 litri)" },
+      "Pentolino per il brodo", "Tagliere e coltello", "Colino", "Mestolo di legno", "Spago da cucina", "Grattugia"
+    ],
+    energia: [{ app: "piastra", kwh: [0.6, 0.8], come: "soffritto, 40 minuti a sobbollire e cottura della pasta, con il brodo in caldo" }],
+    gruppi: [
+      { nome: "Pasta e lenticchie", ingredienti: [
+        { nome: "Ditaloni rigati", qta: 350, u: "g", k: ["Pasta corta"] },
+        { nome: "Lenticchie secche", nota: "piccole, che non richiedono ammollo", qta: 200, u: "g", k: ["Lenticchie"] },
+        { nome: "Passata di pomodoro", qta: 100, u: "g", k: ["Passata di pomodoro"] },
+        { nome: "Brodo vegetale caldo, non salato", nota: "un po' per volta", qta: 1000, u: "g", k: ["Brodo vegetale"] }
+      ]},
+      { nome: "Versione", cond: true, ingredienti: [] },
+      { nome: "Soffritto e aromi", ingredienti: [
+        { nome: "Carote", qta: 80, u: "g", k: ["Carota"] },
+        { nome: "Cipolle", qta: 80, u: "g", k: ["Cipolla"] },
+        { nome: "Sedano", qta: 60, u: "g", k: ["Sedano"] },
+        { nome: "Olio extravergine d'oliva", qta: 30, u: "g", k: ["Olio extravergine"] },
+        { nome: "Aglio", nota: "in camicia, si toglie", qta: 1, u: "spicchi", k: ["Aglio"] },
+        { nome: "Rosmarino", qta: 1, u: "rametti", k: ["Rosmarino"] },
+        { nome: "Timo", qta: 1, u: "rametti", k: ["Timo"] },
+        { nome: "Peperoncino secco", nota: "spezzettato", qta: 2, u: "", k: ["Peperoncino"] }
+      ]},
+      { nome: "Per finire", ingredienti: [
+        { nome: "Parmigiano Reggiano grattugiato", qta: 40, u: "g", k: ["Parmigiano"] },
+        { nome: "Sale fino", nota: "alla fine, assaggiando; meno se il brodo è già salato", qta: 8, u: "g", base: true },
+        { nome: "Pepe nero", qta: 1, u: "g", k: ["Pepe nero"] }
+      ]}
+    ],
+    procedimento: [
+      IND("Scalda il brodo vegetale in un pentolino e tienilo in caldo a livello 2.", "Scalda il brodo vegetale in un pentolino e tienilo in caldo a fuoco basso."),
+      { sc: "c", pancetta: "Trita finemente cipolla, sedano e carota e taglia la pancetta a cubetti. Lega insieme il rosmarino e il timo con lo spago, così alla fine si tolgono facilmente.", altro: "Trita finemente cipolla, sedano e carota. Lega insieme il rosmarino e il timo con lo spago, così alla fine si tolgono facilmente. Se usi la crosta di Parmigiano, raschiala bene all'esterno, lavala e tagliala a pezzetti." },
+      { sc: "pentola",
+        ghisa: IND("Metti l'olio nella pentola di ghisa e scaldala 5 minuti a livello 3: la ghisa va scaldata piano.", "Metti l'olio nella pentola di ghisa e scaldala qualche minuto a fuoco medio-basso."),
+        acciaio: IND("Scalda l'olio nella pentola d'acciaio a livello 5 per 1 minuto.", "Scalda l'olio nella pentola d'acciaio a fuoco medio."),
+        altro: IND("Scalda l'olio nella pentola a livello 5 per 1 minuto.", "Scalda l'olio nella pentola a fuoco medio.") },
+      IND("A livello 4 rosola il trito con lo spicchio d'aglio in camicia per 2–3 minuti, poi bagna con un mestolo di brodo e lascia stufare 6–7 minuti.", "Rosola il trito con lo spicchio d'aglio in camicia per 2–3 minuti a fuoco medio, poi bagna con un mestolo di brodo, abbassa e lascia stufare 6–7 minuti."),
+      { sc: "c", pancetta: IND("Sali a livello 6, aggiungi la pancetta e rosolala 4–5 minuti, mescolando. Poi togli l'aglio.", "Alza a fuoco medio-alto, aggiungi la pancetta e rosolala 4–5 minuti, mescolando. Poi togli l'aglio."), altro: "Togli l'aglio." },
+      "Sciacqua le lenticchie nel colino sotto l'acqua corrente e uniscile al soffritto con il peperoncino spezzettato, la passata e il mazzetto di erbe. Mescola.",
+      { sc: "c", pancetta: null, altro: "Se vuoi, aggiungi adesso i pezzetti di crosta di Parmigiano: danno il sapore che manca senza la pancetta." },
+      { sc: "pentola",
+        ghisa: IND("Copri con circa due terzi del brodo caldo, porta a bollore a livello 6, poi metti il coperchio e scendi a livello 2: cuoci circa 40 minuti, finché le lenticchie sono tenere. La ghisa tiene il calore: deve solo sobbollire.", "Copri con circa due terzi del brodo caldo, porta a bollore, poi metti il coperchio e cuoci circa 40 minuti a fuoco basso, finché le lenticchie sono tenere. La ghisa tiene il calore: deve solo sobbollire."),
+        acciaio: IND("Copri con circa due terzi del brodo caldo, staccando il fondo con il mestolo, e porta a bollore a livello 6. Metti il coperchio e scendi a livello 3: cuoci circa 40 minuti, mescolando ogni tanto, finché le lenticchie sono tenere.", "Copri con circa due terzi del brodo caldo, staccando il fondo con il mestolo, e porta a bollore. Metti il coperchio e cuoci circa 40 minuti a fuoco medio-basso, mescolando ogni tanto, finché le lenticchie sono tenere."),
+        altro: IND("Copri con circa due terzi del brodo caldo e porta a bollore a livello 6. Metti il coperchio e scendi a livello 3: cuoci circa 40 minuti, mescolando ogni tanto, finché le lenticchie sono tenere.", "Copri con circa due terzi del brodo caldo e porta a bollore. Metti il coperchio e cuoci circa 40 minuti a fuoco medio-basso, mescolando ogni tanto, finché le lenticchie sono tenere.") },
+      IND("Togli il mazzetto, unisci la pasta e qualche mestolo di brodo e cuoci senza coperchio a livello 5 per una decina di minuti, mescolando spesso.", "Togli il mazzetto, unisci la pasta e qualche mestolo di brodo e cuoci senza coperchio a fuoco medio per una decina di minuti, mescolando spesso."),
+      "Dopo 7–8 minuti controlla: se si è asciugata troppo aggiungi il brodo rimasto, poco per volta, fino alla consistenza che preferisci. Se il brodo finisce usa acqua calda.",
+      "Quando la pasta è cotta spegni, regola di sale e pepe, aggiungi ancora un goccio di brodo e il Parmigiano grattugiato e mescola. Lascia riposare 2 minuti prima di servire."
+    ],
+    note: [
+      "Guarda la confezione delle lenticchie: quelle grandi possono richiedere l'ammollo o qualche minuto in più.",
+      "Per una pasta e lenticchie più cremosa aggiungi qualche cubetto di patata insieme alle lenticchie.",
+      { sc: "pentola", ghisa: "Nella casseruola da 3,3 litri ci stanno fino a 5 porzioni: per di più usa la pentola d'acciaio.", altro: null }
+    ],
+    condimenti: [
+      { id: "pancetta", nome: "Con pancetta", nascondi: true, ingredienti: [],
+        gruppi: [{ nome: "Pancetta", ingredienti: [{ nome: "Pancetta affumicata", nota: "a cubetti", qta: 80, u: "g", k: ["Pancetta affumicata"] }] }] },
+      { id: "senza", nome: "Senza pancetta", titolo: "Pasta e lenticchie senza pancetta", ingredienti: [],
+        gruppi: [{ nome: "Al posto della pancetta", ingredienti: [{ nome: "Crosta di Parmigiano", nota: "facoltativa, a pezzetti", qta: 50, u: "g", k: ["Crosta di Parmigiano"] }] }] }
+    ],
+    altreScelte: [{ key: "pentola", label: "Pentola", solo: "federico", items: [
+      { id: "ghisa", nome: "Pentola di ghisa", nascondi: true, ingredienti: [] },
+      { id: "acciaio", nome: "Pentola d'acciaio", nascondi: true, ingredienti: [] }
+    ] }]
+  },
+  {
     id: "minestrone-di-verdure", img: "minestrone",
     titolo: "Minestrone di verdure",
     sezione: "Primi", sottosezione: "Zuppe e minestre",
@@ -3352,6 +3465,7 @@ const ART = {
   pala: `<svg viewBox="0 0 160 120" aria-hidden="true"><ellipse cx="80" cy="108" rx="70" ry="6" fill="#000" opacity=".08"/><rect x="120" y="56" width="38" height="9" rx="4.5" fill="#a8743f"/><rect x="6" y="34" width="120" height="58" rx="10" fill="#c99560"/><rect x="6" y="34" width="120" height="58" rx="10" fill="none" stroke="#a8743f" stroke-width="2"/><path d="M14 63 Q14 44 34 43 L100 41 Q120 41 120 62 Q120 84 100 84 L34 83 Q14 82 14 63 Z" fill="#e7b25e"/><path d="M18 66 Q20 76 34 78 L100 79 Q116 79 117 68" fill="none" stroke="#e98f9a" stroke-width="4" stroke-linecap="round"/><path d="M18 64 Q18 48 34 47 L100 45 Q116 45 116 62 Q116 76 100 76 L34 75 Q18 74 18 64 Z" fill="#f0c46e"/><g fill="#d4923a" opacity=".75"><ellipse cx="36" cy="56" rx="5" ry="3"/><ellipse cx="58" cy="64" rx="6" ry="3.5"/><ellipse cx="82" cy="54" rx="5" ry="3"/><ellipse cx="100" cy="66" rx="5.5" ry="3"/><ellipse cx="46" cy="70" rx="4" ry="2.5"/><ellipse cx="74" cy="70" rx="4" ry="2.4"/></g><g fill="#fbe7b0" opacity=".8"><circle cx="30" cy="52" r="1.6"/><circle cx="66" cy="52" r="1.4"/><circle cx="92" cy="58" r="1.5"/><circle cx="54" cy="58" r="1.2"/><circle cx="108" cy="54" r="1.3"/></g><g fill="#fffaf0"><circle cx="64" cy="80" r="3"/><circle cx="90" cy="80.5" r="2.6"/></g></svg>`,
   margherita: `<svg viewBox="0 0 160 120" aria-hidden="true"><ellipse cx="80" cy="108" rx="66" ry="6" fill="#000" opacity=".08"/><rect x="16" y="20" width="128" height="84" rx="7" fill="#2f3a4a"/><rect x="21" y="25" width="118" height="74" rx="5" fill="#d99a4e"/><rect x="25" y="29" width="110" height="66" rx="4" fill="#c4402a"/><g fill="#fbf6ea"><rect x="34" y="38" width="22" height="7" rx="3.5" transform="rotate(-12 45 41)"/><rect x="66" y="50" width="24" height="7" rx="3.5" transform="rotate(8 78 53)"/><rect x="100" y="36" width="20" height="7" rx="3.5" transform="rotate(-5 110 39)"/><rect x="40" y="70" width="24" height="7" rx="3.5" transform="rotate(10 52 73)"/><rect x="92" y="72" width="26" height="7" rx="3.5" transform="rotate(-10 105 75)"/></g><g fill="#e5a33f" opacity=".55"><circle cx="58" cy="40" r="3"/><circle cx="86" cy="80" r="3"/><circle cx="118" cy="56" r="3"/></g><g fill="#3d7a3a"><ellipse cx="62" cy="58" rx="6.5" ry="3.4" transform="rotate(-30 62 58)"/><ellipse cx="96" cy="58" rx="6.5" ry="3.4" transform="rotate(25 96 58)"/><ellipse cx="80" cy="36" rx="6" ry="3.2" transform="rotate(-10 80 36)"/></g></svg>`,
   arrosto: `<svg viewBox="0 0 160 120" aria-hidden="true"><ellipse cx="80" cy="108" rx="62" ry="6" fill="#000" opacity=".08"/><rect x="8" y="58" width="18" height="8" rx="4" fill="#2b2f33"/><rect x="134" y="58" width="18" height="8" rx="4" fill="#2b2f33"/><path d="M22 54 H138 V92 Q138 104 124 104 H36 Q22 104 22 92 Z" fill="#33383d"/><ellipse cx="80" cy="54" rx="58" ry="12" fill="#23272b"/><ellipse cx="80" cy="56" rx="52" ry="9" fill="#6b2a1e"/><ellipse cx="80" cy="50" rx="34" ry="13" fill="#8a4a2b"/><ellipse cx="74" cy="46" rx="20" ry="6" fill="#a55e36" opacity=".8"/><g stroke="#e9dcc3" stroke-width="2" fill="none"><path d="M62 38 q2 12 0 24"/><path d="M80 37 q2 13 0 26"/><path d="M98 38 q2 12 0 24"/></g><g fill="#e07a2f"><rect x="40" y="55" width="6" height="4" rx="1"/><rect x="114" y="54" width="6" height="4" rx="1"/></g><g fill="#3d7a3a"><ellipse cx="50" cy="52" rx="5" ry="2" transform="rotate(-20 50 52)"/><ellipse cx="110" cy="50" rx="5" ry="2" transform="rotate(20 110 50)"/></g></svg>`,
+  pastalenticchie: `<svg viewBox="0 0 160 120" aria-hidden="true"><ellipse cx="80" cy="108" rx="60" ry="6" fill="#000" opacity=".08"/><path d="M18 58h124c0 26-26 46-62 46S18 84 18 58z" fill="#f3f1ec" stroke="#d7d2c8" stroke-width="2"/><path d="M27 76c12 18 94 18 106 0" fill="none" stroke="#4f8a68" stroke-width="3"/><ellipse cx="80" cy="58" rx="62" ry="17" fill="#e4dfd4"/><ellipse cx="80" cy="59" rx="55" ry="14" fill="#b5652f"/><ellipse cx="38" cy="60" rx="3" ry="2.3" fill="#6b4423"/><ellipse cx="60" cy="58" rx="3" ry="2.3" fill="#7d5230"/><ellipse cx="82" cy="59" rx="3" ry="2.3" fill="#6b4423"/><ellipse cx="102" cy="51" rx="3" ry="2.3" fill="#7d5230"/><ellipse cx="104" cy="67" rx="3" ry="2.3" fill="#6b4423"/><ellipse cx="77" cy="71" rx="3" ry="2.3" fill="#7d5230"/><ellipse cx="54" cy="66" rx="3" ry="2.3" fill="#6b4423"/><ellipse cx="62" cy="48" rx="3" ry="2.3" fill="#6b4423"/><ellipse cx="84" cy="49" rx="3" ry="2.3" fill="#7d5230"/><ellipse cx="120" cy="55" rx="3" ry="2.3" fill="#6b4423"/><ellipse cx="45" cy="50" rx="3" ry="2.3" fill="#7d5230"/><g transform="translate(50 56) rotate(-15)"><rect x="-8" y="-5" width="16" height="10" rx="3" fill="#f2d58a" stroke="#d9b45c" stroke-width="1"/><ellipse cx="8" cy="0" rx="2.6" ry="5" fill="#a8662e"/><path d="M-6 -2h11M-6 1.5h11" stroke="#dfbd69" stroke-width="1"/></g><g transform="translate(72 50) rotate(20)"><rect x="-8" y="-5" width="16" height="10" rx="3" fill="#f2d58a" stroke="#d9b45c" stroke-width="1"/><ellipse cx="8" cy="0" rx="2.6" ry="5" fill="#a8662e"/><path d="M-6 -2h11M-6 1.5h11" stroke="#dfbd69" stroke-width="1"/></g><g transform="translate(94 55) rotate(-25)"><rect x="-8" y="-5" width="16" height="10" rx="3" fill="#f2d58a" stroke="#d9b45c" stroke-width="1"/><ellipse cx="8" cy="0" rx="2.6" ry="5" fill="#a8662e"/><path d="M-6 -2h11M-6 1.5h11" stroke="#dfbd69" stroke-width="1"/></g><g transform="translate(112 60) rotate(12)"><rect x="-8" y="-5" width="16" height="10" rx="3" fill="#f2d58a" stroke="#d9b45c" stroke-width="1"/><ellipse cx="8" cy="0" rx="2.6" ry="5" fill="#a8662e"/><path d="M-6 -2h11M-6 1.5h11" stroke="#dfbd69" stroke-width="1"/></g><g transform="translate(66 66) rotate(5)"><rect x="-8" y="-5" width="16" height="10" rx="3" fill="#f2d58a" stroke="#d9b45c" stroke-width="1"/><ellipse cx="8" cy="0" rx="2.6" ry="5" fill="#a8662e"/><path d="M-6 -2h11M-6 1.5h11" stroke="#dfbd69" stroke-width="1"/></g><g transform="translate(88 68) rotate(-8)"><rect x="-8" y="-5" width="16" height="10" rx="3" fill="#f2d58a" stroke="#d9b45c" stroke-width="1"/><ellipse cx="8" cy="0" rx="2.6" ry="5" fill="#a8662e"/><path d="M-6 -2h11M-6 1.5h11" stroke="#dfbd69" stroke-width="1"/></g><rect x="57" y="52" width="6" height="5" rx="1.2" fill="#d9705f"/><rect x="98" y="61" width="6" height="5" rx="1.2" fill="#d9705f"/><rect x="79" y="62" width="6" height="5" rx="1.2" fill="#d9705f"/><path d="M80 56c8-10 18-14 26-14M86 51l-2-6M92 47l-2-6M98 44l-1-6M88 51l6 2M95 46l6 2" stroke="#4d7d3a" stroke-width="2" stroke-linecap="round" fill="none"/></svg>`,
   minestrone: `<svg viewBox="0 0 160 120" aria-hidden="true"><ellipse cx="80" cy="108" rx="60" ry="6" fill="#000" opacity=".08"/><path d="M18 58h124c0 26-26 46-62 46S18 84 18 58z" fill="#f3f1ec" stroke="#d7d2c8" stroke-width="2"/><ellipse cx="80" cy="58" rx="62" ry="16" fill="#d7d2c8"/><ellipse cx="80" cy="59" rx="56" ry="13" fill="#b9892f"/><rect x="40" y="52" width="9" height="7" rx="2" fill="#e8873a"/><rect x="58" y="56" width="10" height="8" rx="2" fill="#f1dca0"/><rect x="92" y="53" width="9" height="7" rx="2" fill="#e8873a"/><rect x="108" y="58" width="10" height="7" rx="2" fill="#f1dca0"/><circle cx="76" cy="52" r="3.5" fill="#7fb24a"/><circle cx="84" cy="62" r="3.5" fill="#7fb24a"/><circle cx="52" cy="64" r="3" fill="#7fb24a"/><path d="M98 64c6-4 12-3 16 0-6 3-11 3-16 0z" fill="#3f7a35"/><path d="M62 50c5-4 11-4 15 0-5 3-10 3-15 0z" fill="#3f7a35"/><rect x="70" y="60" width="16" height="3" rx="1.5" fill="#5d9a3c" transform="rotate(-20 78 61)"/><rect x="118" y="20" width="8" height="40" rx="4" fill="#cfc6b6" transform="rotate(25 122 40)"/></svg>`,
   focaccia: `<svg viewBox="0 0 160 120" aria-hidden="true"><ellipse cx="80" cy="108" rx="62" ry="6" fill="#000" opacity=".08"/><ellipse cx="80" cy="64" rx="66" ry="40" fill="#5b5f66"/><ellipse cx="80" cy="62" rx="61" ry="36" fill="#d9a54a"/><ellipse cx="80" cy="60" rx="56" ry="32" fill="#e8bb5c"/><g fill="#d8412f" stroke="#a82a1c" stroke-width="1"><circle cx="52" cy="50" r="7"/><circle cx="78" cy="42" r="7"/><circle cx="104" cy="50" r="7"/><circle cx="62" cy="72" r="7"/><circle cx="92" cy="70" r="7"/><circle cx="118" cy="66" r="6"/><circle cx="40" cy="64" r="6"/></g><g fill="#6b7b2a"><ellipse cx="66" cy="56" rx="4" ry="3"/><ellipse cx="92" cy="56" rx="4" ry="3"/><ellipse cx="78" cy="82" rx="4" ry="3"/><ellipse cx="108" cy="80" rx="4" ry="3"/><ellipse cx="50" cy="80" rx="4" ry="3"/></g><g fill="#4f6b2a"><circle cx="70" cy="62" r="1"/><circle cx="86" cy="50" r="1"/><circle cx="100" cy="62" r="1"/><circle cx="58" cy="60" r="1"/></g></svg>`,
   gnocchi: `<svg viewBox="0 0 160 120" aria-hidden="true"><ellipse cx="80" cy="66" rx="64" ry="44" fill="#f3f1ec" stroke="#d7d2c8" stroke-width="2"/><ellipse cx="80" cy="66" rx="46" ry="30" fill="#e9e4da"/>${[[58,54,-20],[76,50,10],[96,54,-10],[50,70,15],[68,68,-5],[88,68,20],[106,70,-15],[62,84,5],[82,84,-20],[100,84,10]].map(([x,y,a]) => `<g transform="rotate(${a} ${x} ${y})"><ellipse cx="${x}" cy="${y}" rx="9" ry="6.5" fill="#f1dca0" stroke="#d9bb6e" stroke-width="1"/><path d="M${x-5} ${y-3}v6M${x-2} ${y-4}v8M${x+1} ${y-4}v8M${x+4} ${y-3}v6" stroke="#d9bb6e" stroke-width="1"/></g>`).join("")}<path d="M44 60c4-3 8-3 11 0" stroke="#3f7a35" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="114" cy="58" r="3" fill="#3f7a35"/></svg>`,
@@ -3427,7 +3541,7 @@ RICETTE.forEach(r => { const t = SYNC_DATA.titoli[r.id]; if (typeof t === "strin
    r.condimenti (etichetta r.condLabel) è la prima scelta, r.altreScelte le altre [{key, label, items}].
    Ogni voce: ingredienti per il suo gruppo; procedimento (dopo il base), prima (prima del base), dopo (in fondo);
    fasiPrima/fasi, passiPrima/passi (piano), strumenti, energia, note, cottura (sostituisce l'ultima fase), ninja. */
-function DIMS(r){ if (!r._dims){ const d = []; if (r.condimenti) d.push({ key: "c", label: r.condLabel || "Condimento", items: r.condimenti }); (r.altreScelte || []).forEach(x => d.push(x)); r._dims = d; } return r._dims; }
+function DIMS(r){ if (!r._dims){ const d = []; if (r.condimenti) d.push({ key: "c", label: r.condLabel || "Condimento", items: r.condimenti }); (r.altreScelte || []).forEach(x => d.push(x)); r._dims = d; r._dimsAltri = d.some(x => x.solo) ? d.filter(x => !x.solo) : d; } return r._dimsAltri === r._dims || fedeSicuro() ? r._dims : r._dimsAltri; } // solo: "federico" = scelta che c'è solo nella sua cucina (per gli altri i testi {sc} usano "altro")
 function hasDims(r){ return DIMS(r).length > 0; }
 function dimPlur(label){ return ({ Condimento: "condimenti", Versione: "versioni" })[label] || label.toLowerCase(); }
 function condSaved(){ try { return JSON.parse(localStorage.getItem("ricettario-condimenti") || "{}") || {}; } catch (e){ return {}; } }
@@ -3438,8 +3552,8 @@ function sceltaItems(r, sc){ return DIMS(r).map(d => d.items.find(i => i.id === 
 /* nome del piatto per i menù: il titolo della versione scelta, se c'è, e sotto le altre scelte */
 function piattoNome(r){ if (!hasDims(r)) return { titolo: senzaFonte(r.titolo), sotto: "" }; const its = sceltaItems(r, r.scelta), t = its.filter(i => i.titolo).pop(); return { titolo: t ? t.titolo : senzaFonte(r.titolo), sotto: its.filter(i => !i.titolo && !i.nascondi).map(i => i.nome.toLowerCase()).join(", ") }; }
 // versione scelta come sottotitolo della copertina: "al limone", "alla milanese"… (prima lettera minuscola)
-function versioneSotto(r, sc){ const t = sceltaNome(r, sc); return t ? t[0].toLowerCase() + t.slice(1) : ""; }
-function sceltaNome(r, sc){ return sceltaItems(r, sc).map((it, k) => k ? it.nome.toLowerCase() : it.nome).join(", "); }
+function versioneSotto(r, sc, tutti){ const t = sceltaNome(r, sc, tutti); return t ? t[0].toLowerCase() + t.slice(1) : ""; }
+function sceltaNome(r, sc, tutti){ return sceltaItems(r, sc).filter((it, k) => !tutti || !DIMS(r)[k].solo).map((it, k) => k ? it.nome.toLowerCase() : it.nome).join(", "); }
 /* Come conservare ogni ricetta (a temperatura ambiente, in frigo, in freezer). Chiave "id" o "id|scelta" per una versione. */
 const CONSERVA = {
   "pizza-pala": { a: "In giornata, coperta con un canovaccio.", f: "2–3 giorni in un contenitore chiuso.", z: "Fino a 1 mese, a pezzi avvolti uno per uno; si scalda in forno caldo senza scongelarla.", r: { casa: "fede", si: "Dal frigo: Ninja in Bake a 190 °C con la teglia preriscaldata, 4–6 minuti (a pezzi), oppure forno statico a 220 °C sulla pietra o su una teglia calda, 5–7 minuti. Dal freezer: forno caldo a 220 °C, 8–10 minuti, senza scongelarla.", no: "Dal frigo: forno statico a 220 °C su una teglia già calda, 5–7 minuti. Dal freezer: forno caldo a 220 °C, 8–10 minuti, senza scongelarla." } },
@@ -3470,6 +3584,7 @@ const CONSERVA = {
   "senape": { a: "Chiusa in un barattolo sterilizzato, alcuni giorni in dispensa: l'aceto la conserva. Una volta aperta va in frigo.", f: "Fino a 2 mesi in un barattolo chiuso.", z: "Non serve.", r: "Non si scalda: mescolala prima di usarla; se si è asciugata, un cucchiaino d'acqua o d'aceto." },
   "costoletta-di-vitello": { a: "No.", f: "Cotta, 1–2 giorni; ripassala in forno a 200 °C perché torni croccante.", z: "Cruda e già impanata, fino a 1 mese: si cuoce ancora congelata, un paio di minuti in più.", r: "Cotta, dal frigo: in forno a 200 °C su una griglia, 6–8 minuti, così la panatura torna croccante (in padella diventa unta). Cruda e impanata dal freezer: friggila ancora congelata, a fuoco un po' più basso e un paio di minuti in più." },
   "pure-di-patate": { a: "No.", f: "2 giorni in un contenitore chiuso; scaldalo con un goccio di latte.", z: "Meglio di no: diventa acquoso.", r: "Dal frigo: in un pentolino a fuoco basso con un goccio di latte e una noce di burro, mescolando finché torna cremoso." },
+  "pasta-lenticchie": { a: "No: appena tiepida va in frigo, entro 2 ore.", f: "2 giorni in un contenitore chiuso.", z: "Con la pasta no. Le sole lenticchie, prima di unire la pasta, fino a 3 mesi.", r: "Dal frigo: in un pentolino a fuoco basso con un mestolo di brodo o d'acqua, 5–8 minuti, mescolando finché è ben calda, perché la pasta assorbe il liquido. Le lenticchie dal freezer: scongelale in frigo la notte prima, portale a bollore con un po' di brodo e cuoci lì la pasta al momento." },
   "minestrone-di-verdure": { a: "No: appena tiepido va in frigo.", f: "3 giorni in un contenitore chiuso.", z: "Fino a 3 mesi, senza pasta né riso.", r: "Dal frigo: in pentola a fuoco medio con un goccio d'acqua, finché bolle. Dal freezer: direttamente in pentola col coperchio a fuoco basso; la pasta o il riso cuocili a parte al momento." },
   "frittata-albumi-zucchine": { a: "Qualche ora, coperta, se fa fresco; poi in frigo.", f: "1–2 giorni in un contenitore chiuso o avvolta nella pellicola.", z: "Meglio di no: scongelati gli albumi diventano acquosi e gommosi.", r: "È buona anche fredda o tiepida, a spicchi o in un panino. Per scaldarla: in padella con il coperchio a fuoco basso 3–4 minuti, oppure in forno a 160 °C per 8–10 minuti; a fuoco alto diventa gommosa." },
   "uova-tegamino-acciaio": { a: "No: vanno mangiate subito.", f: "No.", z: "No.", r: "Non si riscaldano: vanno fatte al momento." },
@@ -3590,13 +3705,13 @@ const NUTR = {
   "Manitoba": [350, 1.5, 0.3, 68, 1.5, 3, 14, 0], "Farina integrale": [330, 2, 0.3, 62, 2, 9, 13, 0], "Semola rimacinata": [345, 1.5, 0.3, 70, 3, 3.5, 12, 0],
   "Farina di grano saraceno": [340, 3, 0.6, 70, 2, 7, 12, 0], "Farina di mais": [360, 2.5, 0.4, 77, 0.6, 4, 8, 0], "Amido di riso": [380, 0, 0, 91, 0, 0.5, 0.5, 0],
   "Fiocchi d'avena": [370, 7, 1.2, 60, 1, 10, 13, 0], "Quinoa": [370, 6, 0.7, 64, 0, 7, 14, 0], "Riso": [350, 0.6, 0.2, 79, 0.1, 1, 7, 0],
-  "Spaghetti": [355, 1.5, 0.3, 71, 3, 3, 13, 0], "Pasta fresca all'uovo": [280, 3, 1, 52, 1, 2, 11, 0.1], "Pane": [270, 1.5, 0.3, 54, 2, 3, 9, 1.2],
+  "Pasta corta": [355, 1.5, 0.3, 71, 3, 3, 13, 0], "Lenticchie": [325, 1, 0.2, 51, 1.8, 14, 23, 0], "Spaghetti": [355, 1.5, 0.3, 71, 3, 3, 13, 0], "Pasta fresca all'uovo": [280, 3, 1, 52, 1, 2, 11, 0.1], "Pane": [270, 1.5, 0.3, 54, 2, 3, 9, 1.2],
   "Pangrattato": [370, 5, 1, 70, 4, 4, 12, 1.2], "Focaccia": [300, 10, 1.5, 45, 2, 2, 8, 1.5], "Grissini": [410, 10, 1.5, 68, 3, 3.5, 12, 2],
   "Burro": [740, 82, 52, 0.6, 0.6, 0, 0.7, 0.02], "Burro chiarificato": [880, 99.5, 63, 0, 0, 0, 0.3, 0], "Olio extravergine": [899, 99.9, 14, 0, 0, 0, 0, 0], "Olio di semi": [899, 99.9, 11, 0, 0, 0, 0, 0],
   "Latte": [64, 3.6, 2.3, 4.8, 4.8, 0, 3.3, 0.1], "Latte intero": [64, 3.6, 2.3, 4.8, 4.8, 0, 3.3, 0.1], "Latte vegetale": [40, 1.9, 0.3, 1.5, 0.5, 0.6, 3.5, 0.1], "Yogurt bianco": [66, 3.5, 2.2, 4.5, 4.5, 0, 3.8, 0.1],
   "Uova": [143, 9.5, 3, 0.7, 0.4, 0, 12.6, 0.35], "Parmigiano": [390, 28, 18, 0, 0, 0, 33, 1.6], "Grana": [390, 28, 18, 0, 0, 0, 33, 1.5], "Pecorino": [390, 32, 20, 0, 0, 0, 26, 4.5], "Pecorino romano": [390, 32, 20, 0, 0, 0, 26, 4.5],
   "Fior di latte": [250, 19, 13, 1, 1, 0, 18, 0.5], "Mortadella": [310, 25, 9.5, 0.5, 0.5, 0, 17, 2], "Burrata": [250, 20, 13, 1.5, 1.5, 0, 15, 0.5], "Provola affumicata": [320, 25, 16, 1, 1, 0, 25, 1.6], "Groviera": [390, 30, 18, 0.4, 0.4, 0, 29, 0.8],
-  "Guanciale": [650, 69, 25, 0, 0, 0, 7, 3], "Pancetta fresca": [450, 45, 17, 0, 0, 0, 13, 1.5], "Macinato di maiale": [260, 21, 8, 0, 0, 0, 17, 0.15], "Macinato di manzo": [220, 15, 6, 0, 0, 0, 20, 0.15],
+  "Guanciale": [650, 69, 25, 0, 0, 0, 7, 3], "Pancetta affumicata": [345, 32, 11.5, 0.5, 0.3, 0, 14, 2.7], "Crosta di Parmigiano": [390, 28, 18, 0, 0, 0, 33, 1.6], "Pancetta fresca": [450, 45, 17, 0, 0, 0, 13, 1.5], "Macinato di maiale": [260, 21, 8, 0, 0, 0, 17, 0.15], "Macinato di manzo": [220, 15, 6, 0, 0, 0, 20, 0.15],
   "Manzo": [140, 5, 2, 0, 0, 0, 21, 0.15], "Bistecca": [170, 8, 3.3, 0, 0, 0, 22, 0.15], "Fassona": [120, 3, 1.2, 0, 0, 0, 22, 0.15], "Scottona": [150, 6, 2.5, 0, 0, 0, 22, 0.15],
   "Vitello": [110, 2.7, 1, 0, 0, 0, 21, 0.2], "Lonza di maiale": [150, 6, 2.2, 0, 0, 0, 22, 0.15], "Pollo": [200, 13, 3.8, 0, 0, 0, 18, 0.2],
   "Aceto balsamico": [88, 0, 0, 17, 15, 0, 0.5, 0.05], "Aceto di mele": [20, 0, 0, 0.6, 0.4, 0, 0, 0], "Aceto di vino": [20, 0, 0, 0.6, 0.4, 0, 0, 0],
@@ -3683,15 +3798,24 @@ function nutrFette(r){ return (state.nfette && state.nfette[r.id]) || (r.unitaPo
 function nutrBox(r, f, cls){
   const n = nutrCalc(r, f), p = nutrParte(r, f, n), div = p.div > 0 ? p.div : 1;
   const esclusi = [...n.qb.map(x => x + " (q.b.)"), ...n.manca];
-  return `<details class="induzione nutr ${cls}" ${state.nutrOpen ? "open" : ""}><summary><span class="ninja-chip nutr-chip">Nutrizione</span> Valori nutrizionali</summary>
+  return `<details class="induzione nutr ${cls}"${sezAttr("nutr")}><summary><span class="ninja-chip nutr-chip">Nutrizione</span> Valori nutrizionali</summary>
     ${p.fette ? `<p class="tip nf-row" style="margin:0 0 8px">Ogni ${p.u} divisa in <span class="qty"><input class="nfette" inputmode="numeric" value="${p.fette}" aria-label="Fette per ${p.u}" style="width:44px"></span> fette${p.pezzi > 1 ? `, ${fmt(p.pezzi)} ${p.u === "teglia" ? "teglie" : p.u === "stampo" ? "stampi" : "pagnotte"} in tutto` : ""}</p>` : ""}
     <table class="nutr-t"><thead><tr><th></th><th>${p.lab}</th><th>Tutta la ricetta</th></tr></thead><tbody>
     ${NUTR_RIGHE.map(([l, j, u, sub]) => `<tr class="${sub ? "sub" : ""}"><td>${l}</td><td>${nutrFmt(n.tot[j] / div, u)} ${u}</td><td>${nutrFmt(n.tot[j], u)} ${u}</td></tr>`).join("")}
     </tbody></table>
     <p class="tip" style="margin:8px 0 0">Stime dalle tabelle CREA e USDA sugli ingredienti crudi, con le dosi e le scelte di adesso. Non tengono conto dell'acqua che evapora in cottura né del sale dell'acqua della pasta${esclusi.length ? `. Non conteggiati: ${esc(esclusi.join(", "))}` : ""}.</p></details>`;
 }
+// sezioni della ricetta: chiuse quando si apre la ricetta, poi restano come le lascia chi legge (anche quando si cambiano dosi o scelte)
+function sezAttr(k){ return ` data-sez-r="${k}"${state.sezR && state.sezR.has(k) ? " open" : ""}`; }
+function sezBind(){
+  app.querySelectorAll("details[data-sez-r]").forEach(d => d.addEventListener("toggle", () => {
+    if (!d.isConnected) return;
+    if (!state.sezR) state.sezR = new Set();
+    const k = d.dataset.sezR; state.sezR[d.open ? "add" : "delete"](k);
+    app.querySelectorAll(`details[data-sez-r="${k}"]`).forEach(x => { if (x.open !== d.open) x.open = d.open; }); // versione telefono e computer insieme
+  }));
+}
 function nutrBind(r){
-  app.querySelectorAll("details.nutr").forEach(d => d.addEventListener("toggle", () => { state.nutrOpen = d.open; }));
   app.querySelectorAll("input.nfette").forEach(el => {
     el.addEventListener("change", () => { const v = parseNum(el.value); if (v && v >= 1){ if (!state.nfette) state.nfette = {}; state.nfette[r.id] = Math.round(v); } const y = scrollY; renderRecipe(r); scrollTo(0, y); });
     el.addEventListener("keydown", e => { if (e.key === "Enter"){ e.preventDefault(); el.blur(); } });
@@ -3965,7 +4089,7 @@ function menuCtxEnd(){
 }
 function renderRecipe(r){
   const mc = state.mctx && state.mctx.rid === r.id ? findMenu(state.mctx.mid) : null;
-  if (mc) menuCtxApply(r, mc);
+  if (mc) menuCtxApply(r, mc); else if ((r.altreScelte || []).some(x => x.solo)) applyCond(r, condSel(r)); // dopo un PDF per un'altra cucina la scelta va rimessa
   const f = state.factor[r.id] || 1;
   const porz = r.porzioni * f;
   const step = r.porzioniStep || (r.porzioni >= 4 ? 1 : 0.5);
@@ -4004,24 +4128,23 @@ function renderRecipe(r){
   </div>
 
   ${mostraNutr() ? nutrBox(r, f, "nutr-pc") : ""}
-  ${showPiastra(r) ? `<details class="induzione ind-pc"><summary><span class="ninja-chip ind-chip">Induzione</span> Sul tuo piano a induzione</summary>
+  ${showPiastra(r) ? `<details class="induzione ind-pc"${sezAttr("ind")}><summary><span class="ninja-chip ind-chip">Induzione</span> Sul tuo piano a induzione</summary>
     <ul class="fasi" style="columns:1">${VL(r.piastra.passi).map(p => `<li><span>${esc(p.fase)}</span><b>${/^\d/.test(p.livello) ? "livello " : ""}${esc(p.livello)} · ${esc(p.tempo)}</b></li>`).join("")}</ul>
     ${r.piastra.zona ? `<p class="tip">Zona: ${esc(V(r.piastra.zona))}</p>` : ""}
     <p style="margin:10px 0 0"><b>Attenzioni</b></p><ul>${VL(r.piastra.attenzioni).map(a => `<li>${esc(a)}</li>`).join("")}</ul>
     <div class="diff"><b>Rispetto a un fornello normale</b><br>${esc(V(r.piastra.differenza))}</div>
     <a class="tip" href="#elettrodomestici" data-goto="piastra">Il tuo piano a induzione: livelli, pregi e difetti</a></details>` : ""}
-  ${r.ninja && showNinja() ? (r.ninja.ok ? `<details class="ninja ok"><summary><span class="ninja-chip">Ninja</span> Si può fare nel Ninja Foodi SP101EU</summary>
+  ${r.ninja && showNinja() ? (r.ninja.ok ? `<details class="ninja ok"${sezAttr("ninja")}><summary><span class="ninja-chip">Ninja</span> Si può fare nel Ninja Foodi SP101EU</summary>
     <div class="ninja-grid"><div><span class="lab">Funzione</span><b>${esc(r.ninja.funzione)}</b></div><div><span class="lab">Temperatura</span><b>${esc(r.ninja.temp)}</b></div><div><span class="lab">Tempo</span><b>${esc(r.ninja.tempo)}</b></div></div>
     <p><span class="lab">Contenitore</span> ${esc(r.ninja.contenitore)}</p>
     <ol>${r.ninja.passi.map(p => `<li>${esc(p)}</li>`).join("")}</ol>
     <p class="tip">Tempi e temperature adattati dal forno di casa con le indicazioni del manuale Ninja (circa 10 °C e 30% di tempo in meno): la prima volta controlla la cottura. <a href="#elettrodomestici" data-goto="ninja">Scheda del Ninja</a></p></details>`
-    : `<div class="ninja no"><span class="ninja-chip off">Ninja</span> <b>Non adatta al Ninja Foodi SP101EU.</b> ${esc(r.ninja.motivo)}</div>`) : ""}
+    : `<details class="ninja no"${sezAttr("ninja")}><summary><span class="ninja-chip off">Ninja</span> Non adatta al Ninja Foodi SP101EU</summary><p style="margin:10px 0 0">${esc(r.ninja.motivo)}</p></details>`) : ""}
   ${cestino.has(r.id) ? `<div class="warn"><b>Questa ricetta è stata eliminata.</b> ${isOwner ? `<button class="btn ghost small" id="restore1">Ripristina</button>` : ""}</div>` : ""}
   ${r.verificare && r.verificare.length ? `<div class="warn"><b>Da verificare</b><ul>${r.verificare.map(v => `<li>${esc(v)}</li>`).join("")}</ul></div>` : ""}
 
   <div class="recipe-body">
-    <div class="panel ing">
-      <h2 style="font-size:20px;margin-bottom:10px">Ingredienti</h2>
+    <details class="sez-r ing"${sezAttr("ing")}><summary><span class="ninja-chip ind-chip">Ingredienti</span> Dosi e quantità</summary>
       ${DIMS(r).map(d => `<label class="scaler-row cond-row" for="cond-sel-${d.key}"><span>${esc(d.label)}</span><select id="cond-sel-${d.key}" class="cond-sel" data-dim="${d.key}">${d.items.map(c => `<option value="${c.id}" ${r.scelta[d.key] === c.id ? "selected" : ""}>${esc(c.nome)}</option>`).join("")}</select></label>`).join("")}
       <div class="scaler">
         ${r.cont ? (() => { const t = tgState(r); const per = tgPerPan(r); const match = Math.abs(tgFactor(r) - f) < 1e-6; const C1 = r.cont.nome === "teglia" ? "Teglia" : "Stampo";
@@ -4073,21 +4196,19 @@ function renderRecipe(r){
             <span class="ing-name">${esc(i.nome)}${i.nota ? `<small>${esc(i.nota)}</small>` : ""}</span>
           </li>`).join("")}
         </ul>${g.totale ? `<div class="total">Peso totale ${esc((g.condNome || g.nome).toLowerCase())}: <span class="qty"><input type="text" inputmode="decimal" id="tot-${gi}" data-base="${groupTotal(g, 1)}" value="${fmt(groupTotal(g, f))}" aria-label="Peso totale ${esc(g.nome)}"><span class="u">g</span></span></div>` : ""}</div>`).join("")}
-    </div>
+    </details>
     ${mostraNutr() ? nutrBox(r, f, "nutr-tel") : ""}
-  ${showPiastra(r) ? `<details class="induzione ind-tel"><summary><span class="ninja-chip ind-chip">Induzione</span> Sul tuo piano a induzione</summary>
+  ${showPiastra(r) ? `<details class="induzione ind-tel"${sezAttr("ind")}><summary><span class="ninja-chip ind-chip">Induzione</span> Sul tuo piano a induzione</summary>
     <ul class="fasi" style="columns:1">${VL(r.piastra.passi).map(p => `<li><span>${esc(p.fase)}</span><b>${/^\d/.test(p.livello) ? "livello " : ""}${esc(p.livello)} · ${esc(p.tempo)}</b></li>`).join("")}</ul>
     ${r.piastra.zona ? `<p class="tip">Zona: ${esc(V(r.piastra.zona))}</p>` : ""}
     <p style="margin:10px 0 0"><b>Attenzioni</b></p><ul>${VL(r.piastra.attenzioni).map(a => `<li>${esc(a)}</li>`).join("")}</ul>
     <div class="diff"><b>Rispetto a un fornello normale</b><br>${esc(V(r.piastra.differenza))}</div>
     <a class="tip" href="#elettrodomestici" data-goto="piastra">Il tuo piano a induzione: livelli, pregi e difetti</a></details>` : ""}
-    <div>
-      <div class="panel">
-        <h2 style="font-size:20px;margin-bottom:14px">Procedimento</h2>
-        <ol class="steps">${VL(r.procedimento).map(s => `<li><span>${esc(s)}</span></li>`).join("")}</ol>
-        ${conservaDi(r) ? `<div class="conserva"><h3>Come conservarla</h3><ul>${CONS_LAB.filter(([k]) => conservaDi(r)[k]).map(([k, l]) => `<li${k === "r" ? ' class="cons-r"' : ""}><b>${l}:</b> ${esc(V(conservaDi(r)[k]))}</li>`).join("")}</ul></div>` : ""}
-        ${r.note && r.note.length ? `<div class="notes"><h3>Note</h3><ul>${r.note.map(n => `<li>${esc(n)}</li>`).join("")}</ul></div>` : ""}
-      </div>
+    <div class="sez-col">
+      <details class="sez-r"${sezAttr("proc")}><summary><span class="ninja-chip ind-chip">Procedimento</span> ${(n => n === 1 ? "1 passaggio" : n + " passaggi")(VL(r.procedimento).length)}</summary>
+        <ol class="steps">${VL(r.procedimento).map(s => `<li><span>${esc(s)}</span></li>`).join("")}</ol></details>
+      ${conservaDi(r) ? `<details class="sez-r conserva"${sezAttr("cons")}><summary><span class="ninja-chip ind-chip">Conservazione</span> Come conservarla</summary><ul>${CONS_LAB.filter(([k]) => conservaDi(r)[k]).map(([k, l]) => `<li${k === "r" ? ' class="cons-r"' : ""}><b>${l}:</b> ${esc(V(conservaDi(r)[k]))}</li>`).join("")}</ul></details>` : ""}
+      ${r.note && r.note.length ? `<details class="sez-r notes"${sezAttr("note")}><summary><span class="ninja-chip ind-chip">Note</span> ${r.note.length === 1 ? "1 nota" : r.note.length + " note"}</summary><ul>${r.note.map(n => `<li>${esc(n)}</li>`).join("")}</ul></details>` : ""}
       <div class="actions">
         <button class="btn" id="pdf" ${downloads ? "" : "disabled"}>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>
@@ -4136,6 +4257,7 @@ function renderRecipe(r){
   document.getElementById("plus").onclick = () => { const p = Math.round((porz + step) / step) * step; setF(p / r.porzioni); };
   app.querySelectorAll("[data-x]").forEach(b => b.onclick = () => setF(parseFloat(b.dataset.x)));
   renderRecipeVotoBind(r);
+  sezBind();
   nutrBind(r);
   app.querySelectorAll("select.cond-sel[data-dim]").forEach(cs => cs.onchange = () => { const y = scrollY; if (mc) setDish(mc, r, { sc: { ...dishSc(mc, r), [cs.dataset.dim]: cs.value } }); else { const c0 = r.cont; setCond(r, { ...r.scelta, [cs.dataset.dim]: cs.value }); if (r.cont !== c0){ delete state.factor[r.id]; if (state.tg) delete state.tg[r.id]; } } renderRecipe(r); scrollTo(0, y); });
   const reset = document.getElementById("reset"); if (reset) reset.onclick = () => setF(1);
@@ -4150,7 +4272,7 @@ function renderRecipe(r){
     inp.addEventListener("keydown", e => { if (e.key === "Enter"){ e.preventDefault(); inp.blur(); } });
     inp.addEventListener("focus", () => inp.select());
   });
-  document.getElementById("pdf").onclick = async () => { let cids = null; if (hasDims(r)){ cids = await chiediCond(r); if (!cids) return; } await manoPrepara([r.titolo.split(" (")[0]]); const sotto = cids && cids.length ? [...new Set(cids.map(c => versioneSotto(r, c)))].join(" · ") : ""; const cop = await copertinaCanvas({ titolo: r.titolo, sezioni: [r.sezione], disegno: r.img, sottotitolo: sotto }); conDotazione(() => saveRecipePdf(r, f, cids, cop)); };
+  document.getElementById("pdf").onclick = async () => { let cids = null; if (hasDims(r)){ cids = await chiediCond(r); if (!cids) return; } await manoPrepara([r.titolo.split(" (")[0]]); const sotto = cids && cids.length ? [...new Set(cids.map(c => versioneSotto(r, c, true)))].join(" · ") : ""; const cop = await copertinaCanvas({ titolo: r.titolo, sezioni: [r.sezione], disegno: r.img, sottotitolo: sotto }); conDotazione(() => saveRecipePdf(r, f, cids, cop)); };
   document.getElementById("delr").onclick = () => {
     if (state.confirmDel !== r.id){ state.confirmDel = r.id; renderRecipe(r); return; }
     state.confirmDel = null; cestino.add(r.id); saveCestino(); location.hash = "";
@@ -4326,6 +4448,8 @@ function chiediDotazione(){
   });
 }
 async function conDotazione(fn){ const v = await chiediDotazione(); if (!v) return; DOT = v; try { fn(v); } finally { DOT = null; } }
+// per una cucina senza una certa scelta (es. la pentola) le combinazioni uguali contano una volta sola
+function unici(r, cids){ const v = new Set(); return cids.filter(c => { const k = JSON.stringify(sceltaValida(r, c)); return v.has(k) ? false : v.add(k); }); }
 function saveRecipePdf(r, f, cids, cop){
   const status = document.getElementById("status");
   if (!downloads || !window.jspdf){ status.textContent = "Il PDF non si può creare in questa vista."; return; }
@@ -4333,6 +4457,7 @@ function saveRecipePdf(r, f, cids, cop){
   // copertina con il disegno della ricetta, come nel ricettario
   if (cop){ P.doc.addImage(cop.toDataURL("image/jpeg", 0.9), "JPEG", 0, 0, 210, 297); P.doc.addPage(); P.noFooter = new Set([1]); }
   if (cids && cids.length){
+    cids = unici(r, cids);
     cids.forEach((cid, k) => { if (k){ P.doc.addPage(); P.y = 20; } conCond(r, cid, () => writeRecipe(P, r, f)); });
   } else writeRecipe(P, r, f);
   P.footer();
@@ -4850,7 +4975,7 @@ function chiediTipoMenu(){
 /* ---------- Scarica il ricettario (intero o in parte) ---------- */
 function sel(){
   if (!state.sel){ state.sel = { ricette: new Set(VIS().map(r => r.id)), menu: new Set(mieiMenu().map(m => m.id)), app: new Set(ELETTRO().map(E => E.id)), cond: {} }; }
-  const S = state.sel; VIS().forEach(r => { if (hasDims(r) && !S.cond[r.id]){ S.cond[r.id] = {}; DIMS(r).forEach(d => S.cond[r.id][d.key] = new Set(S.ricette.has(r.id) ? d.items.map(c => c.id) : [])); } });
+  const S = state.sel; VIS().forEach(r => { if (hasDims(r)){ if (!S.cond[r.id]) S.cond[r.id] = {}; DIMS(r).forEach(d => S.cond[r.id][d.key] = S.cond[r.id][d.key] || new Set(S.ricette.has(r.id) ? d.items.map(c => c.id) : [])); } });
   return S;
 }
 /* accende o spegne ricette (e tutte le loro versioni) */
@@ -5100,6 +5225,7 @@ function manoCopPdf(doc, t, x, y, hMax, maxW){ const M = MANO.get("cop:" + t); i
 function vociLibro(S, recipes){ return recipes.flatMap(r => { if (!hasDims(r)) return [{ r, cid: null, label: r.titolo }];
   const sets = Object.fromEntries(Object.entries(S.cond[r.id] || {}).map(([k, v]) => [k, [...v]])), qs = sets.q;
   if (qs && qs.length) sets.q = [qs[0]];
+  DIMS(r).forEach(d => { if (d.solo && !sets[d.key]) sets[d.key] = [d.items[0].id]; }); // scelta che il profilo non vede: quella di serie
   return combos(r, sets).map(sc => ({ r, cid: sc, qs, label: r.titolo + " (" + (qs ? sceltaItems(r, sc).filter((it, k) => DIMS(r)[k].key !== "q").map(it => it.nome).join(", ") : sceltaNome(r, sc)) + ")" })); }); }
 function dosiQuantita(r, cid, qs){ const d = DIMS(r).find(x => x.key === "q"); return qs.map(q => { const it = d.items.find(i => i.id === q); return conCond(r, { ...cid, q }, () => it.nome + ": " + allIng(r).filter(i => !i.base).map(i => `${fmt(i.qta)} g di ${i.nome.toLowerCase()}`).join(", ") + ` · acqua ${fmt(q)} g · ${durR(r)}`, false); }); }
 async function copertinaCanvas({ titolo, conteggi = "", sezioni, deco = false, disegno = null, menu = false, sottotitolo = "" }){
@@ -6052,7 +6178,7 @@ function tmTick(){ let ring = false, changed = false;
   if (ring && late && Date.now() - TM.beepAt > 1200){ TM.beepAt = Date.now(); tmBeep(); } }
 tmLoad(); setInterval(tmTick, 250);
 
-window.addEventListener("hashchange", () => { state.confirmDel = null; route(); window.scrollTo(0, 0); });
+window.addEventListener("hashchange", () => { state.confirmDel = null; state.sezR = null; route(); window.scrollTo(0, 0); });
 route();
 manoFont();
 aperturaCopertina();
