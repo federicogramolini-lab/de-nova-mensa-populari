@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <title>De (Nova) Mensa Populari</title>
+<meta name="claude:search" content="Ricettario di casa in italiano con ricette, pizze, menù, lista della spesa e timer. Ogni ricetta ha dosi che si ricalcolano, scelte di versioni e condimenti, tempi, cottura in forno o sul piano a induzione, conservazione e valori nutrizionali. Pagine color crema a quadretti come un quaderno, con titoli scritti a mano e PDF da scaricare.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
@@ -479,8 +480,8 @@ const PANCAKE_COTTURA = [
           "Scalda la padella antiaderente a fuoco medio-basso per 1 minuto e passaci un velo d'olio di semi con la carta da cucina.")),
   PAD("Versa un mestolino d'impasto (circa 60 g) per ogni pancake, due alla volta, ben distanti. Non toccarli: all'inizio si attaccano, poi si staccano da soli quando sotto si è formata la crosta.",
       "Versa un mestolino d'impasto (circa 60 g) per ogni pancake, due o tre alla volta, ben distanti."),
-  IND("Cuoci circa 2 minuti, finché in superficie si aprono le bollicine e non se ne formano più e il bordo diventa opaco. Muovi la padella: quando il pancake scivola giralo con la spatola e cuoci l'altro lato circa 1 minuto.",
-      "Cuoci circa 2 minuti, finché in superficie si aprono le bollicine e non se ne formano più e il bordo diventa opaco. Solleva un angolo per vedere se sotto è dorato, poi giralo con la spatola e cuoci l'altro lato circa 1 minuto."),
+  IND("Cuoci circa 2 minuti, finché in superficie si aprono le bollicine e non se ne formano più e il bordo diventa opaco. Muovi la padella: quando il pancake scivola giralo con la spatola e cuoci l'altro lato circa 1 minuto. Una volta girato non schiacciarlo con la spatola: faresti uscire l'aria e verrebbe basso e gommoso.",
+      "Cuoci circa 2 minuti, finché in superficie si aprono le bollicine e non se ne formano più e il bordo diventa opaco. Solleva un angolo per vedere se sotto è dorato, poi giralo con la spatola e cuoci l'altro lato circa 1 minuto. Una volta girato non schiacciarlo con la spatola: faresti uscire l'aria e verrebbe basso e gommoso."),
   IND(PAD("Continua con il resto dell'impasto senza ungere la padella. Dal secondo giro la padella è più calda: tienila a livello 3–4 e, se i pancake scuriscono troppo, scendi di un livello.",
           "Continua con il resto dell'impasto, ungendo appena la padella ogni due giri, a livello 4."),
       PAD("Continua con il resto dell'impasto senza ungere la padella. Dal secondo giro la padella è più calda: se i pancake scuriscono troppo, abbassa un poco.",
@@ -535,6 +536,22 @@ const GNOCCHI_CODA = [
           "Taglia i filoncini a tocchetti e trascina ogni pezzo sul rigagnocchi, o sui rebbi di una forchetta, premendo appena con il pollice; usa la semola perché non si attacchino. Man mano sistema gli gnocchi su un vassoio coperto da un canovaccio spolverato di semola, ben distanziati.",
           { casa: "induzione", si: "Porta a bollore l'acqua per gli gnocchi sulla zona grande con il Boost, salala e scendi a livello 8. Butta pochi gnocchi per volta: appena salgono a galla sono cotti.", no: "Porta a bollore l'acqua per gli gnocchi e salala. Butta pochi gnocchi per volta: appena salgono a galla sono cotti." }
         ];
+// pizza tonda: cottura di un condimento nel forno di casa (due fasi se c'è un formaggio da aggiungere) o nel forno a legna
+function tondaCuoci(agg){
+  const casa = agg ? [
+    "Fai scivolare la pizza dalla pala sulla pietra e cuocila 4–5 minuti, finché il cornicione si gonfia e il fondo comincia a dorare.",
+    { casa: "forno", si: `Estrai la pizza con la pala, ${agg[0]} e rimettila sulla pietra, sempre funzione Pizza a 250 °C, per altri 3–4 minuti, finché ${agg[1]} e il cornicione è dorato.`, ma: `Estrai la pizza con la pala, ${agg[0]} e rimettila sulla pietra, sempre Statico a 250 °C, per altri 3–4 minuti, finché ${agg[1]} e il cornicione è dorato.`, no: `Estrai la pizza con la pala, ${agg[0]} e rimettila sulla pietra, sempre a 250 °C, per altri 3–4 minuti, finché ${agg[1]} e il cornicione è dorato.` }
+  ] : [{ casa: "forno", si: "Fai scivolare la pizza dalla pala sulla pietra e cuocila 7–9 minuti, sempre funzione Pizza a 250 °C, finché il cornicione è dorato e il fondo è ben cotto.", ma: "Fai scivolare la pizza dalla pala sulla pietra e cuocila 7–9 minuti, sempre Statico a 250 °C, finché il cornicione è dorato e il fondo è ben cotto.", no: "Fai scivolare la pizza dalla pala sulla pietra e cuocila 7–9 minuti, finché il cornicione è dorato e il fondo è ben cotto." }];
+  const pre = agg ? `Nel forno a legna ${agg[0].replace(/^distribuisci/, "metti")} subito, prima di infornare. ` : "";
+  return [{ sc: "forno", casa,
+    legna: { scf: sc => sc.tipo === "napoletana"
+      ? [pre + "Fai scivolare la pizza sulla platea, vicino alla brace: a 430–450 °C cuoce in 60–90 secondi. Dopo una ventina di secondi sollevala con la paletta e girala un poco alla volta, così il cornicione cuoce in modo uniforme."]
+      : [pre + "Questo impasto, con olio e zucchero, a 450 °C brucerebbe: inforna quando la platea è scesa a 300–350 °C, lontano dalla brace. Cuoce in 3–5 minuti: a metà cottura girala con la paletta, il lato verso il fuoco colora prima."] } },
+  ];
+}
+const TONDA_FIN = "Taglia e servi subito.";
+const TONDA_NEXT = { sc: "forno", casa: "Inforna la pizza successiva quando la pietra è tornata calda, dopo 5 minuti.", legna: "Prima della pizza successiva ravviva appena la fiamma e controlla che la platea sia tornata in temperatura." };
+
 const RICETTE = [
   {
     id: "pizza-teglia-malati-di-pizza", img: "margherita",
@@ -2700,6 +2717,761 @@ const RICETTE = [
     ] }]
   },
   {
+    id: "pizza-tonda", img: "pizzatonda", aggiunta: "2026-12-19T13:30:00+01:00",
+    titolo: "Pizza tonda",
+    sezione: "Lievitati", sottosezione: "Pizze",
+    fonte: { nome: "chef_zouheir su Instagram", url: "https://www.instagram.com/p/Dfq4DqnTWMI/" },
+    porzioni: 3, unitaPorzioni: ["pizza","pizze"], scDip: true, condLabel: "Condimento",
+    ninja: { ok: false, motivo: "Una pizza tonda da 30 cm entra a fatica nella teglia del Ninja (33 × 32 cm) e senza pietra il fondo resta pallido: meglio il forno di casa con la pietra o il forno a legna. Il Ninja va benissimo per scaldare la pizza avanzata." },
+    fasi: [{ nome: "Stesura a mano e condimento", min: 5, max: 8 }],
+    cottura: { tipo: "forno", gen: { dettaglio: "Forno statico al massimo (250 °C), su pietra o teglia rovesciata", extra: "Ripiano basso, 7–9 minuti a pizza" }, dettaglio: "Funzione Pizza 250 °C, su pietra", extra: "Ripiano 1, 7–9 minuti a pizza" },
+    cotturaSc: { scf: sc => tondaCottura(sc) },
+    strumenti: [{ casa: "fede", si: "Planetaria Ariete Moderna con il gancio", kw: "Planetaria Kenwood Chef XL Elite con il gancio impastatore", no: "Planetaria con il gancio (o le mani)" }, "Contenitore con il coperchio per i panetti", "Pala per pizza", "Mestolo per il pomodoro"],
+    energia: [],
+    gruppi: [
+      { nome: "Impasto", totale: true, cond: "tipo", condNome: "Impasto", ingredienti: [] },
+      { nome: "Condimento", cond: true, ingredienti: [] },
+      { nome: "Per lo spolvero", ingredienti: [
+        { nome: "Semola rimacinata", nota: "per stendere e per la pala", qta: null, u: "", k: ["Semola rimacinata"] },
+        { nome: "Olio di semi", nota: "per ungere il contenitore dei panetti", qta: null, u: "", k: ["Olio di semi"] }
+      ]}
+    ],
+    procedimento: [
+      { sc: "tipo",
+        napoletana: "Rovescia un panetto sulla semola. Premendo con i polpastrelli dal centro verso l'esterno allargalo fino a 30 cm, senza mattarello e senza schiacciare il bordo: lascia 1–2 cm di cornicione, che in cottura si gonfia.",
+        newyork: "Rovescia un panetto sulla semola e allargalo con le dita, poi sollevalo sui pugni e giralo, lasciando che si allunghi col suo peso, fino a 32–33 cm (la misura massima della pietra): la base deve restare sottile e il bordo basso.",
+        newhaven: "Rovescia un panetto sulla semola e allargalo con le dita, sottile e un po' irregolare (anche ovale), fino a 30–33 cm: il bordo deve restare sottile.",
+        altro: "Rovescia un panetto sulla semola e allargalo con le dita fino a 30 cm, con un bordo basso e la base sottile ma non trasparente." },
+      "Spolvera la pala di semola, mettici la pizza e scuotila: deve scivolare. Condiscila sulla pala, in fretta, così non si attacca."
+    ],
+    note: [
+      "Dosi controllate: l'impasto napoletano (65% d'acqua, 3% di sale, 2 g di lievito fresco per una notte in frigo) va bene così. Nel California il lievito istantaneo era 5 g: con 60–90 minuti fuori e poi fino a 24 ore in frigo è troppo e l'impasto passa di lievitazione, per questo qui 6 g di lievito fresco (2 g di istantaneo). Negli altri il lievito istantaneo è diventato fresco (1 g di istantaneo = 3 g di fresco).",
+      "Nell'originale da ogni impasto escono 2 pizze grandi (la New York arriva a 40 cm): qui ne escono 3 da circa 280–290 g, larghe 30–33 cm, perché il forno di casa e la pietra non ne contengono di più grandi.",
+      "Il forno di casa arriva a 250 °C: la napoletana non diventa come quella del forno a legna (60–90 secondi), ma con la pietra ben calda viene buona. Le altre tre sono nate per forni meno caldi e vengono bene anche in casa."
+    ],
+    condimenti: [
+      { id: "margherita", nome: "Margherita",
+        ingredienti: [
+          { nome: "Pomodori pelati o passata", qta: 240, u: "g", k: ["Passata di pomodoro"] },
+          { nome: "Sale nel pomodoro", qta: 2, u: "g" },
+          { nome: "Fior di latte", nota: "ben scolato, a listarelle", qta: 300, u: "g", k: ["Fior di latte"] },
+          { nome: "Olio extravergine d'oliva", qta: 25, u: "g", k: ["Olio extravergine"] },
+          { nome: "Basilico", qta: 9, u: "foglie", k: ["Basilico"] }
+        ],
+        dopo: [
+          "Taglia il fior di latte a listarelle e lascialo in un colino mentre lavori l'impasto: perde il siero e non bagna la pizza. Schiaccia i pelati con le mani (o usa la passata) e salali.",
+          "Sulla pizza già sulla pala stendi un velo di pomodoro con il dorso del mestolo, a spirale, lasciando libero il cornicione. Un filo d'olio.",
+          ...tondaCuoci(["distribuisci il fior di latte", "il fior di latte è sciolto"]),
+          "Finisci con qualche foglia di basilico e un filo d'olio a crudo. " + TONDA_FIN,
+          TONDA_NEXT
+        ] },
+      { id: "wurstel", nome: "Margherita con würstel",
+        ingredienti: [
+          { nome: "Pomodori pelati o passata", qta: 240, u: "g", k: ["Passata di pomodoro"] },
+          { nome: "Sale nel pomodoro", qta: 2, u: "g" },
+          { nome: "Fior di latte", nota: "ben scolato, a listarelle", qta: 300, u: "g", k: ["Fior di latte"] },
+          { nome: "Würstel", nota: "a rondelle", qta: 200, u: "g", k: ["Würstel"] },
+          { nome: "Olio extravergine d'oliva", qta: 25, u: "g", k: ["Olio extravergine"] },
+          { nome: "Basilico", nota: "facoltativo", qta: 6, u: "foglie", k: ["Basilico"] }
+        ],
+        dopo: [
+          "Taglia il fior di latte a listarelle e lascialo in un colino: perde il siero e non bagna la pizza. Taglia i würstel a rondelle sottili. Schiaccia i pelati con le mani (o usa la passata) e salali.",
+          "Sulla pizza già sulla pala stendi un velo di pomodoro a spirale, lasciando libero il cornicione. Un filo d'olio.",
+          ...tondaCuoci(["distribuisci il fior di latte e i würstel", "il fior di latte è sciolto"]),
+          "Se vuoi, qualche foglia di basilico. " + TONDA_FIN,
+          TONDA_NEXT
+        ] },
+      { id: "rossa", nome: "Rossa",
+        ingredienti: [
+          { nome: "Pomodori pelati o passata", qta: 270, u: "g", k: ["Passata di pomodoro"] },
+          { nome: "Sale nel pomodoro", qta: 2, u: "g" },
+          { nome: "Aglio", nota: "a fettine sottili", qta: 2, u: "spicchi", k: ["Aglio"] },
+          { nome: "Origano secco", qta: 2, u: "g", k: ["Origano"] },
+          { nome: "Olio extravergine d'oliva", qta: 30, u: "g", k: ["Olio extravergine"] },
+          { nome: "Basilico", nota: "facoltativo", qta: 6, u: "foglie", k: ["Basilico"] }
+        ],
+        dopo: [
+          "Schiaccia i pelati con le mani (o usa la passata) e salali. Taglia l'aglio a fettine sottili.",
+          "Sulla pizza già sulla pala stendi il pomodoro a spirale, un po' più abbondante che nella margherita, lasciando libero il cornicione. Aggiungi l'aglio, l'origano e un buon filo d'olio.",
+          ...tondaCuoci(null),
+          "Se vuoi, qualche foglia di basilico e un filo d'olio a crudo. " + TONDA_FIN,
+          TONDA_NEXT
+        ] },
+      { id: "patate", nome: "Patate e provola",
+        ingredienti: [
+          { nome: "Patate a pasta gialla", nota: "crude, affettate sottilissime (1–2 mm)", qta: 450, u: "g", k: ["Patate"] },
+          { nome: "Olio extravergine d'oliva", qta: 30, u: "g", k: ["Olio extravergine"] },
+          { nome: "Sale fino per le patate", qta: 4, u: "g" },
+          { nome: "Rosmarino", qta: 2, u: "rametti", k: ["Rosmarino"] },
+          { nome: "Provola affumicata", nota: "a dadini, ben scolata", qta: 300, u: "g", k: ["Provola affumicata"] },
+          { nome: "Pepe nero", nota: "facoltativo", qta: null, u: "", k: ["Pepe nero"] }
+        ],
+        dopo: [
+          "Taglia la provola a dadini e mettila in un colino. Pela le patate, affettale sottilissime (meglio con la mandolina), sciacquale in acqua fredda e asciugale bene. Condiscile con l'olio, il sale e gli aghi di rosmarino.",
+          "Stendi le patate sulla pizza già sulla pala, sovrapposte appena come le tegole, fino al cornicione.",
+          ...tondaCuoci(["distribuisci la provola", "la provola è sciolta"]),
+          "Se vuoi, una macinata di pepe. " + TONDA_FIN,
+          TONDA_NEXT
+        ],
+        note: ["Le patate devono essere davvero sottili, se no restano crude prima che il fondo sia cotto."] },
+      { id: "funghi", nome: "Funghi e salsiccia (bianca)",
+        ingredienti: [
+          { nome: "Fior di latte", nota: "ben scolato, a listarelle", qta: 300, u: "g", k: ["Fior di latte"] },
+          { nome: "Funghi champignon", nota: "a fettine sottili", qta: 250, u: "g", k: ["Funghi champignon"] },
+          { nome: "Salsiccia", nota: "senza budello, a pezzetti", qta: 240, u: "g", k: ["Salsiccia"] },
+          { nome: "Olio extravergine d'oliva", qta: 25, u: "g", k: ["Olio extravergine"] },
+          { nome: "Sale fino per i funghi", qta: 2, u: "g" },
+          { nome: "Prezzemolo", nota: "facoltativo, tritato", qta: 1, u: "rametti", k: ["Prezzemolo"] }
+        ],
+        dopo: [
+          "Taglia il fior di latte a listarelle e lascialo in un colino. Pulisci i funghi con un panno umido e affettali sottili; condiscili con metà dell'olio e il sale. Togli il budello alla salsiccia e sbriciolala a pezzetti piccoli: cruda cuoce bene in forno.",
+          "Sulla pizza già sulla pala distribuisci un terzo del fior di latte, poi i funghi e la salsiccia. Un filo d'olio.",
+          ...tondaCuoci(["distribuisci il resto del fior di latte", "il fior di latte è sciolto, la salsiccia è cotta"]),
+          "Se vuoi, finisci con il prezzemolo tritato. " + TONDA_FIN,
+          TONDA_NEXT
+        ] },
+      { id: "formaggi", nome: "Quattro formaggi",
+        ingredienti: [
+          { nome: "Fior di latte", nota: "ben scolato, a listarelle", qta: 240, u: "g", k: ["Fior di latte"] },
+          { nome: "Gorgonzola dolce", nota: "a pezzetti", qta: 120, u: "g", k: ["Gorgonzola"] },
+          { nome: "Fontina", nota: "a dadini", qta: 120, u: "g", k: ["Fontina"] },
+          { nome: "Parmigiano Reggiano grattugiato", qta: 45, u: "g", k: ["Parmigiano"] },
+          { nome: "Olio extravergine d'oliva", qta: 15, u: "g", k: ["Olio extravergine"] },
+          { nome: "Pepe nero", nota: "facoltativo", qta: null, u: "", k: ["Pepe nero"] }
+        ],
+        dopo: [
+          "Taglia il fior di latte a listarelle e lascialo in un colino; taglia la fontina a dadini e il gorgonzola a pezzetti.",
+          "Sulla pizza già sulla pala distribuisci il fior di latte e la fontina e un filo d'olio.",
+          ...tondaCuoci(["distribuisci il gorgonzola e il parmigiano", "i formaggi sono sciolti"]),
+          "Se vuoi, una macinata di pepe. " + TONDA_FIN,
+          TONDA_NEXT
+        ],
+        note: ["Il gorgonzola va aggiunto a metà cottura: a 250 °C per tutto il tempo diventa amaro e si scioglie in olio."] }
+    ],
+    altreScelte: [
+      { key: "tipo", label: "Tipo di pizza", items: [
+        { id: "napoletana", nome: "Napoletana", ingredienti: [
+          { nome: "Farina 00", nota: "da pizza, W 260–320 (va bene la 00 W350)", qta: 500, u: "g", k: ["Farina 00"] },
+          { nome: "Acqua", qta: 325, u: "g", base: true },
+          { nome: "Sale fino", qta: 15, u: "g", base: true },
+          { nome: "Lievito di birra fresco", qta: 2, u: "g", k: ["Lievito di birra"] }
+        ],
+          fasiPrima: [{ nome: "Impastare", min: 12, max: 15 }, { nome: "Riposo coperto", min: 20 }, { nome: "Panetti", min: 5 }, { nome: "Lievitazione dei panetti in frigo", min: 480, max: 1440 }, { nome: "Panetti fuori dal frigo fino a temperatura ambiente", min: 120, max: 180 }],
+          prima: [
+            { casa: "fede", si: "Sciogli il lievito sbriciolato nell'acqua a temperatura ambiente, nella ciotola della planetaria. Con il gancio a velocità 1 aggiungi la farina un po' alla volta. Quando è quasi tutta assorbita aggiungi il sale e impasta a velocità 2 per 8–10 minuti, finché l'impasto è liscio ed elastico.", kw: "Sciogli il lievito sbriciolato nell'acqua a temperatura ambiente, nella ciotola della Kenwood. Con il gancio impastatore a velocità min aggiungi la farina un po' alla volta. Quando è quasi tutta assorbita aggiungi il sale e impasta a velocità 1 per 8–10 minuti, finché l'impasto è liscio ed elastico.", no: "Sciogli il lievito sbriciolato nell'acqua a temperatura ambiente. Aggiungi la farina un po' alla volta mescolando; quando è quasi tutta assorbita aggiungi il sale e impasta finché l'impasto è liscio ed elastico: 8–10 minuti in planetaria con il gancio a bassa velocità, 15 minuti a mano." },
+            "Copri e lascia riposare 20 minuti.",
+            "Dividi l'impasto in 3 panetti da circa 280 g: chiudi ognuno piegando i bordi verso il centro e girandolo sul piano, con la chiusura sotto, finché è liscio e teso.",
+            "Mettili distanziati in un contenitore con il coperchio appena unto e lasciali in frigo da 8 a 24 ore.",
+            "Tirali fuori 2–3 ore prima di stendere: devono tornare a temperatura ambiente ed essere morbidi e gonfi."
+          ] },
+        { id: "california", nome: "California", ingredienti: [
+          { nome: "Farina forte (Manitoba o 0 W 300)", qta: 500, u: "g", k: ["Manitoba"] },
+          { nome: "Acqua", qta: 325, u: "g", base: true },
+          { nome: "Olio extravergine d'oliva", qta: 25, u: "g", k: ["Olio extravergine"] },
+          { nome: "Zucchero", qta: 10, u: "g", k: ["Zucchero"] },
+          { nome: "Sale fino", qta: 10, u: "g", base: true },
+          { nome: "Lievito di birra fresco", qta: 6, u: "g", k: ["Lievito di birra"] }
+        ],
+          fasiPrima: [{ nome: "Impastare", min: 12, max: 15 }, { nome: "Lievitazione coperta", min: 60, max: 90 }, { nome: "Panetti", min: 5 }, { nome: "Lievitazione dei panetti in frigo", min: 720, max: 1440 }, { nome: "Panetti fuori dal frigo fino a temperatura ambiente", min: 60, max: 120 }],
+          prima: [
+            { casa: "fede", si: "Nella ciotola della planetaria sciogli lo zucchero e il lievito sbriciolato nell'acqua. Con il gancio a velocità 1 aggiungi la farina, poi il sale e l'olio a filo, e impasta a velocità 2 per 8–10 minuti, finché l'impasto è liscio.", kw: "Nella ciotola della Kenwood sciogli lo zucchero e il lievito sbriciolato nell'acqua. Con il gancio impastatore a velocità min aggiungi la farina, poi il sale e l'olio a filo, e impasta a velocità 1 per 8–10 minuti, finché l'impasto è liscio.", no: "Sciogli lo zucchero e il lievito sbriciolato nell'acqua. Aggiungi la farina, poi il sale e l'olio a filo, e impasta finché l'impasto è liscio: 8–10 minuti in planetaria con il gancio, 15 minuti a mano." },
+            "Copri e lascia lievitare 60–90 minuti a temperatura ambiente.",
+            "Dividi l'impasto in 3 panetti da circa 290 g e chiudili piegando i bordi verso il centro, con la chiusura sotto.",
+            "Mettili distanziati in un contenitore con il coperchio appena unto e lasciali in frigo da 12 a 24 ore: più restano, più sapore prendono.",
+            "Tirali fuori 1–2 ore prima di stendere."
+          ] },
+        { id: "newyork", nome: "New York", ingredienti: [
+          { nome: "Farina forte (Manitoba o 0 W 300)", qta: 500, u: "g", k: ["Manitoba"] },
+          { nome: "Acqua", qta: 300, u: "g", base: true },
+          { nome: "Olio extravergine d'oliva", qta: 15, u: "g", k: ["Olio extravergine"] },
+          { nome: "Zucchero", qta: 10, u: "g", k: ["Zucchero"] },
+          { nome: "Sale fino", qta: 12, u: "g", base: true },
+          { nome: "Lievito di birra fresco", qta: 9, u: "g", k: ["Lievito di birra"] }
+        ],
+          fasiPrima: [{ nome: "Impastare", min: 10, max: 12 }, { nome: "Riposo coperto", min: 60 }, { nome: "Panetti", min: 5 }, { nome: "Lievitazione dei panetti in frigo", min: 1440, max: 2880 }, { nome: "Panetti fuori dal frigo fino a temperatura ambiente", min: 60, max: 120 }],
+          prima: [
+            { casa: "fede", si: "Nella ciotola della planetaria sciogli lo zucchero e il lievito sbriciolato nell'acqua. Con il gancio a velocità 1 aggiungi la farina, poi il sale e l'olio, e impasta a velocità 2 per 8–10 minuti: l'impasto è sodo, ed è giusto così.", kw: "Nella ciotola della Kenwood sciogli lo zucchero e il lievito sbriciolato nell'acqua. Con il gancio impastatore a velocità min aggiungi la farina, poi il sale e l'olio, e impasta a velocità 1 per 8–10 minuti: l'impasto è sodo, ed è giusto così.", no: "Sciogli lo zucchero e il lievito sbriciolato nell'acqua. Aggiungi la farina, poi il sale e l'olio, e impasta 8–10 minuti, in planetaria con il gancio o a mano: l'impasto è sodo, ed è giusto così." },
+            "Copri e lascia riposare 1 ora.",
+            "Dividi l'impasto in 3 panetti da circa 280 g e chiudili piegando i bordi verso il centro, con la chiusura sotto.",
+            "Mettili distanziati in un contenitore con il coperchio appena unto e lasciali in frigo da 24 a 48 ore.",
+            "Tirali fuori 1–2 ore prima di stendere."
+          ] },
+        { id: "newhaven", nome: "New Haven", ingredienti: [
+          { nome: "Farina forte (Manitoba o 0 W 300)", qta: 500, u: "g", k: ["Manitoba"] },
+          { nome: "Acqua", qta: 325, u: "g", base: true },
+          { nome: "Sale fino", qta: 12, u: "g", base: true },
+          { nome: "Olio extravergine d'oliva", qta: 10, u: "g", k: ["Olio extravergine"] },
+          { nome: "Lievito di birra fresco", qta: 6, u: "g", k: ["Lievito di birra"] }
+        ],
+          fasiPrima: [{ nome: "Impastare", min: 10, max: 12 }, { nome: "Riposo coperto", min: 30 }, { nome: "Panetti", min: 5 }, { nome: "Lievitazione dei panetti in frigo", min: 1440, max: 2880 }, { nome: "Panetti fuori dal frigo fino a temperatura ambiente", min: 60, max: 120 }],
+          prima: [
+            { casa: "fede", si: "Nella ciotola della planetaria mescola la farina e l'acqua con il gancio a velocità 1. Aggiungi il lievito sbriciolato e il sale, poi l'olio, e impasta a velocità 2 per 8–10 minuti, finché l'impasto è liscio.", kw: "Nella ciotola della Kenwood mescola la farina e l'acqua con il gancio impastatore a velocità min. Aggiungi il lievito sbriciolato e il sale, poi l'olio, e impasta a velocità 1 per 8–10 minuti, finché l'impasto è liscio.", no: "Mescola la farina e l'acqua. Aggiungi il lievito sbriciolato e il sale, poi l'olio, e impasta finché l'impasto è liscio: 8–10 minuti in planetaria con il gancio, 15 minuti a mano." },
+            "Copri e lascia riposare 30 minuti.",
+            "Dividi l'impasto in 3 panetti da circa 285 g e chiudili piegando i bordi verso il centro, con la chiusura sotto.",
+            "Mettili distanziati in un contenitore con il coperchio appena unto e lasciali in frigo da 24 a 48 ore.",
+            "Tirali fuori 1–2 ore prima di stendere."
+          ],
+          note: ["La New Haven si cuoce finché il bordo ha qualche punto quasi bruciato: è il suo carattere."] }
+      ] },
+      { key: "forno", label: "Forno", items: [
+        { id: "casa", nome: "Forno di casa", nascondi: true, ingredienti: [],
+          fasi: [{ nome: { casa: "forno", si: "Preriscaldamento rapido con la pietra + 20 minuti", ma: "Preriscaldamento con la pietra + 20 minuti", no: "Preriscaldamento con la pietra + 20 minuti" }, min: 40, max: 50, parallelo: true }, { nome: "Cottura delle pizze, una alla volta", min: 30, max: 40 }],
+          strumenti: ["Pietra refrattaria (o una teglia rovesciata)"],
+          energia: [{ app: "forno", kwh: [1.4, 1.8], come: "preriscaldamento a 250 °C con la pietra, 20 minuti di attesa e cottura di tre pizze" }],
+          procedimento: [
+            { casa: "forno", si: "Almeno 45 minuti prima di infornare metti sul ripiano 1 (il più basso) la pietra refrattaria o una teglia rovesciata. Accendi il forno in Preriscaldamento rapido (9 scatti) a 250 °C, poi passa alla funzione Pizza (7 scatti), 250 °C. Dopo il segnale aspetta altri 20 minuti: la pietra deve scaldarsi bene.", ma: "Almeno 45 minuti prima di infornare metti sul ripiano 1 (il più basso) la pietra refrattaria o una teglia rovesciata. Accendi il forno in Statico a 250 °C. Quando si spegne la spia del termostato aspetta altri 20 minuti: la pietra deve scaldarsi bene.", no: "Almeno 45 minuti prima di infornare metti sul ripiano più basso la pietra refrattaria o una teglia rovesciata e accendi il forno statico al massimo (250 °C). Quando è in temperatura aspetta altri 20 minuti: la pietra deve scaldarsi bene." }
+          ] },
+        { id: "legna", nome: "Forno a legna", ingredienti: [],
+          fasi: [{ nome: "Accendere e scaldare il forno a legna (2–3 ore)", min: 120, max: 180, parallelo: true }, { scf: sc => ({ nome: "Cottura sulla platea, una pizza alla volta", ...(sc.tipo === "napoletana" ? { min: 8, max: 12 } : { min: 15, max: 20 }) }) }],
+          strumenti: ["Paletta tonda per girare la pizza", "Spazzola per la platea", "Termometro a infrarossi (se ce l'hai)"],
+          procedimento: [
+            { sc: "tipo",
+              napoletana: "Accendi il forno a legna 2–3 ore prima: è pronto quando la volta è diventata bianca e la platea resta a 430–450 °C. Sposta la brace di lato, pulisci la platea con la spazzola e tieni una fiamma viva con un pezzo di legna secca.",
+              altro: "Accendi il forno a legna 2–3 ore prima. Queste pizze vogliono meno calore della napoletana: platea a 300–350 °C. Sposta la brace di lato, pulisci la platea con la spazzola e, se è più calda, aspetta che scenda prima di infornare." }
+          ] }
+      ] }
+    ]
+  },
+  {
+    id: "ribs-forno", img: "ribs", aggiunta: "2026-12-19T13:30:00+01:00",
+    titolo: "Ribs al forno",
+    sezione: "Secondi", sottosezione: "Carne",
+    fonte: { nome: "jovaebbasta su Instagram", url: "https://www.instagram.com/p/DegoEM5ukRU/" },
+    porzioni: 2, unitaPorzioni: ["persona","persone"],
+    ninja: { ok: false, motivo: "Le costine cuociono 2 ore e mezza chiuse nell'alluminio, che nel Ninja non si usa, e una baffa intera è lunga 30–40 cm: meglio il forno." },
+    fasi: [
+      { nome: "Pulire le costine, senape e rub", min: 15 },
+      { nome: { casa: "forno", si: "Preriscaldamento a 140 °C", ma: "Preriscaldamento a 140 °C", no: "Preriscaldamento a 140 °C" }, min: 10, max: 15, parallelo: true },
+      { nome: "Cottura in forno, chiuse", min: 150 },
+      { nome: "Salsa e cottura in forno a 180 °C, scoperte", min: 15, max: 20 },
+      { nome: "Riposo", min: 5 }
+    ],
+    cottura: { tipo: "forno", gen: { dettaglio: "Forno ventilato 140 °C, poi 180 °C", extra: "2 h 30 chiuse nella carta, poi 15–20 min scoperte con la salsa" }, dettaglio: "Termoventilato 140 °C, poi 180 °C", preriscaldo: "Termoventilato (1 scatto) a 140 °C: aspetta il segnale acustico", ma: { dettaglio: "Termoventilato 140 °C, poi 180 °C", preriscaldo: "Termoventilato a 140 °C: aspetta che si spenga la spia del termostato", forno: [
+      { fase: "Chiuse nella carta", funzione: "Termoventilato", temp: "140 °C", ripiano: "centrale", tempo: "2 h 30" },
+      { fase: "Scoperte, con la salsa", funzione: "Termoventilato", temp: "180 °C", ripiano: "centrale", tempo: "15–20 min" }
+    ] }, forno: [
+      { fase: "Chiuse nella carta", funzione: "Termoventilato", temp: "140 °C", ripiano: "3", tempo: "2 h 30" },
+      { fase: "Scoperte, con la salsa", funzione: "Termoventilato", temp: "180 °C", ripiano: "3", tempo: "15–20 min" }
+    ] },
+    strumenti: ["Teglia da forno grande", "Carta forno", "Carta alluminio", "Pennello da cucina", "Ciotolina per il rub", "Coltellino per togliere la pleura"],
+    energia: [{ app: "forno", kwh: [2.0, 2.6], come: "preriscaldamento, 2 ore e mezza a 140 °C e 20 minuti a 180 °C" }],
+    gruppi: [
+      { nome: "Costine", ingredienti: [
+        { nome: "Costine di maiale in baffa intera (slab)", nota: "circa 1,2 kg, senza pleura", qta: 1200, u: "g", k: ["Costine di maiale"] },
+        { nome: "Senape", qta: 40, u: "g", k: ["Senape"] },
+        { nome: "Salsa barbecue", qta: 150, u: "g", k: ["Salsa barbecue"] }
+      ]},
+      { nome: "Rub", ingredienti: [
+        { nome: "Paprika dolce", qta: 15, u: "g", k: ["Paprika"] },
+        { nome: "Paprika affumicata", qta: 12, u: "g", k: ["Paprika"] },
+        { nome: "Sale fino", qta: 15, u: "g" },
+        { nome: "Pepe nero macinato", qta: 3, u: "g", k: ["Pepe nero"] },
+        { nome: "Aglio in polvere", qta: 3, u: "g", k: ["Aglio in polvere"] },
+        { nome: "Zucchero", qta: 10, u: "g", k: ["Zucchero"] }
+      ]}
+    ],
+    procedimento: [
+      "Se il macellaio non l'ha già fatto, togli la pleura: la pellicina bianca sul lato delle ossa. Sollevala da un angolo con la punta di un coltellino, afferrala con un foglio di carta da cucina e tirala via tutta. Asciuga le costine.",
+      "Mescola in una ciotolina tutte le spezie del rub.",
+      "Spalma la senape su entrambi i lati della baffa, poi coprila bene con tutto il rub e massaggia perché aderisca.",
+      { casa: "forno", si: "Accendi il forno in Termoventilato (1 scatto) a 140 °C.", ma: "Accendi il forno in Termoventilato a 140 °C e aspetta che si spenga la spia del termostato.", no: "Accendi il forno ventilato a 140 °C." },
+      "Chiudi la baffa completamente in un foglio di carta forno e poi in uno di carta alluminio, sigillando bene i bordi, e mettila nella teglia con le ossa verso il basso.",
+      { casa: "forno", si: "Inforna sul ripiano 3 e cuoci 2 ore e mezza a 140 °C.", ma: "Inforna sul ripiano centrale e cuoci 2 ore e mezza a 140 °C.", no: "Inforna a metà altezza e cuoci 2 ore e mezza a 140 °C." },
+      { casa: "forno", si: "Sforna, porta il forno a 180 °C, sempre Termoventilato, e apri il cartoccio facendo attenzione al vapore. Raccogli il sughetto e mescolalo alla salsa barbecue.", ma: "Sforna, porta il forno a 180 °C, sempre Termoventilato, e apri il cartoccio facendo attenzione al vapore. Raccogli il sughetto e mescolalo alla salsa barbecue.", no: "Sforna, porta il forno a 180 °C e apri il cartoccio facendo attenzione al vapore. Raccogli il sughetto e mescolalo alla salsa barbecue." },
+      "Togli la carta, rimetti le costine nella teglia con le ossa verso il basso e spennella il lato di sopra con abbondante salsa.",
+      "Cuoci altri 15–20 minuti a 180 °C, scoperte, finché la salsa è lucida e caramellata ai bordi.",
+      "Lascia riposare 5 minuti, poi taglia tra un osso e l'altro: le ossa si devono sfilare facilmente."
+    ],
+    note: ["Nella ricetta originale senape e salsa barbecue sono della Develey: vanno bene quelle che preferisci.", "Il rub qui è la metà di quello dell'originale, che ne faceva il doppio di quanto serve per una baffa. Se vuoi averne di scorta, raddoppialo: si conserva per mesi in un barattolo chiuso."]
+  },
+  {
+    id: "spaghettoni-cavolo-nero", img: "cavolonero", aggiunta: "2026-12-19T13:30:00+01:00",
+    titolo: "Spaghettoni al cavolo nero con briciole al Parmigiano",
+    sezione: "Primi", sottosezione: "Pasta",
+    fonte: { nome: "davidedevita_food su Instagram", url: "https://www.instagram.com/p/DgVj_yZxCbW/" },
+    porzioni: 4, unitaPorzioni: ["persona","persone"],
+    fasi: [
+      { nome: "Pulire il cavolo nero", min: 10 },
+      { nome: "Acqua a bollore", min: 10, max: 12, parallelo: true },
+      { nome: "Sbianchire le foglie e raffreddarle", min: 4 },
+      { nome: "Frullare e passare la crema", min: 5 },
+      { nome: "Saltare le striscioline in padella", min: 3 },
+      { nome: "Dorare le briciole in padella", min: 3, max: 4 },
+      { nome: "Cottura della pasta a bollore", min: 9, max: 11 },
+      { nome: "Mantecare in padella", min: 3 }
+    ],
+    cottura: { tipo: "fornelli", gen: { dettaglio: "Fornelli, pentola per la pasta e padella da 28 cm", extra: "Foglie 90 secondi a bollore, pasta finita in padella con la crema" }, dettaglio: "Piano a induzione, pentola e padella da 28 cm", extra: "Foglie 90 secondi a bollore, pasta finita in padella con la crema" },
+    piastra: {
+      zona: "Pentola dell'acqua sulla sinistra davanti (Ø 21 cm), padella sulla destra dietro (Ø 18 cm)",
+      passi: [
+        { fase: "Acqua a bollore", livello: "9", tempo: "10–12 min" },
+        { fase: "Foglie a sbianchire", livello: "9", tempo: "90 secondi" },
+        { fase: "Striscioline in padella", livello: "7", tempo: "2 min" },
+        { fase: "Briciole di panko", livello: "5", tempo: "3–4 min" },
+        { fase: "Pasta (bollore vivace)", livello: "7", tempo: "fino a 2 min dalla fine" },
+        { fase: "Mantecatura in padella", livello: "6", tempo: "2–3 min" }
+      ],
+      attenzioni: [PAD(["Per le striscioline scalda prima la padella d'acciaio vuota a livello 7 fino alle perline, poi l'olio.", "Il panko nell'acciaio scurisce in fretta: livello 5 e mescola sempre."], ["Il panko scurisce in fretta: livello 5 e mescola sempre."]), "Niente Boost per la pasta: con la padella accesa sullo stesso lato la potenza si divide."],
+      differenza: { padella: true, acciaio: "La «fiamma vivace» per le foglie sull'induzione è il livello 7; il bollore vivace della pasta è il 7–8 una volta che l'acqua bolle.", antiaderente: "La «fiamma vivace» per le foglie sull'induzione è il livello 7; il bollore vivace della pasta è il 7–8 una volta che l'acqua bolle." }
+    },
+    strumenti: ["Pentola grande per la pasta", PAD({ casa: "fede", si: "Padella Agnelli Aluinox a mantecare Ø 28 cm", no: "Padella in acciaio da 28 cm" }, "Padella antiaderente da 28 cm"), "Schiumarola o ragno", "Ciotola con acqua e ghiaccio", "Frullatore a immersione con il bicchiere", "Colino a maglie fitte", "Ciotolina per le briciole"],
+    energia: [{ app: "piastra", kwh: [0.8, 1.0], come: "acqua a bollore, foglie, pasta e due passaggi in padella" }],
+    gruppi: [
+      { nome: "Pasta e cavolo nero", ingredienti: [
+        { nome: "Spaghettoni", qta: 360, u: "g", k: ["Spaghetti"] },
+        { nome: "Foglie di cavolo nero", nota: "pesate senza la costa centrale: 220 g per la crema, 100 g a striscioline", qta: 320, u: "g", k: ["Cavolo nero"] },
+        { nome: "Sale grosso per l'acqua", nota: "10 g ogni kg d'acqua", qta: 30, u: "g", base: true },
+        { nome: "Ghiaccio", nota: "per l'acqua fredda", qta: null, u: "", base: true }
+      ]},
+      { nome: "Crema, striscioline e mantecatura", ingredienti: [
+        { nome: "Olio extravergine d'oliva", nota: "20 g nella crema, 10 per le foglie, 10 per le briciole, 10 per mantecare", qta: 50, u: "g", k: ["Olio extravergine"] },
+        { nome: "Aglio", nota: "uno per le foglie, uno per le briciole", qta: 2, u: "spicchi", k: ["Aglio"] },
+        { nome: "Peperoncino secco", nota: "una punta", qta: 1, u: "", k: ["Peperoncino"] },
+        { nome: "Sale fino", qta: 2, u: "g" },
+        { nome: "Pepe nero", qta: null, u: "", k: ["Pepe nero"] }
+      ]},
+      { nome: "Briciole al Parmigiano", ingredienti: [
+        { nome: "Panko o pangrattato", qta: 40, u: "g", k: ["Pangrattato"] },
+        { nome: "Parmigiano Reggiano grattugiato", qta: 25, u: "g", k: ["Parmigiano"] }
+      ]}
+    ],
+    procedimento: [
+      "Lava il cavolo nero, togli la costa centrale e pesa le foglie. Tieni da parte le 220 g più tenere per la crema e taglia le altre 100 g a striscioline sottili.",
+      IND("Porta a bollore una pentola grande d'acqua a livello 9 e salala. Prepara una ciotola con acqua e ghiaccio.", "Porta a bollore una pentola grande d'acqua e salala. Prepara una ciotola con acqua e ghiaccio."),
+      "Sbianchisci le foglie tenere per 90 secondi nell'acqua bollente, poi scolale con il ragno direttamente nell'acqua e ghiaccio. Tieni la pentola sul fuoco: la pasta cuocerà nella stessa acqua.",
+      "Appena fredde strizza le foglie e frullale con mezzo mestolo della loro acqua di cottura (circa 60 g), 20 g d'olio e un pizzico di sale. Passa la crema al colino, premendo con il dorso del cucchiaio: deve diventare liscia.",
+      IND(PAD("Scalda la padella d'acciaio vuota a livello 7 fino alle perline, poi metti 10 g d'olio, uno spicchio d'aglio schiacciato, le striscioline, un pizzico di sale, pepe e peperoncino. Saltale 2 minuti, togli l'aglio e tienile da parte in un piatto.", "Nella padella antiaderente scalda 10 g d'olio con uno spicchio d'aglio schiacciato a livello 7, aggiungi le striscioline, un pizzico di sale, pepe e peperoncino e saltale 2 minuti. Togli l'aglio e tienile da parte in un piatto."),
+        PAD("Scalda la padella d'acciaio vuota a fiamma vivace fino alle perline, poi metti 10 g d'olio, uno spicchio d'aglio schiacciato, le striscioline, un pizzico di sale, pepe e peperoncino. Saltale 2 minuti, togli l'aglio e tienile da parte in un piatto.", "Nella padella antiaderente scalda 10 g d'olio con uno spicchio d'aglio schiacciato a fiamma vivace, aggiungi le striscioline, un pizzico di sale, pepe e peperoncino e saltale 2 minuti. Togli l'aglio e tienile da parte in un piatto.")),
+      IND("Nella stessa padella, a livello 5, dora il panko con 10 g d'olio, l'altro spicchio d'aglio schiacciato e un pizzico di sale, mescolando sempre, 3–4 minuti. Togli l'aglio, versa le briciole in una ciotolina e, quando sono tiepide, mescolale con il Parmigiano.", "Nella stessa padella, a fuoco medio, dora il panko con 10 g d'olio, l'altro spicchio d'aglio schiacciato e un pizzico di sale, mescolando sempre, 3–4 minuti. Togli l'aglio, versa le briciole in una ciotolina e, quando sono tiepide, mescolale con il Parmigiano."),
+      "Cuoci gli spaghettoni nell'acqua del cavolo nero. Quando mancano 2 minuti alla fine della cottura trasferiscili in padella con gli ultimi 10 g d'olio e un mestolino d'acqua di cottura.",
+      IND("A livello 6 saltali per un minuto, poi aggiungi metà della crema e salta ancora finché la pasta diventa verde brillante.", "A fuoco medio-alto saltali per un minuto, poi aggiungi metà della crema e salta ancora finché la pasta diventa verde brillante."),
+      "A fuoco spento unisci il resto della crema e le striscioline saltate, tenendone qualcuna per servire. Un'ultima spadellata, poi impiatta con le foglie tenute da parte e le briciole: mettile solo nel piatto, così restano croccanti."
+    ]
+  },
+  {
+    id: "mattonella-furba", img: "mattonella", aggiunta: "2026-12-19T13:30:00+01:00",
+    titolo: "Mattonella furba",
+    sezione: "Antipasti", sottosezione: "Torte salate",
+    fonte: { nome: "Cucina facile con Elena su Instagram", url: "https://www.instagram.com/p/DgIf7H2RRtE/" },
+    porzioni: 1, unitaPorzioni: ["teglia","teglie"],
+    cont: { nome: "teglia", label: "impasto", forma: "rett", a: 20, b: 30, d: 26, n: 1, peso: 719 },
+    ninja: { ok: true, funzione: "Bake", temp: "170 °C", tempo: "circa 25–28 minuti", contenitore: "Una teglia di metallo 20 × 30 cm con il bordo non più alto di 5 cm (niente alluminio usa e getta).", passi: [
+      "Ribalta il forno in posizione d'uso, scegli Bake, 170 °C, e aspetta la fine del preriscaldamento (PRE smette di lampeggiare).",
+      "Teglia sulla griglia: cuoci 25–28 minuti. Fai la prova stecchino nell'impasto, non nel ripieno.",
+      "Se sopra colora troppo prima della fine, abbassa a 160 °C."
+    ] },
+    fasi: [
+      { nome: { casa: "forno", si: "Preriscaldamento a 180 °C", ma: "Preriscaldamento a 180 °C", no: "Preriscaldamento a 180 °C" }, min: 12, max: 15, parallelo: true },
+      { nome: "Impasto con la forchetta e ripieno", min: 10 },
+      { nome: "Cottura in forno", min: 30 },
+      { nome: "Intiepidire", min: 10 }
+    ],
+    cottura: { tipo: "forno", gen: { dettaglio: "Forno statico 180 °C", extra: "30 minuti circa" }, dettaglio: "Statico 180 °C", preriscaldo: "Statico (2 scatti) a 180 °C: aspetta il segnale acustico", ma: { preriscaldo: "Statico a 180 °C: aspetta che si spenga la spia del termostato", forno: [
+      { fase: "Cottura", funzione: "Statico", temp: "180 °C", ripiano: "2", tempo: "30 min" }
+    ] }, forno: [
+      { fase: "Cottura", funzione: "Statico", temp: "180 °C", ripiano: "2", tempo: "30 min" }
+    ] },
+    strumenti: ["Teglia 20 × 30 cm", "Ciotola e forchetta", "Spatola", "Pennello o carta da cucina per ungere"],
+    energia: [{ app: "forno", kwh: [0.8, 1.0], come: "preriscaldamento e 30 minuti a 180 °C" }],
+    gruppi: [
+      { nome: "Impasto", totale: true, ingredienti: [
+        { nome: "Latte", qta: 250, u: "g", k: ["Latte"] },
+        { nome: "Farina 00", qta: 200, u: "g", k: ["Farina 00"] },
+        { nome: "Olio extravergine d'oliva", qta: 50, u: "g", k: ["Olio extravergine"] },
+        { nome: "Olio di semi", qta: 50, u: "g", k: ["Olio di semi"] },
+        { nome: "Uova", qta: 3, u: "", k: ["Uova"] },
+        { nome: "Sale fino", nota: "1 cucchiaino", qta: 5, u: "g" },
+        { nome: "Lievito istantaneo per preparazioni salate", nota: "mezza bustina", qta: 8, u: "g", k: ["Lievito istantaneo per salati"] },
+        { nome: "Semi di sesamo", nota: "facoltativi, sopra", qta: 5, u: "g", k: ["Semi di sesamo"] }
+      ]},
+      { nome: "Ripieno", ingredienti: [
+        { nome: "Prosciutto cotto", nota: "a fette", qta: 100, u: "g", k: ["Prosciutto cotto"] },
+        { nome: "Scamorza", nota: "a fette o a dadini", qta: 150, u: "g", k: ["Scamorza"] },
+        { nome: "Pomodori", nota: "2, a fette sottili", qta: 240, u: "g", k: ["Pomodori"] },
+        { nome: "Sale fino per i pomodori", qta: 1, u: "g" },
+        { nome: "Origano secco", qta: 1, u: "g", k: ["Origano"] }
+      ]},
+      { nome: "Per la teglia", ingredienti: [
+        { nome: "Olio e farina", nota: "per ungere e infarinare la teglia", qta: null, u: "", k: ["Olio extravergine"] }
+      ]}
+    ],
+    procedimento: [
+      { casa: "forno", si: "Accendi il forno in Statico (2 scatti) a 180 °C. Ungi e infarina la teglia.", ma: "Accendi il forno in Statico a 180 °C e aspetta che si spenga la spia del termostato. Ungi e infarina la teglia.", no: "Accendi il forno statico a 180 °C. Ungi e infarina la teglia." },
+      "Affetta sottili i pomodori, mettili su un piatto e condiscili con il sale e l'origano.",
+      "In una ciotola sbatti con la forchetta le uova, il latte, l'olio di semi, l'olio d'oliva e il sale. Aggiungi la farina e il lievito e mescola finché l'impasto è liscio e senza grumi: viene una pastella morbida.",
+      "Versa metà dell'impasto nella teglia e livellalo. Distribuisci il prosciutto, poi i pomodori ben scolati dalla loro acqua e la scamorza, lasciando 1 cm libero lungo i bordi.",
+      "Copri con il resto dell'impasto, livellalo con la spatola e, se vuoi, cospargi di semi di sesamo.",
+      { casa: "forno", si: "Inforna sul ripiano 2 e cuoci circa 30 minuti, finché è gonfia e dorata e lo stecchino infilato nell'impasto esce asciutto.", ma: "Inforna sul ripiano 2 e cuoci circa 30 minuti, finché è gonfia e dorata e lo stecchino infilato nell'impasto esce asciutto.", no: "Inforna nella parte medio-bassa e cuoci circa 30 minuti, finché è gonfia e dorata e lo stecchino infilato nell'impasto esce asciutto." },
+      "Lasciala intiepidire 10 minuti nella teglia prima di tagliarla a quadrotti: calda il ripieno cola."
+    ],
+    note: ["Non deve lievitare: il lievito istantaneo lavora in forno, quindi infornala appena pronta.", "Il ripieno si cambia come vuoi: mortadella e provola, zucchine grigliate e mozzarella ben scolata, spinaci ripassati e ricotta."]
+  },
+  {
+    id: "panettone-gastronomico", img: "panettonegastro", aggiunta: "2026-12-19T13:30:00+01:00",
+    titolo: "Panettone gastronomico",
+    sezione: "Lievitati", sottosezione: "Panettoni",
+    fonte: { nome: "sor_baker su Instagram", url: "https://www.instagram.com/p/DhBFtIPyUzM/" },
+    porzioni: 2, unitaPorzioni: ["panettone","panettoni"],
+    cont: { nome: "stampo", label: "impasto", forma: "tonda", a: 18, b: 18, d: 18, n: 2, peso: 1896, h: 12, regola: "l'impasto riempie il pirottino per circa un terzo e lievita fino al bordo: circa 310 g per litro di stampo" },
+    ninja: { ok: false, motivo: "Il pirottino è alto 12 cm e il panettone cresce fino al bordo: nel Ninja c'è spazio per circa 7,5 cm." },
+    condLabel: "Latte",
+    fasi: [
+      { nome: "Gel di farina e latte sul fuoco", min: 5 },
+      { nome: "Raffreddare il gel", min: 30, max: 60 },
+      { nome: "Impastare in planetaria (uova, zucchero, burro un po' alla volta)", min: 30, max: 40 },
+      { nome: "Pieghe sul banco", min: 5 },
+      { nome: "Lievitazione fino a +50%", min: 120, max: 180 },
+      { nome: "Formare i panettoni nei pirottini", min: 10 },
+      { nome: "Lievitazione nei pirottini fino al bordo", min: 180, max: 240 },
+      { nome: { casa: "forno", si: "Preriscaldamento a 180 °C", ma: "Preriscaldamento a 180 °C", no: "Preriscaldamento a 180 °C" }, min: 15, parallelo: true },
+      { nome: "Cottura in forno fino a 94 °C al cuore", min: 35, max: 40 },
+      { nome: "Raffreddare", min: 120, max: 180 }
+    ],
+    cottura: { tipo: "forno", gen: { dettaglio: "Forno statico 180 °C", extra: "35–40 minuti, fino a 94 °C al cuore" }, dettaglio: "Statico 180 °C", preriscaldo: "Statico (2 scatti) a 180 °C: aspetta il segnale acustico", ma: { preriscaldo: "Statico a 180 °C: aspetta che si spenga la spia del termostato", forno: [
+      { fase: "Cottura", funzione: "Statico", temp: "180 °C", ripiano: "1 (il più basso)", tempo: "35–40 min, fino a 94 °C al cuore" }
+    ] }, forno: [
+      { fase: "Cottura", funzione: "Statico", temp: "180 °C", ripiano: "1 (il più basso)", tempo: "35–40 min, fino a 94 °C al cuore" }
+    ] },
+    strumenti: [{ casa: "fede", si: "Planetaria Ariete Moderna con il gancio", kw: "Planetaria Kenwood Chef XL Elite con il gancio impastatore", no: "Planetaria con il gancio" }, "2 pirottini per panettone da 1 kg (Ø 18 cm, alti 12 cm)", "Pentolino e frusta per il gel", { casa: "fede", si: "Termometro IKEA FANTAST con la sonda", no: "Termometro a sonda" }, "Pennello da cucina", "Contenitore grande con il coperchio", "Teglia per i pirottini"],
+    energia: [{ app: "forno", kwh: [0.9, 1.2], come: "preriscaldamento e 35–40 minuti a 180 °C" }, { app: "piastra", kwh: [0.05, 0.1], come: "il gel sul fuoco" }],
+    gruppi: [
+      { nome: "Gel", ingredienti: [
+        { nome: "Farina 0 forte", nota: "14% di proteine", qta: 50, u: "g", k: ["Farina 0"] }
+      ]},
+      { nome: "Latte", cond: true, ingredienti: [] },
+      { nome: "Impasto", ingredienti: [
+        { nome: "Farina 0 forte", nota: "14% di proteine (va bene anche la Manitoba)", qta: 840, u: "g", k: ["Farina 0"] },
+        { nome: "Lievito di birra fresco", qta: 20, u: "g", k: ["Lievito di birra"] },
+        { nome: "Uova intere", nota: "fredde di frigo", qta: 5, u: "", k: ["Uova"] },
+        { nome: "Tuorli", qta: 2, u: "", k: ["Uova"] },
+        { nome: "Zucchero", qta: 100, u: "g", k: ["Zucchero"] },
+        { nome: "Sale fino", qta: 20, u: "g" },
+        { nome: "Burro", nota: "morbido, a pezzetti", qta: 230, u: "g", k: ["Burro"] }
+      ]},
+      { nome: "Per spennellare", ingredienti: [
+        { nome: "Tuorlo", qta: 1, u: "", k: ["Uova"] },
+        { nome: "Latte", nota: "un cucchiaio, anche vegetale", qta: 10, u: "g", k: ["Latte"] }
+      ]}
+    ],
+    procedimento: [
+      IND("Gel: nel pentolino mescola con la frusta la farina del gel e il suo latte, a freddo, senza grumi. Mettilo su una zona piccola a livello 4 e mescola sempre finché si addensa come una crema densa e lucida, 2–3 minuti. Versalo in una ciotola, coprilo con la pellicola a contatto e lascialo raffreddare del tutto.", "Gel: nel pentolino mescola con la frusta la farina del gel e il suo latte, a freddo, senza grumi. Mettilo a fuoco medio-basso e mescola sempre finché si addensa come una crema densa e lucida, 2–3 minuti. Versalo in una ciotola, coprilo con la pellicola a contatto e lascialo raffreddare del tutto."),
+      { casa: "fede", si: "La dose intera fa quasi 1,9 kg di impasto, oltre gli 1,3 kg che regge la Ariete: fai due impasti con metà di tutto (un panettone ciascuno). Nella ciotola metti la farina, il gel, il lievito sbriciolato, il latte e 2 uova (1 se fai mezza dose). Con il gancio a velocità 1 impasta finché tutto è assorbito.", kw: "Nella ciotola della Kenwood (la farina è sotto i 910 g che regge) metti la farina, il gel, il lievito sbriciolato, il latte e 2 uova. Con il gancio impastatore a velocità min impasta finché tutto è assorbito.", no: "Nella ciotola della planetaria metti la farina, il gel, il lievito sbriciolato, il latte e 2 uova. Con il gancio a bassa velocità impasta finché tutto è assorbito. Se la planetaria è piccola, fai due impasti con metà di tutto." },
+      { casa: "fede", si: "Aggiungi le altre uova una alla volta, sempre a velocità 1, aspettando che ognuna sia assorbita. Prima dei tuorli passa a velocità 2 e fai incordare l'impasto: deve staccarsi dalle pareti e avvolgersi al gancio, liscio ed elastico. Poi aggiungi i tuorli, uno alla volta.", kw: "Aggiungi le altre uova una alla volta, sempre a velocità min, aspettando che ognuna sia assorbita. Prima dei tuorli passa a velocità 1 e fai incordare l'impasto: deve staccarsi dalle pareti e avvolgersi al gancio, liscio ed elastico. Poi aggiungi i tuorli, uno alla volta.", no: "Aggiungi le altre uova una alla volta, aspettando che ognuna sia assorbita. Prima dei tuorli alza un poco la velocità e fai incordare l'impasto: deve staccarsi dalle pareti e avvolgersi al gancio, liscio ed elastico. Poi aggiungi i tuorli, uno alla volta." },
+      "Aggiungi lo zucchero e il sale in più volte, aspettando ogni volta che l'impasto sia di nuovo incordato.",
+      "Aggiungi il burro morbido un pezzetto alla volta: il successivo solo quando il precedente è sparito e l'impasto è di nuovo liscio e incordato. È la parte lunga, non avere fretta. Se l'impasto si scalda (oltre 26 °C), fermati qualche minuto.",
+      "Quando tutto il burro è assorbito fai chiudere l'impasto ancora un minuto in macchina, poi rovescialo sul banco e dagli qualche giro di pieghe finché è liscio e teso.",
+      { casa: "fede", si: "Mettilo in un contenitore grande, coperto, a lievitare al caldo, ma non oltre 26–27 °C, finché il volume è aumentato della metà: 2–3 ore. Il forno spento con la luce accesa arriva a 28–30 °C: tieni lo sportello socchiuso.", no: "Mettilo in un contenitore grande, coperto, a lievitare al caldo, ma non oltre 26–27 °C, finché il volume è aumentato della metà: 2–3 ore." },
+      "Dividi l'impasto in due. Forma due palle lisce facendole ruotare sul banco con le mani a coppa e mettile nei pirottini sopra una teglia. Lasciale lievitare coperte finché arrivano al bordo del pirottino: 3–4 ore.",
+      { casa: "forno", si: "Accendi il forno in Statico (2 scatti) a 180 °C. Spennella la superficie con il tuorlo sbattuto con il latte.", ma: "Accendi il forno in Statico a 180 °C e aspetta che si spenga la spia del termostato. Spennella la superficie con il tuorlo sbattuto con il latte.", no: "Accendi il forno statico a 180 °C. Spennella la superficie con il tuorlo sbattuto con il latte." },
+      { casa: "fede", si: "Inforna sul ripiano 1 e cuoci 35–40 minuti. Infila di lato la sonda del FANTAST fino al centro e imposta l'allarme a 94 °C: è cotto quando ci arriva. Se sopra colora troppo, coprilo con un foglio di alluminio.", no: "Inforna nella parte bassa e cuoci 35–40 minuti, finché al cuore arriva a 94 °C (con il termometro a sonda, infilato di lato fino al centro). Se sopra colora troppo, coprilo con un foglio di alluminio." },
+      "Lascialo raffreddare del tutto su una gratella prima di tagliarlo a fette orizzontali e farcirlo come vuoi."
+    ],
+    note: ["Si farcisce a strati, tagliato in orizzontale: per esempio salmone e formaggio fresco, prosciutto crudo e burro, tonno e maionese, mortadella e pistacchi.", "Con la sola Ariete fai i due impasti uno dopo l'altro: il secondo lievita qualche minuto dopo il primo, nessun problema."],
+    condimenti: [
+      { id: "intero", nome: "Latte intero", nascondi: true, ingredienti: [
+        { nome: "Latte intero per il gel", qta: 200, u: "g", k: ["Latte intero"] },
+        { nome: "Latte intero per l'impasto", qta: 140, u: "g", k: ["Latte intero"] }
+      ] },
+      { id: "vegetale", nome: "Latte vegetale", titolo: "Panettone gastronomico con latte vegetale", ingredienti: [
+        { nome: "Latte di soia senza zucchero per il gel", qta: 200, u: "g", k: ["Latte vegetale"] },
+        { nome: "Latte di soia senza zucchero per l'impasto", qta: 140, u: "g", k: ["Latte vegetale"] }
+      ],
+        prima: [{ casa: "fede", si: "Usa il latte di soia fatto in casa con la My Veggie Drink (ricetta Latte vegetale, base Soia, 400 ml): ne servono 340 g più un cucchiaio per spennellare. Se non ce l'hai pronto fallo prima: tra programma e frigo servono circa 2 ore.", no: "Usa latte di soia senza zucchero e senza aromi: ne servono 340 g più un cucchiaio per spennellare." }],
+        note: ["Il latte di soia senza zucchero è il migliore al posto di quello vaccino: ha quasi le stesse proteine, fa un gel uguale e il panettone colora bene. La mollica viene appena meno morbida, perché ha meno grassi. Avena e riso sono più dolci e scuriscono la crosta; mandorla è troppo leggero."] }
+    ]
+  },
+  {
+    id: "frittata-patate-senza-uova", img: "frittatapatate", aggiunta: "2026-12-19T13:30:00+01:00",
+    titolo: "Frittata di patate senza uova con salsiccia e provola",
+    sezione: "Secondi", sottosezione: "Patate e verdure",
+    fonte: { nome: "Rocco Buffone su Instagram", url: "https://www.instagram.com/p/DhGANegijOY/" },
+    porzioni: 4, unitaPorzioni: ["persona","persone"],
+    fasi: [
+      { nome: "Pelare e affettare le patate", min: 15 },
+      { nome: "Patate condite a riposo", min: 60 },
+      { nome: "Primo lato in padella a fuoco basso, coperta", min: 20, max: 25 },
+      { nome: "Girare e cuocere il secondo lato", min: 10, max: 15 }
+    ],
+    cottura: { tipo: "fornelli", gen: { dettaglio: "Fornelli, padella da 24–26 cm con coperchio", extra: "Fuoco basso, 20–25 minuti per lato e 10–15 per l'altro" }, dettaglio: "Piano a induzione, padella da 24 cm con coperchio", extra: "Livello 4, 20–25 minuti il primo lato e 10–15 il secondo" },
+    piastra: {
+      zona: "Sinistra davanti (Ø 21 cm)",
+      passi: [PAD([
+        { fase: "Padella d'acciaio vuota fino alle perline", livello: "7", tempo: "circa 2 min" },
+        { fase: "Olio, poi abbassare", livello: "4", tempo: "1 min" },
+        { fase: "Primo lato, coperta", livello: "4", tempo: "20–25 min" },
+        { fase: "Secondo lato, scoperta", livello: "4", tempo: "10–15 min" }
+      ], [
+        { fase: "Olio nella padella antiaderente", livello: "4", tempo: "1 min" },
+        { fase: "Primo lato, coperta", livello: "4", tempo: "20–25 min" },
+        { fase: "Secondo lato, scoperta", livello: "4", tempo: "10–15 min" }
+      ])],
+      attenzioni: [PAD(["Nell'acciaio le patate attaccano se la padella non è calda prima dell'olio: aspetta le perline, poi olio abbondante su tutto il fondo, e non muovere la frittata finché non si stacca da sola.", "Niente Boost."], ["Fuoco basso: con troppa fiamma fuori brucia e dentro le patate restano crude."])],
+      differenza: { padella: true, acciaio: "Il «fuoco basso» del video sull'induzione è il livello 4 con la padella già calda: a livello 3 nell'acciaio le patate non fanno la crosta.", antiaderente: "Il «fuoco basso» del video sull'induzione è il livello 4." }
+    },
+    strumenti: [PAD({ casa: "fede", si: "Padella Agnelli Aluinox lucida Ø 24 cm", no: "Padella in acciaio da 24 cm" }, "Padella antiaderente da 24–26 cm"), "Coperchio della padella", "Mandolina o coltello affilato", "Ciotola grande", "Piatto piano più largo della padella"],
+    energia: [{ app: "piastra", kwh: [0.3, 0.45], come: "35–40 minuti di padella a fuoco basso" }],
+    gruppi: [
+      { nome: "Patate", ingredienti: [
+        { nome: "Patate", nota: "pelate, a fette sottilissime", qta: 800, u: "g", k: ["Patate"] },
+        { nome: "Sale fino", qta: 6, u: "g" },
+        { nome: "Pepe nero", qta: 1, u: "g", k: ["Pepe nero"] },
+        { nome: "Olio extravergine d'oliva", nota: "30 g con le patate, 30 g in padella", qta: 60, u: "g", k: ["Olio extravergine"] },
+        { nome: "Pecorino grattugiato", qta: 50, u: "g", k: ["Pecorino"] },
+        { nome: "Farina 00", qta: 40, u: "g", k: ["Farina 00"] }
+      ]},
+      { nome: "Ripieno", ingredienti: [
+        { nome: "Salsiccia", nota: "calabrese piccante, senza budello", qta: 200, u: "g", k: ["Salsiccia"] },
+        { nome: "Provola", nota: "silana, a dadini", qta: 150, u: "g", k: ["Provola"] }
+      ]}
+    ],
+    procedimento: [
+      "Pela le patate e tagliale a fette molto sottili, 1–2 mm, meglio con la mandolina. Non sciacquarle: l'amido serve a tenere insieme la frittata.",
+      "In una ciotola condiscile con il sale, il pepe, 30 g d'olio, il pecorino e la farina. Mescola bene con le mani e lascia riposare un'ora: le patate si ammorbidiscono e fanno una cremina che le lega.",
+      "Togli il budello alla salsiccia e sbriciolala; taglia la provola a dadini.",
+      IND(PAD("Scalda la padella d'acciaio vuota a livello 7 fino alle perline, versa il resto dell'olio su tutto il fondo e scendi a livello 4. Fai uno strato di patate sovrapposte, metà della quantità, pressandole.", "Scalda il resto dell'olio nella padella antiaderente a livello 4. Fai uno strato di patate sovrapposte, metà della quantità, pressandole."),
+        PAD("Scalda la padella d'acciaio vuota a fuoco medio-alto fino alle perline, versa il resto dell'olio su tutto il fondo e abbassa a fuoco basso. Fai uno strato di patate sovrapposte, metà della quantità, pressandole.", "Scalda il resto dell'olio nella padella antiaderente a fuoco basso. Fai uno strato di patate sovrapposte, metà della quantità, pressandole.")),
+      "Distribuisci sopra la salsiccia sbriciolata e la provola, lasciando libero un dito di bordo, poi copri con il resto delle patate a strati, pressando con la spatola.",
+      "Metti il coperchio e cuoci a fuoco basso almeno 20 minuti, finché sotto c'è la crosta dorata e le patate sono tenere: muovi la padella, la frittata deve scivolare.",
+      "Appoggia il piatto sulla padella, capovolgi con un colpo deciso e rimetti la frittata in padella dall'altro lato. Cuoci 10–15 minuti senza coperchio, finché anche questo lato è dorato. Lasciala riposare 5 minuti prima di tagliarla."
+    ],
+    note: ["Nel video la salsiccia è calabrese e la provola silana: vanno bene una salsiccia normale e una provola dolce o affumicata.", "Si può fare anche in forno, in una teglia da 24 cm ben unta: 200 °C statico per 40–45 minuti, con un foglio di alluminio per i primi 20."]
+  },
+  {
+    id: "brodo-cappone", img: "brodo", aggiunta: "2026-12-19T13:30:00+01:00",
+    titolo: "Brodo di cappone",
+    sezione: "Primi", sottosezione: "Zuppe e minestre",
+    fonte: BATTISTI("https://www.instagram.com/p/DSsfVH5Cq8k/"),
+    porzioni: 10, unitaPorzioni: ["persona","persone"],
+    fasi: [
+      { nome: "Fiammare e lavare il cappone", min: 10 },
+      { nome: "Tostare la cipolla in padella", min: 5 },
+      { nome: "Acqua fredda fino al primo bollore", min: 35, max: 45 },
+      { nome: "Sobbollire piano, schiumando", min: 240 },
+      { nome: "Sgrassare e filtrare", min: 10 }
+    ],
+    cottura: { tipo: "fornelli", gen: { dettaglio: "Fornelli, pentola da almeno 10 litri", extra: "Partenza in acqua fredda, poi 4 ore a sobbollire" }, dettaglio: "Piano a induzione, pentola da almeno 10 litri", extra: "Livello 8 fino al bollore, poi 4 ore a livello 2–3" },
+    piastra: {
+      zona: "Sinistra davanti (Ø 21 cm); la padella per la cipolla su una zona piccola",
+      passi: [
+        { fase: "Cipolla a tostare in padella, senza niente", livello: "7", tempo: "4–5 min" },
+        { fase: "Acqua fredda fino al primo bollore", livello: "8", tempo: "35–45 min" },
+        { fase: "Sobbollire piano, schiumando", livello: "2–3", tempo: "4 ore" }
+      ],
+      attenzioni: ["Niente Boost con una pentola così piena e pesante: arriva a bollore anche a livello 8.", "Il brodo non deve bollire, solo «borbottare»: se fa bolle grosse scendi di un livello, se è fermo sali."],
+      differenza: { casa: "fede", si: "Sul gas il «sobbollire» è la fiamma al minimo; sull'induzione con 6 litri d'acqua è il livello 2–3. Sei litri pesano: usa la zona grande e controlla che la pentola abbia il fondo magnetico.", no: "Sul gas il «sobbollire» è la fiamma al minimo; sull'induzione con 6 litri d'acqua è il livello 2–3." }
+    },
+    strumenti: ["Pentola da almeno 10 litri con il coperchio", "Padella per tostare la cipolla", "Schiumarola", "Mestolo", "Colino a maglie fitte", "Fornello a gas o fiammifero lungo per fiammare il cappone"],
+    energia: [{ app: "piastra", kwh: [1.8, 2.4], come: "6 litri d'acqua fino al bollore e 4 ore a sobbollire" }],
+    gruppi: [
+      { nome: "Brodo", ingredienti: [
+        { nome: "Cappone intero, pulito", nota: "circa 2,5–3 kg", qta: 2800, u: "g", k: ["Cappone per il brodo"] },
+        { nome: "Acqua fredda", qta: 6000, u: "g", base: true },
+        { nome: "Carote", nota: "2, intere o a grossi pezzi", qta: 200, u: "g", k: ["Carote"] },
+        { nome: "Sedano", nota: "4 gambe, non di più", qta: 160, u: "g", k: ["Sedano"] },
+        { nome: "Cipolla ramata", nota: "con la buccia, lavata", qta: 200, u: "g", k: ["Cipolla"] },
+        { nome: "Chiodi di garofano", qta: 5, u: "", k: ["Chiodi di garofano"] },
+        { nome: "Alloro", qta: 2, u: "foglie", k: ["Alloro"] },
+        { nome: "Pomodoro", nota: "uno, maturo", qta: 100, u: "g", k: ["Pomodori"] },
+        { nome: "Mela", nota: "una, acidula (renetta o granny smith)", qta: 180, u: "g", k: ["Mele"] },
+        { nome: "Sale grosso", qta: 30, u: "g", base: true }
+      ]},
+      { nome: "Per servire", ingredienti: [
+        { nome: "Parmigiano grattugiato", qta: 60, u: "g", k: ["Parmigiano"] },
+        { nome: "Pepe nero", qta: null, u: "", k: ["Pepe nero"] }
+      ]}
+    ],
+    procedimento: [
+      "Il cappone si riconosce dalla cresta piccola e dalla pelle chiara, un po' grinzosa. Fiammalo velocemente sulla fiamma del gas per bruciare le piume e i peli rimasti, poi lavalo sotto l'acqua fredda.",
+      "Mettilo nella pentola con l'acqua fredda: per un buon brodo si parte dall'acqua fredda, così la carne cede tutto il sapore (per un buon bollito invece si mette la carne nell'acqua che bolle).",
+      "Aggiungi le carote e il sedano in pezzi grossi: tagliati piccoli si sfaldano e intorbidiscono il brodo. Quattro gambe di sedano bastano, se no il brodo sa solo di sedano.",
+      IND("Taglia la cipolla a metà con la buccia, infilza nella polpa i chiodi di garofano e falla tostare con il taglio verso il basso in una padella asciutta, senza niente, a livello 7, 4–5 minuti, finché è ben scura: dà colore e profumo al brodo. Poi mettila nella pentola.", "Taglia la cipolla a metà con la buccia, infilza nella polpa i chiodi di garofano e falla tostare con il taglio verso il basso in una padella asciutta, senza niente, a fuoco vivace, 4–5 minuti, finché è ben scura: dà colore e profumo al brodo. Poi mettila nella pentola."),
+      "Aggiungi le foglie di alloro (non più di due), il pomodoro, la mela intera lavata, che bilancia i sapori e dà la giusta acidità, e il sale grosso.",
+      IND("Porta piano a bollore a livello 8. Al primo bollore schiuma bene, poi scendi a livello 2–3 e lascia sobbollire almeno 4 ore, col coperchio appena socchiuso, schiumando ogni tanto: non deve bollire, solo borbottare.", "Porta piano a bollore. Al primo bollore schiuma bene, poi abbassa al minimo e lascia sobbollire almeno 4 ore, col coperchio appena socchiuso, schiumando ogni tanto: non deve bollire, solo borbottare."),
+      "Sgrassa il brodo con il mestolo, togliendo il grasso della pelle del cappone che è salito a galla: è buono, ma troppo. Filtralo con il colino a maglie fitte e assaggia di sale.",
+      "Servilo caldo in tazza con un po' di Parmigiano grattugiato e una macinata di pepe, oppure usalo per cuocere tortellini e passatelli."
+    ],
+    note: ["Il cappone bollito non si butta: si serve tiepido con le salse, o sfilacciato in insalata.", "Nel video il sale è detto «3 grammi» su 6 litri: è troppo poco, qui ce ne sono 30 (5 g per litro). Assaggia alla fine e aggiungi se serve.", "La casseruola di ghisa da 3,3 litri è troppo piccola per questa dose: serve una pentola da almeno 10 litri. Per una pentola da 5 litri fai metà dose con mezzo cappone.", "I valori nutrizionali contano il grasso e le proteine che passano nel brodo sgrassato, non la carne del cappone."]
+  },
+  {
+    id: "pappa-pomodoro", img: "pappapomodoro", aggiunta: "2026-12-19T13:30:00+01:00",
+    titolo: "Pappa al pomodoro",
+    sezione: "Primi", sottosezione: "Zuppe e minestre",
+    fonte: BATTISTI("https://www.instagram.com/p/DcRScjqqJPU/"),
+    porzioni: 4, unitaPorzioni: ["persona","persone"],
+    fasi: [
+      { nome: "Tagliare cipolla, pomodori e pane", min: 10 },
+      { nome: "Rosolare la cipolla", min: 5, max: 7 },
+      { nome: "Cottura lenta dei pomodori", min: 15, max: 20 },
+      { nome: "Pane e passata, a fuoco basso", min: 10 },
+      { nome: "Raffreddare nelle ciotole (facoltativo)", min: 60, max: 120, attesa: true }
+    ],
+    cottura: { tipo: "fornelli", gen: { dettaglio: "Fornelli, pentola larga dal fondo spesso", extra: "Pomodori 15–20 minuti, poi 10 minuti con il pane" }, dettaglio: "Piano a induzione, pentola larga dal fondo spesso", extra: "Pomodori 15–20 minuti a livello 4, poi 10 minuti con il pane a livello 3" },
+    piastra: {
+      zona: "Sinistra davanti (Ø 21 cm)",
+      passi: [
+        { fase: "Olio e cipolla", livello: "5", tempo: "5–7 min" },
+        { fase: "Pomodori, sale, pepe, peperoncino e brodo", livello: "4", tempo: "15–20 min" },
+        { fase: "Passata e pane", livello: "3", tempo: "10 min" },
+        { fase: "Basilico", livello: "spento", tempo: "" }
+      ],
+      attenzioni: ["Mescola spesso dopo il pane: col pane la pappa si attacca facilmente sul fondo."],
+      differenza: "Il fuoco medio del video sull'induzione è il livello 4–5; con il pane scendi a 3."
+    },
+    strumenti: ["Pentola larga dal fondo spesso", "Mestolo di legno", "Tagliere e coltello", "Ciotole per servire"],
+    energia: [{ app: "piastra", kwh: [0.35, 0.5], come: "circa 35 minuti a fuoco medio e basso" }],
+    gruppi: [
+      { nome: "Pappa", ingredienti: [
+        { nome: "Pomodori perini", nota: "più maturi possibile", qta: 1000, u: "g", k: ["Pomodori perini"] },
+        { nome: "Cipolla", nota: "tanta: mezza cipolla ogni 4 pomodori", qta: 250, u: "g", k: ["Cipolla"] },
+        { nome: "Olio extravergine d'oliva", nota: "abbondante", qta: 50, u: "g", k: ["Olio extravergine"] },
+        { nome: "Sale fino", qta: 6, u: "g" },
+        { nome: "Pepe nero", qta: null, u: "", k: ["Pepe nero"] },
+        { nome: "Peperoncino secco", qta: 1, u: "", k: ["Peperoncino"] },
+        { nome: "Brodo vegetale o acqua", qta: 200, u: "g", k: ["Brodo vegetale"] },
+        { nome: "Passata di pomodoro", qta: 200, u: "g", k: ["Passata di pomodoro"] },
+        { nome: "Pane toscano raffermo", nota: "senza sale, a pezzetti", qta: 250, u: "g", k: ["Pane"] },
+        { nome: "Basilico", qta: 12, u: "foglie", k: ["Basilico"] }
+      ]},
+      { nome: "Per servire", ingredienti: [
+        { nome: "Olio extravergine d'oliva a crudo", qta: 20, u: "g", k: ["Olio extravergine"] }
+      ]}
+    ],
+    procedimento: [
+      "Taglia la cipolla grossolanamente, i pomodori a pezzi e il pane raffermo a pezzetti.",
+      IND("Nella pentola scalda l'olio a livello 5 e fai appassire la cipolla 5–7 minuti, senza farla scurire.", "Nella pentola scalda l'olio a fuoco medio e fai appassire la cipolla 5–7 minuti, senza farla scurire."),
+      IND("Aggiungi i pomodori, subito un po' di sale, il pepe e il peperoncino, e un po' di brodo. Scendi a livello 4 e lascia cuocere 15–20 minuti, finché pomodoro e cipolla sono stracotti; se si asciuga aggiungi ancora brodo.", "Aggiungi i pomodori, subito un po' di sale, il pepe e il peperoncino, e un po' di brodo. Lascia cuocere a fuoco medio-basso 15–20 minuti, finché pomodoro e cipolla sono stracotti; se si asciuga aggiungi ancora brodo."),
+      IND("Unisci la passata e i pezzetti di pane, scendi a livello 3 e cuoci ancora 10 minuti, mescolando spesso e schiacciando il pane con il mestolo, finché diventa una pappa morbida.", "Unisci la passata e i pezzetti di pane e cuoci ancora 10 minuti a fuoco basso, mescolando spesso e schiacciando il pane con il mestolo, finché diventa una pappa morbida."),
+      "A fuoco spento aggiungi le foglie di basilico spezzettate e mescola.",
+      "È un piatto estivo che dà il meglio fredda: versala nelle ciotole e lasciala raffreddare, anche in frigo. Servila con un filo d'olio a crudo. Va bene anche tiepida."
+    ],
+    note: ["Nel video, oltre alla passata, i pomodori vengono fatti asciugare un po' in forno prima di passarli: se hai tempo, fai lo stesso con 300 g di perini tagliati a metà, 40 minuti a 160 °C, e passali al passaverdure al posto della passata."]
+  },
+  {
+    id: "pastina-speck-zafferano", img: "pastinaspeck", aggiunta: "2026-12-19T13:30:00+01:00",
+    titolo: "Pastina speck e zafferano",
+    sezione: "Primi", sottosezione: "Pasta",
+    fonte: BATTISTI("https://www.instagram.com/p/DgIjwUQKkVt/"),
+    porzioni: 2, unitaPorzioni: ["persona","persone"],
+    fasi: [
+      { nome: "Acqua a bollore", min: 10, parallelo: true },
+      { nome: "Tagliare lo speck", min: 5 },
+      { nome: "Speck in padella fino a croccante", min: 5, max: 6 },
+      { nome: "Panna e zafferano in padella, ridurre della metà", min: 6, max: 8 },
+      { nome: "Cottura della pasta a bollore", min: 8, max: 10 },
+      { nome: "Mantecare in padella", min: 2 }
+    ],
+    cottura: { tipo: "fornelli", gen: { dettaglio: "Fornelli, pentolino per la pasta e padella da 24 cm", extra: "Speck croccante, panna ridotta della metà, pasta mantecata" }, dettaglio: "Piano a induzione, pentolino per la pasta e padella da 24 cm", extra: "Speck a livello 6, panna a livello 4, pasta mantecata" },
+    piastra: {
+      zona: "Pentola dell'acqua sulla sinistra dietro (Ø 18 cm), padella sulla sinistra davanti (Ø 21 cm)",
+      passi: [
+        { fase: "Acqua a bollore", livello: "9", tempo: "8–10 min" },
+        { fase: "Speck con un goccio d'olio e il pepe", livello: "6", tempo: "5–6 min" },
+        { fase: "Panna e zafferano, ridurre della metà", livello: "4", tempo: "6–8 min" },
+        { fase: "Pasta (bollore vivace)", livello: "7", tempo: "secondo la confezione" },
+        { fase: "Mantecatura con il formaggio", livello: "3", tempo: "1–2 min" }
+      ],
+      attenzioni: [PAD(["Scalda prima la padella d'acciaio vuota a livello 6, poi l'olio e lo speck: si stacca da solo quando è croccante."], ["Lo speck brucia in fretta: livello 6 e mescola spesso."]), "La panna non deve bollire forte: a livello 4 riduce senza separarsi."],
+      differenza: { padella: true, acciaio: "Il «fuoco medio» per lo speck sull'induzione è il livello 6, per far ridurre la panna il 4.", antiaderente: "Il «fuoco medio» per lo speck sull'induzione è il livello 6, per far ridurre la panna il 4." }
+    },
+    strumenti: ["Pentolino per la pasta", PAD({ casa: "fede", si: "Padella Agnelli Aluinox a mantecare Ø 24 cm", no: "Padella in acciaio da 24 cm" }, "Padella antiaderente da 24 cm"), "Tagliere e coltello", "Grattugia", "Colino"],
+    energia: [{ app: "piastra", kwh: [0.45, 0.6], come: "acqua a bollore, speck, panna e pasta" }],
+    gruppi: [
+      { nome: "Pastina", ingredienti: [
+        { nome: "Risoni o altra pastina", qta: 160, u: "g", k: ["Pasta corta"] },
+        { nome: "Sale grosso per l'acqua", nota: "10 g ogni kg d'acqua", qta: 15, u: "g", base: true }
+      ]},
+      { nome: "Condimento", ingredienti: [
+        { nome: "Speck", nota: "in una fetta spessa", qta: 100, u: "g", k: ["Speck"] },
+        { nome: "Olio extravergine d'oliva", nota: "pochissimo", qta: 5, u: "g", k: ["Olio extravergine"] },
+        { nome: "Pepe nero", qta: 1, u: "g", k: ["Pepe nero"] },
+        { nome: "Panna fresca", qta: 150, u: "g", k: ["Panna fresca"] },
+        { nome: "Zafferano in pistilli", nota: "una bustina", qta: 0.15, u: "g", k: ["Zafferano"] },
+        { nome: "Parmigiano Reggiano grattugiato", nota: "metà nella salsa, metà alla fine", qta: 40, u: "g", k: ["Parmigiano"] }
+      ]}
+    ],
+    procedimento: [
+      IND("Metti a bollire l'acqua per la pasta a livello 9: la salerai quando bolle.", "Metti a bollire l'acqua per la pasta: la salerai quando bolle."),
+      "Taglia lo speck finemente, a cubetti piccoli o a striscioline.",
+      IND(PAD("Scalda la padella d'acciaio vuota a livello 6, poi aggiungi l'olio, lo speck e una macinata di pepe e fallo sfrigolare 5–6 minuti, mescolando, finché è croccante.", "Nella padella antiaderente scalda l'olio a livello 6, aggiungi lo speck e una macinata di pepe e fallo sfrigolare 5–6 minuti, mescolando, finché è croccante."),
+        PAD("Scalda la padella d'acciaio vuota a fuoco medio, poi aggiungi l'olio, lo speck e una macinata di pepe e fallo sfrigolare 5–6 minuti, mescolando, finché è croccante.", "Nella padella antiaderente scalda l'olio a fuoco medio, aggiungi lo speck e una macinata di pepe e fallo sfrigolare 5–6 minuti, mescolando, finché è croccante.")),
+      "Togli metà dello speck croccante e tienilo da parte su un piatto: servirà alla fine.",
+      IND("Nella padella con l'altra metà versa la panna e i pistilli di zafferano, scendi a livello 4 e fai ridurre della metà, finché diventa una cremina. Non salare: lo speck è già salato. Spegni e aggiungi metà del Parmigiano.", "Nella padella con l'altra metà versa la panna e i pistilli di zafferano e fai ridurre della metà a fuoco medio-basso, finché diventa una cremina. Non salare: lo speck è già salato. Spegni e aggiungi metà del Parmigiano."),
+      "Sala l'acqua e, quando bolle, butta la pastina. Scolala al dente, tenendo da parte un po' d'acqua di cottura.",
+      IND("Versa la pastina nella padella, riaccendi a livello 3 e mescola un minuto con un goccio d'acqua di cottura: deve essere cremosa.", "Versa la pastina nella padella, riaccendi a fuoco basso e mescola un minuto con un goccio d'acqua di cottura: deve essere cremosa."),
+      "Impiatta con una bella grattata di Parmigiano e lo speck croccante tenuto da parte."
+    ],
+    note: ["È la «pasta panna, speck e zafferano» degli anni Ottanta, rifatta con la pastina."]
+  },
+  {
+    id: "crepes", img: "crepes", aggiunta: "2026-12-19T13:30:00+01:00",
+    titolo: "Crêpes 1-2-3",
+    sezione: "Dolci", sottosezione: "Colazione",
+    fonte: { nome: "beardedscara su Instagram", url: "https://www.instagram.com/p/Ddi8xactiax/" },
+    porzioni: 4, unitaPorzioni: ["crêpe","crêpes"], condLabel: "Versione",
+    fasi: [
+      { nome: "Pastella", min: 5 },
+      { nome: "Scaldare la padella", min: 2, max: 3 },
+      { nome: "Cottura delle crêpes, una alla volta", min: 8, max: 10 }
+    ],
+    cottura: { tipo: "fornelli", gen: { dettaglio: "Fornelli, padella da 24 cm", extra: "Circa 1 minuto per lato, una alla volta" }, dettaglio: "Piano a induzione, padella da 24 cm", extra: "Livello 5, circa 1 minuto per lato" },
+    piastra: {
+      zona: "Sinistra davanti (Ø 21 cm), con la padella da 24 cm",
+      passi: [PAD([
+        { fase: "Padella d'acciaio vuota fino alle perline", livello: "7", tempo: "circa 2 min" },
+        { fase: "Abbassare e ungere", livello: "5", tempo: "30 secondi" },
+        { fase: "Crêpe, primo lato", livello: "5", tempo: "fino alle bolle" },
+        { fase: "Secondo lato", livello: "5", tempo: "8–10 secondi" }
+      ], [
+        { fase: "Padella antiaderente unta", livello: "5", tempo: "1 min" },
+        { fase: "Crêpe, primo lato", livello: "5", tempo: "fino alle bolle" },
+        { fase: "Secondo lato", livello: "5", tempo: "8–10 secondi" }
+      ])],
+      attenzioni: [PAD(["Nell'acciaio la prima crêpe di solito si attacca: è normale, la padella si sta assestando. Ungi con la carta prima di ogni crêpe."], ["Ungi appena con la carta: con troppo olio la pastella non si stende."])],
+      differenza: { padella: true, acciaio: "Il fuoco medio per le crêpes sull'induzione è il livello 5, con la padella d'acciaio già calda.", antiaderente: "Il fuoco medio per le crêpes sull'induzione è il livello 5." }
+    },
+    strumenti: [PAD({ casa: "fede", si: "Padella Agnelli Aluinox lucida Ø 24 cm", no: "Padella in acciaio da 24 cm" }, "Padella antiaderente da 24 cm"), "Ciotola e frusta", "Mestolo", "Spatola sottile", "Carta da cucina per ungere"],
+    energia: [{ app: "piastra", kwh: [0.15, 0.2], come: "circa 10 minuti di padella a livello 5" }],
+    gruppi: [
+      { nome: "Farina", cond: "farina", ingredienti: [] },
+      { nome: "Pastella", cond: true, ingredienti: [] },
+      { nome: "Per la padella", ingredienti: [
+        { nome: "Olio di semi", nota: "un velo, con la carta", qta: null, u: "", k: ["Olio di semi"] }
+      ]}
+    ],
+    procedimento: [
+      "In una ciotola mescola bene con la frusta la farina, le uova (o gli albumi) e un cucchiaio di latte, finché è una crema densa senza grumi.",
+      "Aggiungi l'olio, il sale (o il dolcificante) e il resto del latte, poco alla volta, e mescola ancora: la pastella resta liquida, ed è giusto così.",
+      IND(PAD("Scalda la padella d'acciaio vuota a livello 7 fino alle perline, poi scendi a livello 5 e ungila appena con la carta da cucina e un goccio d'olio.", "Scalda la padella antiaderente a livello 5 e ungila appena con la carta da cucina e un goccio d'olio."),
+        PAD("Scalda la padella d'acciaio vuota a fuoco medio-alto fino alle perline, poi abbassa a fuoco medio e ungila appena con la carta da cucina e un goccio d'olio.", "Scalda la padella antiaderente a fuoco medio e ungila appena con la carta da cucina e un goccio d'olio.")),
+      "Versa un quarto della pastella e ruota subito la padella perché copra tutto il fondo in uno strato sottile.",
+      "Quando in superficie si formano le bolle e il bordo si stacca, girala con la spatola e cuocila ancora 8–10 secondi.",
+      "Mettila su un piatto e continua con le altre, ungendo appena la padella ogni volta. Sono pronte da farcire, dolci o salate."
+    ],
+    altreScelte: [{ key: "farina", label: "Farina", items: [
+      { id: "00", nome: "Farina 00", nascondi: true, ingredienti: [{ nome: "Farina 00", nota: "va bene qualsiasi farina", qta: 45, u: "g", k: ["Farina 00"] }] },
+      { id: "saraceno", nome: "00 e grano saraceno", ingredienti: [
+        { nome: "Farina 00", qta: 25, u: "g", k: ["Farina 00"] },
+        { nome: "Farina di grano saraceno", qta: 20, u: "g", k: ["Farina di grano saraceno"] }
+      ], note: ["Con il grano saraceno le crêpes vengono più scure e rustiche, con un sapore di nocciola: perfette per i ripieni salati. Riposa la pastella 10 minuti, il saraceno beve un po' di latte."] }
+    ] }],
+    condimenti: [
+      { id: "classica", nome: "Classica", nascondi: true, ingredienti: [
+        { nome: "Uova", qta: 2, u: "", k: ["Uova"] },
+        { nome: "Latte parzialmente scremato", qta: 200, u: "g", k: ["Latte parzialmente scremato"] },
+        { nome: "Olio di semi", nota: "un cucchiaio", qta: 10, u: "g", k: ["Olio di semi"] },
+        { nome: "Sale fino", nota: "un pizzico", qta: 1, u: "g" }
+      ] },
+      { id: "light", nome: "Super-light", titolo: "Crêpes 1-2-3 super-light", ingredienti: [
+        { nome: "Albumi", qta: 3, u: "", k: ["Uova"] },
+        { nome: "Bevanda di mandorla senza zucchero", qta: 200, u: "g", k: ["Bevanda di mandorla"] },
+        { nome: "Olio di cocco", qta: 10, u: "g", k: ["Olio di cocco"] },
+        { nome: "Dolcificante", nota: "facoltativo, al posto del sale per le crêpes dolci", qta: null, u: "" }
+      ],
+        prima: [{ casa: "fede", si: "Se hai il latte di mandorla fatto con la My Veggie Drink, va benissimo; anche quello di soia senza zucchero.", no: "Va bene anche il latte di soia senza zucchero." }],
+        note: ["Gli albumi della ricetta originale sono 110 g: 3 albumi. Le crêpes vengono più sottili e un po' più fragili: girale con delicatezza."] }
+    ]
+  },
+  {
     id: "minestrone-di-verdure", img: "minestrone",
     titolo: "Minestrone di verdure",
     sezione: "Primi", sottosezione: "Zuppe e minestre",
@@ -2953,7 +3725,8 @@ const RICETTE = [
       "In una ciotola mescola la farina (o le farine), lo zucchero, il lievito, il bicarbonato e il sale."
     ],
     note: [
-      "Non mescolare troppo: i grumi e le strisce di farina rimaste fanno venire i pancake alti e soffici. Per questo basta la frusta a mano.",
+      "Non mescolare troppo: i grumi e le strisce di farina rimaste fanno venire i pancake alti e soffici. Per questo basta la frusta a mano. Smetti appena non vedi più farina asciutta: se sollevi l'impasto col cucchiaio dal bordo della ciotola devi vedere tante bollicine.",
+      "Rispetta le dosi di liquidi e farina: se aggiungi latte per rendere l'impasto più fluido, i pancake si allargano in padella e vengono piatti. L'impasto giusto è denso e scende dal mestolo lentamente.",
       "Il latte vegetale migliore al posto del latte è quello di soia senza zucchero: ha quasi le stesse proteine del latte, con il limone si addensa come il latticello e i pancake si dorano bene. Va bene anche quello fatto in casa. In alternativa l'avena senza zucchero, ma non si addensa e i pancake vengono più bassi e scuriscono prima; mandorla e riso sono troppo leggeri."
     ],
     condimenti: [
@@ -3461,6 +4234,16 @@ const RICETTE = [
    ILLUSTRAZIONI (disegnate, una per piatto)
    ===================================================================== */
 const ART = {
+  pizzatonda: `<svg viewBox="0 0 160 120" aria-hidden="true"><ellipse cx="80" cy="108" rx="64" ry="7" fill="#000" opacity=".08"/><circle cx="80" cy="60" r="50" fill="#c99560"/><circle cx="80" cy="60" r="46" fill="#e2a55a"/><circle cx="80" cy="60" r="38" fill="#c4402a"/><g fill="#7a2a1c" opacity=".55"><circle cx="58" cy="44" r="2"/><circle cx="104" cy="70" r="2.4"/><circle cx="96" cy="40" r="1.8"/></g><g fill="#fbf6ea"><ellipse cx="66" cy="50" rx="9" ry="6"/><ellipse cx="96" cy="54" rx="8" ry="6"/><ellipse cx="74" cy="78" rx="9" ry="6"/><ellipse cx="100" cy="80" rx="6" ry="4.5"/><ellipse cx="56" cy="70" rx="6" ry="4.5"/></g><g fill="#3d7a3a"><ellipse cx="80" cy="60" rx="6" ry="3.2" transform="rotate(-25 80 60)"/><ellipse cx="62" cy="62" rx="5" ry="2.8" transform="rotate(30 62 62)"/><ellipse cx="92" cy="68" rx="5" ry="2.8" transform="rotate(-40 92 68)"/></g><g fill="#7c4a22" opacity=".5"><circle cx="40" cy="48" r="1.6"/><circle cx="122" cy="62" r="1.8"/><circle cx="70" cy="18" r="1.4"/><circle cx="108" cy="98" r="1.6"/></g></svg>`,
+  ribs: `<svg viewBox="0 0 160 120" aria-hidden="true"><ellipse cx="80" cy="106" rx="66" ry="6" fill="#000" opacity=".08"/><rect x="10" y="34" width="140" height="66" rx="8" fill="#5a3b2a"/><rect x="14" y="38" width="132" height="58" rx="6" fill="#efe7da"/><path d="M24 52 Q80 40 136 52 L134 86 Q80 96 26 86 Z" fill="#7a2d18"/><path d="M28 56 Q80 46 132 56 L130 82 Q80 90 30 82 Z" fill="#9b3a1f"/><g fill="#c45a2a" opacity=".7"><ellipse cx="52" cy="66" rx="10" ry="3"/><ellipse cx="88" cy="62" rx="12" ry="3"/><ellipse cx="116" cy="70" rx="9" ry="2.6"/></g><g stroke="#f4ead8" stroke-width="4" stroke-linecap="round"><path d="M40 50v-8M58 48v-8M76 46v-8M94 46v-8M112 48v-8M128 50v-8"/></g><g stroke="#5e1f10" stroke-width="1.4" opacity=".6"><path d="M49 52v34M67 49v38M85 48v40M103 49v38M121 52v34"/></g></svg>`,
+  cavolonero: `<svg viewBox="0 0 160 120" aria-hidden="true"><ellipse cx="80" cy="108" rx="60" ry="6" fill="#000" opacity=".08"/><path d="M18 56h124c0 28-26 48-62 48S18 84 18 56z" fill="#f3f1ec" stroke="#d7d2c8" stroke-width="2"/><ellipse cx="80" cy="56" rx="62" ry="17" fill="#e4dfd4"/><ellipse cx="80" cy="57" rx="54" ry="13" fill="#3f7a3c"/><g fill="none" stroke="#6fae4f" stroke-width="3" stroke-linecap="round"><path d="M34 58c12-8 30 8 46-2s32 6 44-2"/><path d="M38 52c14-6 26 6 40-1s28 4 40-1"/><path d="M42 63c10 4 26-6 40 0s24-2 34 1"/></g><g fill="#24502a"><ellipse cx="56" cy="50" rx="9" ry="3.6" transform="rotate(-20 56 50)"/><ellipse cx="104" cy="60" rx="9" ry="3.6" transform="rotate(25 104 60)"/></g><g fill="#e2b95c"><circle cx="48" cy="60" r="1.8"/><circle cx="70" cy="64" r="1.6"/><circle cx="90" cy="52" r="1.8"/><circle cx="112" cy="54" r="1.5"/><circle cx="62" cy="54" r="1.4"/><circle cx="98" cy="66" r="1.6"/><circle cx="80" cy="58" r="1.5"/></g></svg>`,
+  mattonella: `<svg viewBox="0 0 160 120" aria-hidden="true"><ellipse cx="80" cy="106" rx="62" ry="6" fill="#000" opacity=".08"/><rect x="22" y="40" width="116" height="60" rx="5" fill="#3c4147"/><rect x="26" y="44" width="108" height="52" rx="3" fill="#e9b867"/><path d="M26 44h108v14H26z" fill="#d79a46"/><g fill="#fff6e0" opacity=".9"><ellipse cx="40" cy="50" rx="1.6" ry="1"/><ellipse cx="62" cy="48" rx="1.6" ry="1"/><ellipse cx="88" cy="52" rx="1.6" ry="1"/><ellipse cx="112" cy="48" rx="1.6" ry="1"/><ellipse cx="124" cy="53" rx="1.6" ry="1"/><ellipse cx="50" cy="54" rx="1.6" ry="1"/><ellipse cx="100" cy="55" rx="1.6" ry="1"/></g><path d="M80 44v52M26 70h108" stroke="#b07a35" stroke-width="1.4"/><path d="M28 64h50v8H28zM82 64h50v8H82z" fill="#f0d9a8"/><path d="M30 66h46M84 66h46" stroke="#e98f9a" stroke-width="2.4"/><g fill="#c7402b"><circle cx="40" cy="69" r="2"/><circle cx="62" cy="69" r="2"/><circle cx="96" cy="69" r="2"/><circle cx="118" cy="69" r="2"/></g></svg>`,
+  panettonegastro: `<svg viewBox="0 0 160 120" aria-hidden="true"><ellipse cx="80" cy="108" rx="52" ry="6" fill="#000" opacity=".08"/><path d="M44 56h72v44c0 4-3 6-6 6H50c-3 0-6-2-6-6z" fill="#b8865a"/><g stroke="#9a6c43" stroke-width="1.5"><path d="M52 58v46M62 58v46M72 58v46M82 58v46M92 58v46M102 58v46M110 58v46"/></g><path d="M40 58c0-24 18-38 40-38s40 14 40 38z" fill="#8a4a1e"/><path d="M46 56c2-18 16-30 34-30s32 12 34 30z" fill="#a65a24"/><path d="M58 36l12 8M80 28v12M102 36l-12 8" stroke="#6e3714" stroke-width="2" stroke-linecap="round"/><g fill="#f3d9a4"><rect x="118" y="70" width="30" height="7" rx="2"/><rect x="118" y="80" width="30" height="7" rx="2"/></g><rect x="118" y="77" width="30" height="3" fill="#e98f9a"/><rect x="118" y="87" width="30" height="3" fill="#7bb36a"/></svg>`,
+  frittatapatate: `<svg viewBox="0 0 160 120" aria-hidden="true"><ellipse cx="80" cy="106" rx="64" ry="6" fill="#000" opacity=".08"/><rect x="128" y="56" width="30" height="8" rx="4" fill="#2b2f33"/><ellipse cx="74" cy="62" rx="58" ry="36" fill="#2b2f33"/><ellipse cx="74" cy="60" rx="52" ry="31" fill="#c98a3a"/><ellipse cx="74" cy="58" rx="48" ry="27" fill="#e0a84e"/><g fill="#f0c46e" stroke="#c98a3a" stroke-width="1"><ellipse cx="50" cy="52" rx="10" ry="6"/><ellipse cx="68" cy="46" rx="10" ry="6"/><ellipse cx="88" cy="50" rx="10" ry="6"/><ellipse cx="100" cy="64" rx="10" ry="6"/><ellipse cx="60" cy="68" rx="10" ry="6"/><ellipse cx="80" cy="70" rx="10" ry="6"/><ellipse cx="42" cy="64" rx="8" ry="5"/></g><g fill="#a8401f"><rect x="54" y="57" width="5" height="4" rx="1"/><rect x="84" y="59" width="5" height="4" rx="1"/><rect x="70" y="56" width="5" height="4" rx="1"/></g><g fill="#fbf3dc"><rect x="62" y="60" width="5" height="4" rx="1"/><rect x="92" y="56" width="5" height="4" rx="1"/></g></svg>`,
+  brodo: `<svg viewBox="0 0 160 120" aria-hidden="true"><ellipse cx="80" cy="108" rx="62" ry="6" fill="#000" opacity=".08"/><rect x="6" y="56" width="18" height="8" rx="4" fill="#5d6670"/><rect x="136" y="56" width="18" height="8" rx="4" fill="#5d6670"/><path d="M22 50h116v44c0 8-6 12-14 12H36c-8 0-14-4-14-12z" fill="#8f9aa5"/><ellipse cx="80" cy="50" rx="58" ry="11" fill="#6f7a85"/><ellipse cx="80" cy="51" rx="52" ry="8" fill="#e8b44a"/><g fill="#f7d98a" opacity=".9"><circle cx="50" cy="51" r="2.4"/><circle cx="66" cy="49" r="1.6"/><circle cx="96" cy="52" r="2"/><circle cx="110" cy="50" r="1.5"/><circle cx="82" cy="53" r="1.3"/></g><ellipse cx="62" cy="50" rx="7" ry="3" fill="#e07a2f"/><ellipse cx="100" cy="49" rx="6" ry="2.6" fill="#7bb36a"/><g stroke="#cfd6dc" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".8"><path d="M58 34c-4-6 4-10 0-16"/><path d="M80 32c-4-6 4-10 0-16"/><path d="M102 34c-4-6 4-10 0-16"/></g></svg>`,
+  pappapomodoro: `<svg viewBox="0 0 160 120" aria-hidden="true"><ellipse cx="80" cy="108" rx="60" ry="6" fill="#000" opacity=".08"/><path d="M18 56h124c0 28-26 48-62 48S18 84 18 56z" fill="#f6efe2" stroke="#d9cdb8" stroke-width="2"/><path d="M28 74c12 18 92 18 104 0" fill="none" stroke="#2f6b4f" stroke-width="3"/><ellipse cx="80" cy="56" rx="62" ry="17" fill="#ebe2d2"/><ellipse cx="80" cy="57" rx="55" ry="14" fill="#c8452e"/><g fill="#a8331f" opacity=".7"><ellipse cx="50" cy="56" rx="8" ry="4"/><ellipse cx="78" cy="62" rx="9" ry="4"/><ellipse cx="104" cy="54" rx="8" ry="3.6"/><ellipse cx="66" cy="50" rx="6" ry="3"/></g><g fill="#e3a05f" opacity=".8"><ellipse cx="60" cy="60" rx="5" ry="3"/><ellipse cx="94" cy="62" rx="5" ry="3"/><ellipse cx="86" cy="50" rx="4" ry="2.4"/></g><g fill="#3d7a3a"><ellipse cx="80" cy="52" rx="8" ry="4" transform="rotate(-20 80 52)"/><ellipse cx="92" cy="54" rx="6" ry="3.2" transform="rotate(30 92 54)"/></g><path d="M44 58c10 4 24 2 36 4" stroke="#e7c34a" stroke-width="2" fill="none" opacity=".8"/></svg>`,
+  pastinaspeck: `<svg viewBox="0 0 160 120" aria-hidden="true"><ellipse cx="80" cy="108" rx="60" ry="6" fill="#000" opacity=".08"/><path d="M18 56h124c0 28-26 48-62 48S18 84 18 56z" fill="#f3f1ec" stroke="#d7d2c8" stroke-width="2"/><ellipse cx="80" cy="56" rx="62" ry="17" fill="#e4dfd4"/><ellipse cx="80" cy="57" rx="55" ry="14" fill="#f1c44a"/><g fill="#f8dc7e"><ellipse cx="44" cy="56" rx="3" ry="1.5"/><ellipse cx="56" cy="60" rx="3" ry="1.5" transform="rotate(30 56 60)"/><ellipse cx="70" cy="52" rx="3" ry="1.5"/><ellipse cx="84" cy="62" rx="3" ry="1.5" transform="rotate(-20 84 62)"/><ellipse cx="98" cy="54" rx="3" ry="1.5" transform="rotate(40 98 54)"/><ellipse cx="112" cy="60" rx="3" ry="1.5"/><ellipse cx="62" cy="64" rx="3" ry="1.5"/><ellipse cx="92" cy="66" rx="3" ry="1.5"/><ellipse cx="78" cy="56" rx="3" ry="1.5" transform="rotate(10 78 56)"/></g><g fill="#a83a2a"><rect x="66" y="48" width="6" height="4" rx="1"/><rect x="80" y="50" width="7" height="4" rx="1"/><rect x="92" y="46" width="6" height="4" rx="1"/><rect x="74" y="54" width="6" height="3.6" rx="1"/></g><g stroke="#c24a1a" stroke-width="1.4" stroke-linecap="round"><path d="M50 52l4 2M104 62l4-1M60 58l3 2"/></g></svg>`,
+  crepes: `<svg viewBox="0 0 160 120" aria-hidden="true"><ellipse cx="80" cy="106" rx="62" ry="6" fill="#000" opacity=".08"/><ellipse cx="80" cy="76" rx="64" ry="24" fill="#f3f1ec" stroke="#d7d2c8" stroke-width="2"/><path d="M30 76c14-30 72-40 104-6-22 16-74 22-104 6z" fill="#e9b56a"/><path d="M34 74c14-24 66-32 94-6" fill="none" stroke="#c98a3a" stroke-width="1.6" opacity=".7"/><path d="M38 62c18-14 56-20 84-4-10 8-36 14-58 12-12-1-20-4-26-8z" fill="#f2c97e"/><g fill="#d08a3e" opacity=".55"><circle cx="58" cy="60" r="2"/><circle cx="76" cy="56" r="2.4"/><circle cx="96" cy="60" r="1.8"/><circle cx="66" cy="70" r="1.6"/><circle cx="104" cy="70" r="2"/></g><path d="M54 48c-8 6 4 10-2 16" stroke="#f6ece0" stroke-width="2" fill="none" opacity=".6"/></svg>`,
   pizza: `<svg viewBox="0 0 160 120" aria-hidden="true"><ellipse cx="80" cy="108" rx="66" ry="6" fill="#000" opacity=".08"/><rect x="16" y="20" width="128" height="84" rx="7" fill="#3c4147"/><rect x="21" y="25" width="118" height="74" rx="5" fill="#e6b26a"/><rect x="27" y="31" width="106" height="62" rx="4" fill="#c7402b"/><g fill="#a3301e" opacity=".55"><circle cx="45" cy="45" r="5"/><circle cx="98" cy="40" r="4"/><circle cx="72" cy="78" r="6"/><circle cx="118" cy="74" r="4"/></g><g fill="#f4d47a" opacity=".5"><ellipse cx="60" cy="52" rx="6" ry="2.5"/><ellipse cx="108" cy="58" rx="5" ry="2"/><ellipse cx="42" cy="80" rx="5" ry="2"/></g><g fill="#3d7a3a"><ellipse cx="56" cy="64" rx="7" ry="3.6" transform="rotate(-30 56 64)"/><ellipse cx="95" cy="72" rx="7" ry="3.6" transform="rotate(25 95 72)"/><ellipse cx="86" cy="46" rx="6" ry="3.2" transform="rotate(-10 86 46)"/><ellipse cx="116" cy="46" rx="6" ry="3.2" transform="rotate(40 116 46)"/></g><g fill="#5c6b2c"><circle cx="36" cy="60" r="1.3"/><circle cx="66" cy="40" r="1.3"/><circle cx="80" cy="62" r="1.3"/><circle cx="104" cy="84" r="1.3"/><circle cx="124" cy="62" r="1.3"/><circle cx="50" cy="86" r="1.3"/></g></svg>`,
   pala: `<svg viewBox="0 0 160 120" aria-hidden="true"><ellipse cx="80" cy="108" rx="70" ry="6" fill="#000" opacity=".08"/><rect x="120" y="56" width="38" height="9" rx="4.5" fill="#a8743f"/><rect x="6" y="34" width="120" height="58" rx="10" fill="#c99560"/><rect x="6" y="34" width="120" height="58" rx="10" fill="none" stroke="#a8743f" stroke-width="2"/><path d="M14 63 Q14 44 34 43 L100 41 Q120 41 120 62 Q120 84 100 84 L34 83 Q14 82 14 63 Z" fill="#e7b25e"/><path d="M18 66 Q20 76 34 78 L100 79 Q116 79 117 68" fill="none" stroke="#e98f9a" stroke-width="4" stroke-linecap="round"/><path d="M18 64 Q18 48 34 47 L100 45 Q116 45 116 62 Q116 76 100 76 L34 75 Q18 74 18 64 Z" fill="#f0c46e"/><g fill="#d4923a" opacity=".75"><ellipse cx="36" cy="56" rx="5" ry="3"/><ellipse cx="58" cy="64" rx="6" ry="3.5"/><ellipse cx="82" cy="54" rx="5" ry="3"/><ellipse cx="100" cy="66" rx="5.5" ry="3"/><ellipse cx="46" cy="70" rx="4" ry="2.5"/><ellipse cx="74" cy="70" rx="4" ry="2.4"/></g><g fill="#fbe7b0" opacity=".8"><circle cx="30" cy="52" r="1.6"/><circle cx="66" cy="52" r="1.4"/><circle cx="92" cy="58" r="1.5"/><circle cx="54" cy="58" r="1.2"/><circle cx="108" cy="54" r="1.3"/></g><g fill="#fffaf0"><circle cx="64" cy="80" r="3"/><circle cx="90" cy="80.5" r="2.6"/></g></svg>`,
   margherita: `<svg viewBox="0 0 160 120" aria-hidden="true"><ellipse cx="80" cy="108" rx="66" ry="6" fill="#000" opacity=".08"/><rect x="16" y="20" width="128" height="84" rx="7" fill="#2f3a4a"/><rect x="21" y="25" width="118" height="74" rx="5" fill="#d99a4e"/><rect x="25" y="29" width="110" height="66" rx="4" fill="#c4402a"/><g fill="#fbf6ea"><rect x="34" y="38" width="22" height="7" rx="3.5" transform="rotate(-12 45 41)"/><rect x="66" y="50" width="24" height="7" rx="3.5" transform="rotate(8 78 53)"/><rect x="100" y="36" width="20" height="7" rx="3.5" transform="rotate(-5 110 39)"/><rect x="40" y="70" width="24" height="7" rx="3.5" transform="rotate(10 52 73)"/><rect x="92" y="72" width="26" height="7" rx="3.5" transform="rotate(-10 105 75)"/></g><g fill="#e5a33f" opacity=".55"><circle cx="58" cy="40" r="3"/><circle cx="86" cy="80" r="3"/><circle cx="118" cy="56" r="3"/></g><g fill="#3d7a3a"><ellipse cx="62" cy="58" rx="6.5" ry="3.4" transform="rotate(-30 62 58)"/><ellipse cx="96" cy="58" rx="6.5" ry="3.4" transform="rotate(25 96 58)"/><ellipse cx="80" cy="36" rx="6" ry="3.2" transform="rotate(-10 80 36)"/></g></svg>`,
@@ -3556,6 +4339,16 @@ function versioneSotto(r, sc, tutti){ const t = sceltaNome(r, sc, tutti); return
 function sceltaNome(r, sc, tutti){ return sceltaItems(r, sc).filter((it, k) => !tutti || !DIMS(r)[k].solo).map((it, k) => k ? it.nome.toLowerCase() : it.nome).join(", "); }
 /* Come conservare ogni ricetta (a temperatura ambiente, in frigo, in freezer). Chiave "id" o "id|scelta" per una versione. */
 const CONSERVA = {
+  "pizza-tonda": { a: "In giornata, coperta con un canovaccio.", f: "2–3 giorni in un contenitore chiuso.", z: "Fino a 1 mese, a spicchi avvolti uno per uno. I panetti crudi, dopo il frigo, fino a 1 mese: scongelali in frigo la notte prima e poi 2–3 ore fuori.", r: { casa: "fede", si: "Dal frigo: Ninja in Bake a 190 °C con la teglia preriscaldata, 4–6 minuti, oppure forno statico a 220 °C sulla pietra o su una teglia calda, 5–7 minuti. Dal freezer: forno caldo a 220 °C, 8–10 minuti, senza scongelarla.", no: "Dal frigo: forno statico a 220 °C su una teglia già calda, 5–7 minuti. Dal freezer: forno caldo a 220 °C, 8–10 minuti, senza scongelarla." } },
+  "ribs-forno": { a: "No: appena tiepide vanno in frigo, entro 2 ore.", f: "3 giorni, avvolte nella carta forno in un contenitore chiuso.", z: "Fino a 3 mesi, cotte, senza la salsa finale o con poca salsa.", r: { casa: "fede", si: "Dal frigo: Ninja in Bake a 160 °C, 10–12 minuti, spennellate con un po' di salsa, oppure forno a 160 °C, coperte con carta forno, 15–20 minuti. Dal freezer: scongelale in frigo la notte prima.", no: "Dal frigo: forno a 160 °C, coperte con carta forno e spennellate con un po' di salsa, 15–20 minuti. Dal freezer: scongelale in frigo la notte prima." } },
+  "spaghettoni-cavolo-nero": { a: "No: va mangiata subito.", f: "Avanzata, 1 giorno in un contenitore chiuso; le briciole a parte, in un barattolo.", z: "La sola crema di cavolo nero, fino a 2 mesi in un vasetto.", r: "In padella con un goccio d'acqua e un filo d'olio, 2–3 minuti a fuoco medio; le briciole solo alla fine. La crema dal freezer: scongelala in frigo e scaldala appena, se cuoce troppo perde il verde." },
+  "mattonella-furba": { a: "In giornata, coperta.", f: "2–3 giorni in un contenitore chiuso.", z: "Fino a 1 mese, a quadrotti avvolti uno per uno.", r: { casa: "fede", si: "Ninja in Bake a 170 °C, 5–6 minuti (dal freezer 10–12, senza scongelarla), oppure forno a 180 °C per 8–10 minuti.", no: "Forno a 180 °C, 8–10 minuti; dal freezer 15 minuti, senza scongelarla." } },
+  "panettone-gastronomico": { a: "Non farcito, 2–3 giorni chiuso in un sacchetto per alimenti.", f: "Farcito, 1–2 giorni, avvolto nella pellicola: dipende dal ripieno (salmone e maionese al massimo 1 giorno).", z: "Non farcito, fino a 2 mesi, intero o già tagliato a fette orizzontali, avvolto nella pellicola.", r: "Dal freezer scongelalo a temperatura ambiente, avvolto, per 3–4 ore; farciscilo solo dopo. Non scaldarlo." },
+  "frittata-patate-senza-uova": { a: "No: appena tiepida va in frigo.", f: "2 giorni in un contenitore chiuso.", z: "Fino a 1 mese, a spicchi avvolti uno per uno.", r: { casa: "fede", si: "In padella a fuoco medio-basso con il coperchio, 4–5 minuti per lato, oppure nel Ninja in Air Roast a 180 °C per 8–10 minuti. Dal freezer: scongelala in frigo la notte prima.", no: "In padella a fuoco medio-basso con il coperchio, 4–5 minuti per lato, oppure in forno a 180 °C per 10–12 minuti. Dal freezer: scongelala in frigo la notte prima." } },
+  "brodo-cappone": { a: "No: va raffreddato in fretta (la pentola nell'acqua fredda del lavello) e messo in frigo.", f: "3 giorni, in bottiglie o barattoli chiusi; il grasso che si rapprende sopra si toglie facilmente col cucchiaio.", z: "Fino a 3 mesi, in vasetti o sacchetti da 500 g, lasciando spazio perché si gonfia.", r: "Dal frigo: a bollore in un pentolino, poi abbassa. Dal freezer: scongelalo in frigo, oppure direttamente in pentola a fuoco basso, poi portalo a bollore." },
+  "pappa-pomodoro": { a: "No: appena intiepidita va in frigo.", f: "2–3 giorni in un contenitore chiuso: il giorno dopo è anche più buona.", z: "Fino a 2 mesi, in vasetti.", r: "Fredda di frigo, con un filo d'olio a crudo; se la preferisci tiepida, in un pentolino a fuoco basso con un goccio d'acqua. Dal freezer: scongelala in frigo la notte prima." },
+  "pastina-speck-zafferano": { a: "No: si mangia subito.", f: "Meglio di no: la pastina assorbe la panna e diventa compatta. Al massimo 1 giorno.", z: "No.", r: "In padella a fuoco basso con un goccio di latte o di acqua, mescolando, 2–3 minuti." },
+  "crepes": { a: "Vuote, poche ore coperte con un canovaccio.", f: "Vuote, 2–3 giorni, impilate e avvolte nella pellicola.", z: "Vuote, fino a 2 mesi, separate da fogli di carta forno.", r: "In padella calda, 20–30 secondi per lato, oppure farcite e scaldate col ripieno. Dal freezer: scongelale a temperatura ambiente 20 minuti." },
   "pizza-pala": { a: "In giornata, coperta con un canovaccio.", f: "2–3 giorni in un contenitore chiuso.", z: "Fino a 1 mese, a pezzi avvolti uno per uno; si scalda in forno caldo senza scongelarla.", r: { casa: "fede", si: "Dal frigo: Ninja in Bake a 190 °C con la teglia preriscaldata, 4–6 minuti (a pezzi), oppure forno statico a 220 °C sulla pietra o su una teglia calda, 5–7 minuti. Dal freezer: forno caldo a 220 °C, 8–10 minuti, senza scongelarla.", no: "Dal frigo: forno statico a 220 °C su una teglia già calda, 5–7 minuti. Dal freezer: forno caldo a 220 °C, 8–10 minuti, senza scongelarla." } },
   "pizza-pala|mortadella": { a: "Mangiala subito: con mortadella e burrata non lasciarla fuori più di un paio d'ore.", f: "1–2 giorni in un contenitore chiuso; la burrata però si ammorbidisce e bagna la pizza: se sai che avanza, conserva la base senza farcitura.", z: "Solo la base cotta, senza farcitura: fino a 1 mese, avvolta nella pellicola.", r: { casa: "fede", si: "Scalda la base nel Ninja in Bake a 190 °C con la teglia preriscaldata per 4–6 minuti (tagliala a pezzi se non entra), oppure in forno statico a 220 °C per 5 minuti; poi farciscila con mortadella e burrata fredde.", no: "Scalda la base in forno statico a 220 °C per 5 minuti (dal freezer 8–10, senza scongelarla), poi farciscila con mortadella e burrata fredde." } },
   "pizza-teglia-malati-di-pizza": { a: "In giornata, coperta con un canovaccio.", f: "2–3 giorni in un contenitore chiuso; scaldala in forno a 200 °C per 5–8 minuti.", z: "Fino a 1 mese, a tranci avvolti uno per uno; si scalda in forno caldo senza scongelarla.", r: { casa: "fede", si: "Dal frigo: Ninja in Bake a 190 °C con la teglia preriscaldata, 5–9 minuti, poi se vuoi 1–2 minuti di Air Broil; oppure forno statico a 220 °C sulla teglia calda, 5–8 minuti. Dal freezer: direttamente nel forno caldo a 220 °C, 10–12 minuti, senza scongelarla.", no: "Dal frigo: forno statico a 220 °C su una teglia già calda, 5–8 minuti, oppure in padella col coperchio a fuoco medio-basso. Dal freezer: direttamente nel forno caldo a 220 °C, 10–12 minuti, senza scongelarla." } },
@@ -3612,6 +4405,12 @@ function palaCottura(sc){
   if (sc.forno === "legna") return { tipo: "legna", dettaglio: "Forno a legna, platea a circa 300–320 °C", extra: N[4] };
   const f = fn => [{ fase: N[0], funzione: fn, temp: "250 °C", ripiano: "1 (il più basso)", tempo: N[2] }, { fase: N[1], funzione: fn, temp: "250 °C", ripiano: fn === "Pizza" ? "4" : "3", tempo: N[3] }].filter(x => x.fase);
   return { tipo: "forno", gen: { dettaglio: "Forno statico al massimo (250 °C), su pietra o teglia rovesciata", extra: "Ripiano basso " + N[2] + (N[3] ? ", poi " + N[3] + " su una griglia in alto" : "") }, dettaglio: "Funzione Pizza 250 °C, su pietra o teglia rovesciata", preriscaldo: "Preriscaldamento rapido (9 scatti) a 250 °C con la pietra già sul ripiano 1, poi funzione Pizza (7 scatti); dopo il segnale aspetta altri 20 minuti", ma: { dettaglio: "Statico 250 °C, su pietra o teglia rovesciata", preriscaldo: "Statico a 250 °C con la pietra già sul ripiano 1; quando si spegne la spia del termostato aspetta altri 20 minuti", forno: f("Statico") }, forno: f("Pizza") };
+}
+function tondaCottura(sc){
+  const nap = sc.tipo === "napoletana", due = (sc.c || "margherita") !== "rossa";
+  if (sc.forno === "legna") return { tipo: "legna", dettaglio: nap ? "Forno a legna, platea a 430–450 °C" : "Forno a legna, platea a 300–350 °C", extra: nap ? "60–90 secondi a pizza, girandola" : "3–5 minuti a pizza, girandola a metà" };
+  const f = fn => due ? [{ fase: "Base condita", funzione: fn, temp: "250 °C", ripiano: "1 (il più basso)", tempo: "4–5 min" }, { fase: "Con il formaggio", funzione: fn, temp: "250 °C", ripiano: "1 (il più basso)", tempo: "3–4 min" }] : [{ fase: "Cottura", funzione: fn, temp: "250 °C", ripiano: "1 (il più basso)", tempo: "7–9 min" }];
+  return { tipo: "forno", gen: { dettaglio: "Forno statico al massimo (250 °C), su pietra o teglia rovesciata", extra: due ? "Ripiano basso 4–5 minuti, poi il formaggio e altri 3–4" : "Ripiano basso, 7–9 minuti a pizza" }, dettaglio: "Funzione Pizza 250 °C, su pietra o teglia rovesciata", preriscaldo: "Preriscaldamento rapido (9 scatti) a 250 °C con la pietra già sul ripiano 1, poi funzione Pizza (7 scatti); dopo il segnale aspetta altri 20 minuti", ma: { dettaglio: "Statico 250 °C, su pietra o teglia rovesciata", preriscaldo: "Statico a 250 °C con la pietra già sul ripiano 1; quando si spegne la spia del termostato aspetta altri 20 minuti", forno: f("Statico") }, forno: f("Pizza") };
 }
 function scRes(x, sc){
   if (Array.isArray(x)) return x.flatMap(y => { const v = scRes(y, sc); return v == null ? [] : (y && typeof y === "object" && (y.sc || y.scf) && Array.isArray(v)) ? v : [v]; });
@@ -3737,6 +4536,14 @@ const NUTR = {
   "Zucchero": [400, 0, 0, 100, 100, 0, 0, 0], "Zucchero a velo": [400, 0, 0, 100, 100, 0, 0, 0], "Ricotta": [146, 10.9, 7, 3.5, 3.5, 0, 8.8, 0.25], "Zucchero di canna": [390, 0, 0, 98, 97, 0, 0, 0],
   // vino e marsala in cottura: l'alcol evapora quasi tutto, restano gli zuccheri
   "Marsala": [50, 0, 0, 12, 12, 0, 0, 0], "Vino bianco": [5, 0, 0, 0.6, 0.6, 0, 0, 0], "Vino rosso": [5, 0, 0, 0.6, 0.6, 0, 0, 0],
+  // aggiunti il 19/12/2026 (valori medi, stime)
+  "Würstel": [270, 23, 8.5, 2, 0.5, 0, 13, 2.2], "Salsiccia": [300, 26, 9.5, 0.5, 0, 0, 16, 1.8], "Funghi champignon": [22, 0.3, 0, 3.3, 2, 1, 3.1, 0], "Gorgonzola": [330, 28, 18, 0, 0, 0, 19, 1.5], "Fontina": [380, 31, 19, 1.5, 0.5, 0, 25, 1.7], "Provola": [330, 26, 17, 1, 1, 0, 25, 1.2],
+  "Costine di maiale": [280, 23, 8.5, 0, 0, 0, 18, 0.2], "Senape": [66, 3.3, 0.2, 5.8, 3, 3, 4, 2.8], "Salsa barbecue": [170, 0.6, 0.1, 40, 33, 0.9, 0.8, 2.5], "Aglio in polvere": [330, 0.7, 0.2, 73, 2.4, 9, 17, 0.1],
+  "Cavolo nero": [35, 0.7, 0.1, 4.4, 1, 4, 2.9, 0.1], "Lievito istantaneo per salati": [100, 0, 0, 25, 0, 0, 0, 17], "Semi di sesamo": [573, 50, 7, 23, 0.3, 12, 18, 0], "Prosciutto cotto": [215, 15, 5.5, 1, 1, 0, 20, 2.2], "Scamorza": [330, 25, 16, 1, 1, 0, 26, 1.2],
+  // cappone: solo quello che passa nel brodo sgrassato (la carne non si mangia nel brodo)
+  "Cappone per il brodo": [12, 0.8, 0.25, 0, 0, 0, 1.2, 0.02], "Chiodi di garofano": [274, 13, 4, 66, 2.4, 34, 6, 0.6],
+  "Speck": [300, 20, 7.5, 0.5, 0.5, 0, 28, 4.5], "Panna fresca": [337, 35, 22, 3, 3, 0, 2.3, 0.1], "Zafferano": [310, 6, 1.6, 65, 0, 4, 11, 0.4],
+  "Latte parzialmente scremato": [46, 1.6, 1, 5, 5, 0, 3.4, 0.1], "Bevanda di mandorla": [15, 1.1, 0.1, 0.3, 0, 0.3, 0.5, 0.15], "Olio di cocco": [899, 99.9, 87, 0, 0, 0, 0, 0],
   "Limone": [30, 0.2, 0, 6, 2.5, 2, 0.6, 0]
 };
 const NUTR_UOVO = { tuorlo: [322, 27, 9.5, 3.6, 0.6, 0, 16, 0.12], albume: [52, 0.2, 0, 0.7, 0.7, 0, 11, 0.42] };
@@ -3925,6 +4732,7 @@ function masthead(active){
     </a>
     <nav class="tabs" aria-label="Sezioni dell'app">
       <a href="#" ${active === "ricette" ? 'aria-current="page"' : ""}>Ricette</a>
+      <a href="#pizze" ${active === "pizze" ? 'aria-current="page"' : ""}>Pizze</a>
       <a href="#menu" ${active === "menu" ? 'aria-current="page"' : ""}>Menù</a>
       ${federico() ? `<a href="#spesa" ${active === "spesa" ? 'aria-current="page"' : ""}>Spesa</a>` : ""}
       <button type="button" class="tm-open" data-timer-open title="Timer">Timer<span class="tm-badge" hidden></span></button>
@@ -3935,11 +4743,15 @@ function masthead(active){
   </header>`;
 }
 
+// le pizze stanno nella scheda «Pizze» (restano nei Lievitati per menù, PDF e ricerca degli ingredienti)
+function isPizza(r){ return r.sottosezione === "Pizze"; }
 function filtered(){
   const q = norm(state.q.trim()), fv = state.fVoto || "", fp = state.fProv || "";
+  const pz = state.vista === "pizze";
   return VIS().filter(r => {
-    if (state.sezione !== "Tutte" && r.sezione !== state.sezione) return false;
-    if (state.sotto && r.sottosezione !== state.sotto) return false;
+    if (pz !== isPizza(r)) return false;
+    if (!pz && state.sezione !== "Tutte" && r.sezione !== state.sezione) return false;
+    if (!pz && state.sotto && r.sottosezione !== state.sotto) return false;
     if (fv === "0" && voto(r)) return false;
     if (fv && fv !== "0" && voto(r) < +fv) return false;
     if (fp === "si" && provata(r) !== true) return false;
@@ -3994,9 +4806,11 @@ function cardHTML(r){
 
 /* ---------- Elenco ricette ---------- */
 function renderList(){
-  const counts = Object.fromEntries(SEZIONI.map(s => [s, VIS().filter(r => r.sezione === s).length]));
+  state.vista = "ricette";
+  const VR = () => VIS().filter(r => !isPizza(r));
+  const counts = Object.fromEntries(SEZIONI.map(s => [s, VR().filter(r => r.sezione === s).length]));
   const subs = state.sezione === "Tutte" ? [] :
-    [...new Set(VIS().filter(r => r.sezione === state.sezione && r.sottosezione).map(r => r.sottosezione))].sort((a, b) => a.localeCompare(b, "it"));
+    [...new Set(VR().filter(r => r.sezione === state.sezione && r.sottosezione).map(r => r.sottosezione))].sort((a, b) => a.localeCompare(b, "it"));
   const list = filtered();
   const sez = state.sezione === "Tutte" ? SEZIONI : [state.sezione];
 
@@ -4014,7 +4828,7 @@ function renderList(){
       ${state.fVoto || state.fProv || state.q ? `<button type="button" class="tv" id="freset">Togli i filtri</button>` : ""}
     </div>
     <div class="sez-row">
-      <button class="chip" data-sez="Tutte" aria-pressed="${state.sezione === "Tutte"}">Tutte<span class="n">${VIS().length}</span></button>
+      <button class="chip" data-sez="Tutte" aria-pressed="${state.sezione === "Tutte"}">Tutte<span class="n">${VR().length}</span></button>
       <select class="cond-sel sez-sel${state.sezione !== "Tutte" ? " on" : ""}" id="sez-sel" aria-label="Sezione">
         <option value="Tutte" ${state.sezione === "Tutte" ? "selected" : ""}>Scegli una sezione…</option>
         ${SEZIONI.filter(s => counts[s]).map(s => `<option value="${s}" ${state.sezione === s ? "selected" : ""}>${s} (${counts[s]})</option>`).join("")}
@@ -4052,13 +4866,69 @@ function renderList(){
   app.querySelectorAll("[data-restore]").forEach(b => b.onclick = () => { cestino.delete(b.dataset.restore); saveCestino(); renderList(); });
 }
 
+/* ---------- Pizze: scheda a parte, con il calcolo dell'impasto per la teglia ---------- */
+function renderPizze(){
+  state.vista = "pizze";
+  const list = filtered(), tutte = VIS().filter(isPizza);
+  const C = state.calc || (state.calc = { forma: "rett", a: 30, b: 40, d: 30, c: 2 });
+  let html = masthead("pizze") + `
+  <div class="filters">
+    <label class="search" for="q">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Cerca una pizza per nome o ingredienti" value="${esc(state.q)}" autocomplete="off" aria-label="Cerca pizze per nome o ingredienti">
+    </label>
+    <div class="more-filters">
+      <label class="dc"><span>Valutazione${persona() !== "altro" ? ` (${PROFILI[persona()]})` : ""}</span><select class="cond-sel" id="fvoto">
+        ${[["", "Tutte"], ["5", "★★★★★"], ["4", "★★★★ e più"], ["3", "★★★ e più"], ["2", "★★ e più"], ["1", "★ e più"], ["0", "Senza voto"]].map(([v, l]) => `<option value="${v}" ${(state.fVoto || "") === v ? "selected" : ""}>${l}</option>`).join("")}</select></label>
+      <label class="dc"><span>Provata</span><select class="cond-sel" id="fprov">
+        ${[["", "Tutte"], ["si", "Già provate"], ["no", "Da provare"]].map(([v, l]) => `<option value="${v}" ${(state.fProv || "") === v ? "selected" : ""}>${l}</option>`).join("")}</select></label>
+      ${state.fVoto || state.fProv || state.q ? `<button type="button" class="tv" id="freset">Togli i filtri</button>` : ""}
+    </div>
+  </div>
+  <section class="section-block"><div class="section-title"><h2>Pizze</h2><span>${list.length}</span></div>
+    ${list.length ? `<div class="grid">${list.map(cardHTML).join("")}</div>` : `<p class="empty">${tutte.length ? "Nessuna pizza trovata con questi filtri." : "Nessuna pizza, per ora."}</p>`}
+  </section>
+  <details class="sez-r calc-imp" open><summary><span class="ninja-chip ind-chip">Teglia</span> Quanto impasto per la tua teglia?</summary>
+    <div class="scaler">
+      <div class="scaler-row"><span>Teglia</span><div class="seg" role="group" aria-label="Forma">
+        <button data-pf="rett" aria-pressed="${C.forma === "rett"}">Rettangolare o quadrata</button><button data-pf="tonda" aria-pressed="${C.forma === "tonda"}">Tonda</button></div></div>
+      <div class="scaler-row">${C.forma === "rett"
+        ? `<span class="qty"><input id="pc-a" inputmode="decimal" value="${fmt(C.a)}" aria-label="Primo lato in cm"></span><span>×</span><span class="qty"><input id="pc-b" inputmode="decimal" value="${fmt(C.b)}" aria-label="Secondo lato in cm"><span class="u">cm</span></span>`
+        : `<span>Ø</span><span class="qty"><input id="pc-d" inputmode="decimal" value="${fmt(C.d)}" aria-label="Diametro in cm"><span class="u">cm</span></span>`}</div>
+      <label class="scaler-row cond-row" for="pc-c"><span>Spessore</span><select id="pc-c" class="cond-sel">${COEF.map(([c, n]) => `<option value="${c}" ${C.c === c ? "selected" : ""}>${n} (÷ ${fmt(c)})</option>`).join("")}</select></label>
+      <span class="factor" id="pc-out"></span>
+      <p class="tip">Impasto in grammi = lato × lato ÷ coefficiente; per la teglia tonda raggio × raggio × 3,14 ÷ coefficiente. Per la pizza in teglia classica si divide per 2 (una 30 × 40 vuole 600 g di impasto). La formula dice quanto impasto mettere per centimetro quadro: quanto poi cresce dipende da ricetta, farina e lievitazione, quindi dopo le prime prove aggiusta il coefficiente sul tuo impasto. Nella Pizza in teglia la stessa scelta è nella sezione Ingredienti e le dosi si ricalcolano da sole.</p>
+      <p class="tip">Fonte: <a href="https://www.instagram.com/p/DhGPdnDN_5O/" target="_blank" rel="noopener">vita_da_pizzachef su Instagram</a></p>
+    </div>
+  </details>`;
+  app.innerHTML = html;
+  const out = () => { const area = C.forma === "rett" ? C.a * C.b : (C.d / 2) * (C.d / 2) * 3.14, g = Math.round(area / C.c);
+    document.getElementById("pc-out").innerHTML = `Impasto: <b>${fmt(g)} g</b> (${C.forma === "rett" ? `${fmt(C.a)} × ${fmt(C.b)}` : `${fmt(C.d / 2)} × ${fmt(C.d / 2)} × 3,14`} ÷ ${fmt(C.c)})`; };
+  out();
+  [["pc-a","a"],["pc-b","b"],["pc-d","d"]].forEach(([id, k]) => { const el = document.getElementById(id); if (!el) return;
+    el.addEventListener("input", () => { const v = parseNum(String(el.value).trim()); if (v != null && v > 0){ C[k] = v; out(); } });
+    el.addEventListener("focus", () => el.select()); });
+  document.getElementById("pc-c").onchange = e => { C.c = +e.target.value; out(); };
+  app.querySelectorAll("[data-pf]").forEach(b => b.onclick = () => { C.forma = b.dataset.pf; renderPizze(); });
+  document.getElementById("q").addEventListener("input", e => {
+    state.q = e.target.value; const pos = e.target.selectionStart; renderPizze();
+    const n = document.getElementById("q"); n.focus(); n.setSelectionRange(pos, pos);
+  });
+  document.getElementById("fvoto").onchange = e => { state.fVoto = e.target.value; renderPizze(); };
+  document.getElementById("fprov").onchange = e => { state.fProv = e.target.value; renderPizze(); };
+  const fr = document.getElementById("freset"); if (fr) fr.onclick = () => { state.fVoto = ""; state.fProv = ""; state.q = ""; renderPizze(); };
+}
+
 /* ---------- Scheda ricetta ---------- */
 function tgState(r){ if (!state.tg) state.tg = {}; if (!state.tg[r.id] || (state.tg[r.id].label && state.tg[r.id].label !== r.cont.label)) state.tg[r.id] = { ...r.cont, h: 0 }; return state.tg[r.id]; }
 function tgUsaH(r){ const t = tgState(r); return r.cont.nome === "stampo" && t.h > 0 && r.cont.h > 0; }
 function tgArea(t){ return t.forma === "tonda" ? (t.d / 2) * (t.d / 2) * 3.14 : t.a * t.b; }
 function tgDens(r){ return r.cont.peso / (r.cont.n * tgArea(r.cont)); }
 function tgChiuso(r){ const t = tgState(r); return !!(r.cont.chiuso && t.chiuso); }
-function tgPerPan(r){ const t = tgState(r); if (tgChiuso(r)) return tgArea(t) * (t.h > 0 ? t.h : r.cont.h) * r.cont.chiuso.gl / 1000; return tgArea(t) * tgDens(r) * (tgUsaH(r) ? t.h / r.cont.h : 1); }
+// spessore (vita_da_pizzachef): impasto in g = superficie in cm² ÷ coefficiente
+const COEF = [[3, "Pizza molto sottile"], [2.5, "Pizza sottile"], [2, "Pizza classica"], [1.5, "Focaccia morbida"], [1, "Focaccione molto alto"]];
+function tgCoef(r){ const t = tgState(r); return t.coef || r.cont.coef || 2; }
+function tgPerPan(r){ const t = tgState(r); if (r.cont.formula) return Math.round(tgArea(t) / tgCoef(r)); if (tgChiuso(r)) return tgArea(t) * (t.h > 0 ? t.h : r.cont.h) * r.cont.chiuso.gl / 1000; return tgArea(t) * tgDens(r) * (tgUsaH(r) ? t.h / r.cont.h : 1); }
 function tgFactor(r){ const t = tgState(r); return t.n * tgPerPan(r) / r.cont.peso; }
 function tgDim(t){ const h = t.h > 0 ? ` × h ${fmt(t.h)}` : ""; return t.forma === "tonda" ? `tondo Ø ${fmt(t.d)}${h} cm` : `${fmt(t.a)} × ${fmt(t.b)}${h} cm`; }
 function tgText(r){ const t = tgState(r); return `${tgChiuso(r) ? "chiuso, " : ""}${fmt(t.n)} ${t.n === 1 ? r.cont.nome : (r.cont.nome === "teglia" ? "teglie" : "stampi")} ${tgDim(t)}, ${fmt(tgPerPan(r))} g di ${r.cont.label} ciascun${r.cont.nome === "teglia" ? "a" : "o"}`; }
@@ -4097,10 +4967,10 @@ function renderRecipe(r){
   const macchina = (r.strumenti || []).includes("Ariete My Veggie Drink");
   const quick = macchina ? [1, 2, 3, 4] : [0.5, 1, 1.5, 2, 3];
 
-  let html = masthead(mc ? "menu" : "ricette") + (mc ? `
+  let html = masthead(mc ? "menu" : isPizza(r) ? "pizze" : "ricette") + (mc ? `
   <a class="back" href="#menu-${mc.id}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Torna al menù «${esc(mc.nome)}»</a>
   <div class="menu-ctx">Dosi, scelte e teglia del menù <b>«${esc(mc.nome)}»</b>: quello che cambi qui cambia anche nel menù. <a href="#${r.id}">Apri la ricetta normale</a></div>` : `
-  <a class="back" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Tutte le ricette</a>`) + `
+  <a class="back" href="${isPizza(r) ? "#pizze" : "#"}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>${isPizza(r) ? "Tutte le pizze" : "Tutte le ricette"}</a>`) + `
   <div class="hero">
     <div class="art">${art(r)}</div>
     <div class="head">
@@ -4148,7 +5018,7 @@ function renderRecipe(r){
       ${DIMS(r).map(d => `<label class="scaler-row cond-row" for="cond-sel-${d.key}"><span>${esc(d.label)}</span><select id="cond-sel-${d.key}" class="cond-sel" data-dim="${d.key}">${d.items.map(c => `<option value="${c.id}" ${r.scelta[d.key] === c.id ? "selected" : ""}>${esc(c.nome)}</option>`).join("")}</select></label>`).join("")}
       <div class="scaler">
         ${r.cont ? (() => { const t = tgState(r); const per = tgPerPan(r); const match = Math.abs(tgFactor(r) - f) < 1e-6; const C1 = r.cont.nome === "teglia" ? "Teglia" : "Stampo";
-          const formula = r.cont.formula ? (t.forma === "rett" ? "lato × lato ÷ 2" : "raggio × raggio × 3,14 ÷ 2") : tgChiuso(r) ? `${r.cont.chiuso.gl} g per litro di stampo chiuso` : r.cont.nome === "stampo" && r.cont.h ? `${fmt(Math.round(r.cont.peso / (r.cont.n * tgArea(r.cont) * r.cont.h) * 1000))} g per litro di stampo` : `${fmt(Math.round(tgDens(r) * 100) / 100)} g per cm² di fondo`;
+          const formula = r.cont.formula ? (t.forma === "rett" ? `lato × lato ÷ ${fmt(tgCoef(r))}` : `raggio × raggio × 3,14 ÷ ${fmt(tgCoef(r))}`) : tgChiuso(r) ? `${r.cont.chiuso.gl} g per litro di stampo chiuso` : r.cont.nome === "stampo" && r.cont.h ? `${fmt(Math.round(r.cont.peso / (r.cont.n * tgArea(r.cont) * r.cont.h) * 1000))} g per litro di stampo` : `${fmt(Math.round(tgDens(r) * 100) / 100)} g per cm² di fondo`;
           return `
         <div class="teglia">
           <div class="scaler-row"><span>${C1}</span>
@@ -4157,6 +5027,7 @@ function renderRecipe(r){
               <button data-forma="tonda" aria-pressed="${t.forma === "tonda"}">Tondo</button>
             </div>
           </div>
+          ${r.cont.formula ? `<label class="scaler-row cond-row" for="tg-coef"><span>Spessore</span><select id="tg-coef" class="cond-sel">${COEF.map(([c, n]) => `<option value="${c}" ${tgCoef(r) === c ? "selected" : ""}>${n} (÷ ${fmt(c)})</option>`).join("")}</select></label>` : ""}
           ${r.cont.chiuso ? `<div class="scaler-row"><span>Coperchio</span><div class="seg" role="group" aria-label="Coperchio"><button data-chiuso="0" aria-pressed="${!t.chiuso}">Aperto</button><button data-chiuso="1" aria-pressed="${!!t.chiuso}">Chiuso</button></div></div>` : ""}
           <div class="scaler-row">
             ${t.forma === "rett" ? `<span class="qty"><input id="tg-a" inputmode="decimal" value="${fmt(t.a)}" aria-label="Primo lato in cm"></span><span>×</span><span class="qty"><input id="tg-b" inputmode="decimal" value="${fmt(t.b)}" aria-label="Secondo lato in cm"><span class="u">cm</span></span>`
@@ -4224,7 +5095,7 @@ function renderRecipe(r){
 
   const setF = nf => { if (!(nf > 0)) return;
     if (mc){
-      if (r.cont){ const tt = state.tg[r.id] || {}; setDish(mc, r, { tg: { ...Object.fromEntries(["forma", "a", "b", "d", "n", "h", "chiuso"].filter(k => tt[k] != null).map(k => [k, tt[k]])), lab: r.cont.label } }); }
+      if (r.cont){ const tt = state.tg[r.id] || {}; setDish(mc, r, { tg: { ...Object.fromEntries(["forma", "a", "b", "d", "n", "h", "chiuso", "coef"].filter(k => tt[k] != null).map(k => [k, tt[k]])), lab: r.cont.label } }); }
       else if (perPersone(r)){ const n = Math.max(1, Math.round(nf * r.porzioni)), c = dishCfg(mc, r); if (n === menuPersone(mc)){ delete c.persone; setDish(mc, r, {}); } else setDish(mc, r, { persone: n }); }
       else setDish(mc, r, { porz: nf * r.porzioni });
     } else state.factor[r.id] = nf;
@@ -4234,6 +5105,7 @@ function renderRecipe(r){
     const applyT = () => setF(tgFactor(r));
     app.querySelectorAll("[data-forma]").forEach(b => b.onclick = () => { t.forma = b.dataset.forma; applyT(); });
     app.querySelectorAll("[data-chiuso]").forEach(b => b.onclick = () => { t.chiuso = b.dataset.chiuso === "1"; applyT(); });
+    const tc = document.getElementById("tg-coef"); if (tc) tc.onchange = () => { t.coef = +tc.value; applyT(); };
     [["tg-a","a"],["tg-b","b"],["tg-d","d"],["tg-n","n"],["tg-h","h"]].forEach(([id, key]) => {
       const el = document.getElementById(id); if (!el) return;
       el.addEventListener("change", () => { const raw = String(el.value).trim(); const v = parseNum(raw); if (key === "h" && (raw === "0" || raw === "")) t.h = 0; else if (v != null) t[key] = key === "n" ? Math.max(1, Math.round(v)) : v; applyT(); });
@@ -5985,6 +6857,7 @@ function route(){
   if (h === "spesa" && federico()) return renderSpese();
   if (h.startsWith("spesa-") && federico()){ const l = spesaListe().find(x => x.id === h.slice(6)); return l ? renderSpesa(l) : renderSpese(); }
   if (h === "impostazioni") return renderImpostazioni();
+  if (h === "pizze") return renderPizze();
   if (h === "menu-nuovo"){
     if (!state.draft) state.draft = { step: 1, frigo: new Set(), piatti: new Set(), nome: "Menù del " + new Date().toLocaleDateString("it-IT", { day: "numeric", month: "long" }) };
     return renderWizard();
