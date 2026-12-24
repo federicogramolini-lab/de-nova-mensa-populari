@@ -238,6 +238,14 @@ a{color:inherit}
 .scaler{display:flex;flex-direction:column;gap:10px;padding-bottom:14px;margin-bottom:6px;border-bottom:1.5px solid var(--line)}
 .scaler-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .cond-row{margin:0 0 12px}
+/* 24/12: su telefono un menù a tendina con voci lunghe allargava la pagina (Safari la rimpiccioliva) */
+.recipe-body>*,.sez-r,.scaler,.scaler-row,.cond-row{min-width:0}
+.cond-row .cond-sel{flex:1 1 auto;min-width:0;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:600px){.fasi{columns:1}}
+.fasi li>*:first-child{min-width:0;overflow-wrap:anywhere}
+.rc-time .fasi li b{flex:0 0 auto;white-space:nowrap}
+.fasi li b{text-align:right}
+.settings .seg{flex-wrap:wrap;max-width:100%}
 .cond-sel{font:inherit;font-weight:600;color:var(--ink);background-color:var(--surface);border:1.5px solid var(--line,#ccc);border-radius:10px;padding:8px 34px 8px 12px;min-width:220px;max-width:100%;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23555' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
 .stepper{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
 .stepper button{width:40px;height:40px;border:none;background:var(--accent-soft);cursor:pointer;font-size:20px;font-weight:700;color:var(--accent)}
@@ -283,7 +291,7 @@ a{color:inherit}
 .fasi li{break-inside:avoid}
 .fasi li{display:flex;justify-content:space-between;gap:10px;padding:3px 0;border-bottom:1px dashed var(--line)}
 .fasi li:last-child{border-bottom:none}
-.fasi li b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.fasi li b{font-variant-numeric:tabular-nums}
 .fasi li.lungo{display:grid;grid-template-columns:minmax(84px,34%) 1fr;gap:12px}
 .fasi li.lungo span{font-weight:700}
 .fasi li.lungo b{white-space:normal;font-weight:400}
