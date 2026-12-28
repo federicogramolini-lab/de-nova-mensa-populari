@@ -554,6 +554,8 @@ function tondaCuoci(agg){
   return [{ sc: "forno", casa,
     legna: { scf: sc => sc.tipo === "napoletana"
       ? [pre + "Fai scivolare la pizza sulla platea, vicino alla brace: a 430–450 °C cuoce in 60–90 secondi. Dopo una ventina di secondi sollevala con la paletta e girala un poco alla volta, così il cornicione cuoce in modo uniforme."]
+      : sc.tipo === "romana"
+      ? [(agg ? `Nel forno a legna fai prima una precottura della sola base: platea a 300–350 °C, lontano dalla brace, finché la pizza fa le prime bolle (circa un minuto). Tirala fuori, ${agg[0]} e rimettila dentro per altri 2–3 minuti, girandola con la paletta, finché il bordo è dorato e sotto è croccante.` : "Platea a 300–350 °C, lontano dalla brace: la romana cuoce più lenta, 3–4 minuti, e così diventa croccante. Girala con la paletta a metà cottura.")]
       : [pre + "Questo impasto, con olio e zucchero, a 450 °C brucerebbe: inforna quando la platea è scesa a 300–350 °C, lontano dalla brace. Cuoce in 3–5 minuti: a metà cottura girala con la paletta, il lato verso il fuoco colora prima."] } },
   ];
 }
@@ -2749,8 +2751,9 @@ const RICETTE = [
         napoletana: "Rovescia un panetto sulla semola. Premendo con i polpastrelli dal centro verso l'esterno allargalo fino a 30 cm, senza mattarello e senza schiacciare il bordo: lascia 1–2 cm di cornicione, che in cottura si gonfia.",
         newyork: "Rovescia un panetto sulla semola e allargalo con le dita, poi sollevalo sui pugni e giralo, lasciando che si allunghi col suo peso, fino a 32–33 cm (la misura massima della pietra): la base deve restare sottile e il bordo basso.",
         newhaven: "Rovescia un panetto sulla semola e allargalo con le dita, sottile e un po' irregolare (anche ovale), fino a 30–33 cm: il bordo deve restare sottile.",
+        romana: "Spolvera di semola il panetto e il piano. Schiaccia con le dita partendo dal bordo e andando verso il centro: il cornicione non serve, ma lascia al centro un po' più di pasta, così la pizza sottile non si strappa. Allargala sulla semola (o con il mattarello, per una stesura uniforme), poi togli la semola in eccesso e finisci di allargarla sul dorso delle mani fino a circa 28 cm: la finirai di stendere sulla pala. Spennella il bordo con un velo d'olio, così in cottura non secca.",
         altro: "Rovescia un panetto sulla semola e allargalo con le dita fino a 30 cm, con un bordo basso e la base sottile ma non trasparente." },
-      "Spolvera la pala di semola, mettici la pizza e scuotila: deve scivolare. Condiscila sulla pala, in fretta, così non si attacca."
+      { sc: "tipo", romana: "Condiscila sul banco. Poi spolvera la pala con un velo di semola, solleva un lembo della pizza e infila la pala sotto (con la romana è la pala che va alla pizza: tirandola sulla pala si strapperebbe). Sulla pala finisci di allargarla fino a 32–33 cm.", altro: "Spolvera la pala di semola, mettici la pizza e scuotila: deve scivolare. Condiscila sulla pala, in fretta, così non si attacca." }
     ],
     note: [
       "Dosi controllate: l'impasto napoletano (65% d'acqua, 3% di sale, 2 g di lievito fresco per una notte in frigo) va bene così. Nel California il lievito istantaneo era 5 g: con 60–90 minuti fuori e poi fino a 24 ore in frigo è troppo e l'impasto passa di lievitazione, per questo qui 6 g di lievito fresco (2 g di istantaneo). Negli altri il lievito istantaneo è diventato fresco (1 g di istantaneo = 3 g di fresco).",
@@ -2838,6 +2841,53 @@ const RICETTE = [
           "Se vuoi, finisci con il prezzemolo tritato. " + TONDA_FIN,
           TONDA_NEXT
         ] },
+      { id: "funghirossa", nome: "Funghi e salsiccia (rossa)",
+        ingredienti: [
+          { nome: "Pomodori pelati o passata", qta: 240, u: "g", k: ["Passata di pomodoro"] },
+          { nome: "Sale nel pomodoro", qta: 2, u: "g" },
+          { nome: "Fior di latte", nota: "ben scolato, a listarelle", qta: 270, u: "g", k: ["Fior di latte"] },
+          { nome: "Funghi champignon", nota: "a fettine sottili", qta: 200, u: "g", k: ["Funghi champignon"] },
+          { nome: "Salsiccia", nota: "senza budello, a pezzetti", qta: 210, u: "g", k: ["Salsiccia"] },
+          { nome: "Olio extravergine d'oliva", qta: 25, u: "g", k: ["Olio extravergine"] },
+          { nome: "Sale fino per i funghi", qta: 1, u: "g" }
+        ],
+        dopo: [
+          "Taglia il fior di latte a listarelle e lascialo in un colino. Pulisci i funghi con un panno umido, affettali sottili e condiscili con un filo d'olio e il sale. Togli il budello alla salsiccia e sbriciolala a pezzetti piccoli. Schiaccia i pelati con le mani (o usa la passata) e salali.",
+          "Sulla pizza stendi un velo di pomodoro a spirale, lasciando libero il cornicione, poi i funghi e la salsiccia e un filo d'olio.",
+          ...tondaCuoci(["distribuisci il fior di latte", "il fior di latte è sciolto e la salsiccia è cotta"]),
+          TONDA_FIN,
+          TONDA_NEXT
+        ] },
+      { id: "cosacca", nome: "Cosacca",
+        ingredienti: [
+          { nome: "Pomodori pelati o passata", qta: 270, u: "g", k: ["Passata di pomodoro"] },
+          { nome: "Sale nel pomodoro", qta: 2, u: "g" },
+          { nome: "Pecorino romano grattugiato", qta: 60, u: "g", k: ["Pecorino"] },
+          { nome: "Basilico", qta: 12, u: "foglie", k: ["Basilico"] },
+          { nome: "Olio extravergine d'oliva", qta: 30, u: "g", k: ["Olio extravergine"] }
+        ],
+        dopo: [
+          "Schiaccia i pelati con le mani (o usa la passata) e salali appena: il pecorino è già sapido.",
+          "Sulla pizza stendi il pomodoro a spirale, un po' più abbondante che nella margherita, lasciando libero il cornicione. Metti qualche foglia di basilico e un filo d'olio.",
+          ...tondaCuoci(["spolvera il pecorino", "il pecorino è fuso"]),
+          "Finisci con il resto del basilico e un filo d'olio a crudo. " + TONDA_FIN,
+          TONDA_NEXT
+        ],
+        note: ["La cosacca è una delle pizze più antiche di Napoli: niente mozzarella, solo pomodoro, pecorino e basilico. Il pecorino va a metà cottura nel forno di casa, se no a 250 °C per tutto il tempo brucia."] },
+      { id: "crostino", nome: "Crostino",
+        ingredienti: [
+          { nome: "Fior di latte", nota: "ben scolato, a listarelle", qta: 300, u: "g", k: ["Fior di latte"] },
+          { nome: "Prosciutto cotto", nota: "a fette", qta: 180, u: "g", k: ["Prosciutto cotto"] },
+          { nome: "Olio extravergine d'oliva", qta: 20, u: "g", k: ["Olio extravergine"] }
+        ],
+        dopo: [
+          "Taglia il fior di latte a listarelle e lascialo in un colino: perde il siero e non bagna la pizza.",
+          "Sulla pizza, bianca, metti solo un filo d'olio su tutta la superficie.",
+          ...tondaCuoci(["distribuisci il fior di latte e il prosciutto cotto", "il fior di latte è sciolto"]),
+          TONDA_FIN,
+          TONDA_NEXT
+        ],
+        note: ["È la pizza «crostino» delle pizzerie romane: bianca, con mozzarella e prosciutto cotto."] },
       { id: "formaggi", nome: "Quattro formaggi",
         ingredienti: [
           { nome: "Fior di latte", nota: "ben scolato, a listarelle", qta: 240, u: "g", k: ["Fior di latte"] },
@@ -2919,7 +2969,24 @@ const RICETTE = [
             "Mettili distanziati in un contenitore con il coperchio appena unto e lasciali in frigo da 24 a 48 ore.",
             "Tirali fuori 1–2 ore prima di stendere."
           ],
-          note: ["La New Haven si cuoce finché il bordo ha qualche punto quasi bruciato: è il suo carattere."] }
+          note: ["La New Haven si cuoce finché il bordo ha qualche punto quasi bruciato: è il suo carattere."] },
+        { id: "romana", nome: "Romana (scrocchiarella)", titolo: "Pizza romana scrocchiarella",
+          fonte: { nome: "Malati di Pizza su YouTube", url: "https://www.youtube.com/watch?v=vQd7_5Iejtw" },
+          ingredienti: [
+          { nome: "Farina 0 di media forza", nota: "va bene anche una 00 del supermercato", qta: 330, u: "g", k: ["Farina 0"] },
+          { nome: "Acqua", nota: "a temperatura ambiente", qta: 208, u: "g", base: true },
+          { nome: "Sale fino", qta: 6.6, u: "g", base: true },
+          { nome: "Lievito di birra fresco", qta: 1.3, u: "g", k: ["Lievito di birra"] }
+        ],
+          fasiPrima: [{ nome: "Impastare", min: 5, max: 8 }, { nome: "Riposo coperto e tre giri di pieghe", min: 45 }, { nome: "Panetti", min: 5 }, { nome: "Lievitazione dei panetti a temperatura ambiente", min: 240 }, { nome: "Lievitazione dei panetti in frigo", min: 720, max: 1440 }, { nome: "Panetti fuori dal frigo fino a temperatura ambiente", min: 60 }],
+          prima: [
+            { casa: "fede", si: "Metti il sale nella farina. Sciogli il lievito nell'acqua, versala nella farina e mescola, a mano o nella planetaria con il gancio a velocità 1, giusto finché la farina è tutta presa: l'impasto resta grezzo, va bene così.", kw: "Metti il sale nella farina. Sciogli il lievito nell'acqua, versala nella farina e mescola, a mano o nella Kenwood con il gancio impastatore a velocità min, giusto finché la farina è tutta presa: l'impasto resta grezzo, va bene così.", no: "Metti il sale nella farina. Sciogli il lievito nell'acqua, versala nella farina e mescola, a mano o in planetaria, giusto finché la farina è tutta presa: l'impasto resta grezzo, va bene così." },
+            "Copri la ciotola e lascia riposare 20 minuti. Fai un giro di pieghe (tira un lembo e ripiegalo sul centro, girando tutto intorno), copri e aspetta 10 minuti; un altro giro di pieghe e altri 10 minuti; un ultimo giro e 5 minuti di riposo. L'impasto diventa liscio senza quasi lavorarlo.",
+            "Dividi l'impasto in 3 panetti da circa 180 g (per pizze da 33 cm) e chiudili, senza farina: con così poca acqua si lavora benissimo.",
+            "Mettili in una cassetta o un contenitore largo, ben distanziati: devono avere spazio per rilassarsi, se no l'impasto, poco idratato, resta duro da stendere. Copri e lascia lievitare 4 ore a temperatura ambiente.",
+            "Poi metti la cassetta in frigo per la notte (12–24 ore) e tira fuori i panetti un'ora prima di stendere. Se vuoi farla in giornata, lasciali fuori ancora 2–3 ore (6–7 ore in tutto) e stendi subito."
+          ],
+          note: ["Nel video le dosi sono per 4 pizze: 500 g di farina, 315 g d'acqua (63%), 2 g di lievito fresco (o 1 g di secco) e 10 g di sale. Qui sono ridotte per 3 pizze da 180 g; per 4 pizze metti 4 nelle dosi.", "La romana si cuoce a 300–350 °C, meno della napoletana: per questo viene sottile, croccante e friabile. Nel forno di casa al massimo (250 °C) ci mette un po' di più: tieni d'occhio il bordo, che da bianco scurisce in fretta.", "Pomodoro poco: un cucchiaio e mezzo a pizza, steso anche sul bordo. La mozzarella va messa dopo la precottura, se no in una cottura così lunga si scioglie troppo."] }
       ] },
       { key: "forno", label: "Forno", items: [
         { id: "casa", nome: "Forno di casa", nascondi: true, ingredienti: [],
@@ -4878,7 +4945,6 @@ function renderList(){
 function renderPizze(){
   state.vista = "pizze";
   const list = filtered(), tutte = VIS().filter(isPizza);
-  const C = state.calc || (state.calc = { forma: "rett", a: 30, b: 40, d: 30, c: 2 });
   let html = masthead("pizze") + `
   <div class="filters">
     <label class="search" for="q">
@@ -4895,29 +4961,8 @@ function renderPizze(){
   </div>
   <section class="section-block"><div class="section-title"><h2>Pizze</h2><span>${list.length}</span></div>
     ${list.length ? `<div class="grid">${list.map(cardHTML).join("")}</div>` : `<p class="empty">${tutte.length ? "Nessuna pizza trovata con questi filtri." : "Nessuna pizza, per ora."}</p>`}
-  </section>
-  <details class="sez-r calc-imp" open><summary><span class="ninja-chip ind-chip">Teglia</span> Quanto impasto per la tua teglia?</summary>
-    <div class="scaler">
-      <div class="scaler-row"><span>Teglia</span><div class="seg" role="group" aria-label="Forma">
-        <button data-pf="rett" aria-pressed="${C.forma === "rett"}">Rettangolare o quadrata</button><button data-pf="tonda" aria-pressed="${C.forma === "tonda"}">Tonda</button></div></div>
-      <div class="scaler-row">${C.forma === "rett"
-        ? `<span class="qty"><input id="pc-a" inputmode="decimal" value="${fmt(C.a)}" aria-label="Primo lato in cm"></span><span>×</span><span class="qty"><input id="pc-b" inputmode="decimal" value="${fmt(C.b)}" aria-label="Secondo lato in cm"><span class="u">cm</span></span>`
-        : `<span>Ø</span><span class="qty"><input id="pc-d" inputmode="decimal" value="${fmt(C.d)}" aria-label="Diametro in cm"><span class="u">cm</span></span>`}</div>
-      <label class="scaler-row cond-row" for="pc-c"><span>Spessore</span><select id="pc-c" class="cond-sel">${COEF.map(([c, n]) => `<option value="${c}" ${C.c === c ? "selected" : ""}>${n} (÷ ${fmt(c)})</option>`).join("")}</select></label>
-      <span class="factor" id="pc-out"></span>
-      <p class="tip">Impasto in grammi = lato × lato ÷ coefficiente; per la teglia tonda raggio × raggio × 3,14 ÷ coefficiente. Per la pizza in teglia classica si divide per 2 (una 30 × 40 vuole 600 g di impasto). La formula dice quanto impasto mettere per centimetro quadro: quanto poi cresce dipende da ricetta, farina e lievitazione, quindi dopo le prime prove aggiusta il coefficiente sul tuo impasto. Nella Pizza in teglia la stessa scelta è nella sezione Ingredienti e le dosi si ricalcolano da sole.</p>
-      <p class="tip">Fonte: <a href="https://www.instagram.com/p/DhGPdnDN_5O/" target="_blank" rel="noopener">vita_da_pizzachef su Instagram</a></p>
-    </div>
-  </details>`;
+  </section>`;
   app.innerHTML = html;
-  const out = () => { const area = C.forma === "rett" ? C.a * C.b : (C.d / 2) * (C.d / 2) * 3.14, g = Math.round(area / C.c);
-    document.getElementById("pc-out").innerHTML = `Impasto: <b>${fmt(g)} g</b> (${C.forma === "rett" ? `${fmt(C.a)} × ${fmt(C.b)}` : `${fmt(C.d / 2)} × ${fmt(C.d / 2)} × 3,14`} ÷ ${fmt(C.c)})`; };
-  out();
-  [["pc-a","a"],["pc-b","b"],["pc-d","d"]].forEach(([id, k]) => { const el = document.getElementById(id); if (!el) return;
-    el.addEventListener("input", () => { const v = parseNum(String(el.value).trim()); if (v != null && v > 0){ C[k] = v; out(); } });
-    el.addEventListener("focus", () => el.select()); });
-  document.getElementById("pc-c").onchange = e => { C.c = +e.target.value; out(); };
-  app.querySelectorAll("[data-pf]").forEach(b => b.onclick = () => { C.forma = b.dataset.pf; renderPizze(); });
   document.getElementById("q").addEventListener("input", e => {
     state.q = e.target.value; const pos = e.target.selectionStart; renderPizze();
     const n = document.getElementById("q"); n.focus(); n.setSelectionRange(pos, pos);
@@ -5046,6 +5091,7 @@ function renderRecipe(r){
           <span class="factor">${match ? `${r.cont.label[0].toUpperCase() + r.cont.label.slice(1)} per ${r.cont.nome}: <b>${fmt(per)} g</b> (${formula})` : `Dosi cambiate a mano. <a href="#" id="tg-apply">Ricalcola per ${r.cont.nome === "teglia" ? "la teglia" : "lo stampo"}</a>`}</span>
           ${r.cont.nome === "stampo" && r.cont.h ? `<span class="tip">Regola di riempimento: ${esc(tgChiuso(r) ? r.cont.chiuso.regola : r.cont.regola)}. Altezza facoltativa: con 0 si usa quella standard di ${fmt(r.cont.h)} cm.</span>` : ""}
           ${tgChiuso(r) ? `<span class="tip chiuso-tip">${esc(r.cont.chiuso.nota)}</span>` : ""}
+          ${r.cont.formula ? `<span class="tip">Impasto in grammi = superficie della teglia in cm² ÷ coefficiente dello spessore: per la pizza classica si divide per 2 (una 30 × 40 vuole 600 g). Quanto poi cresce dipende da farina e lievitazione: dopo le prime prove aggiusta lo spessore sul tuo impasto. Fonte: <a href="https://www.instagram.com/p/DhGPdnDN_5O/" target="_blank" rel="noopener">vita_da_pizzachef</a>.</span>` : ""}
         </div>`; })() : ""}
         <div class="scaler-row" ${r.cont ? "hidden" : ""}>
           <span>Dosi per</span>
@@ -5612,7 +5658,23 @@ const IMPERIA = {
   nota: "Dati dalle schede dei rivenditori dell'Imperia Titania (art. 190): sfoglia 150 mm, 6 spessori, apertura rulli 0,2–2,2 mm, tagli 2 mm e 6,5 mm."
 };
 
-const ELETTRO = () => cucina() === "marano" ? [fornoMr() ? FORNO_MR : null, GAS_MR, KENWOOD].filter(Boolean) : [fornoCasa() ? FORNO : fornoMa() ? FORNO_MA : null, induzioneCasa() ? PIASTRA : null, showNinja() ? NINJA : null, showNinja() ? GHISA : null, showNinja() ? VEGGIE : null, showNinja() ? PLANETARIA : null, showNinja() ? PADELLE : null, showNinja() ? IMPERIA : null].filter(Boolean);
+const CAFFE = {
+  id: "caffe", nome: "Create Thera Classic Compact", path: "Macchina per il caffè · Create",
+  intro: "Macchina per espresso Create Thera Classic Compact Cold Brew, con braccio portafiltro, lancia del vapore orientabile e caffè a freddo. Va con il caffè macinato o con le cialde E.S.E.",
+  dati: [["Potenza", "1350 W", "Pompa da 20 bar"], ["Serbatoio", "1,2 litri", "Estraibile"], ["Caffè", "macinato o cialde", "Cialde E.S.E. da 55 mm, filtri da 1 e 2 tazze"], ["Misure", "31 × 15,6 × 31,7 cm", "3,6 kg"]],
+  liste: [
+    { titolo: "Cappuccino", nota: "Prima il caffè e poi il latte: dopo il vapore la macchina è troppo calda per l'espresso.", righe: [["1", "fai l'espresso nella tazza"], ["2", "premi il tasto del vapore e aspetta che la spia smetta di lampeggiare e resti accesa"], ["3", "apri un attimo il vapore a vuoto, per far uscire l'acqua dalla lancia"], ["4", "bricco pieno per un terzo, latte freddo di frigo, punta della lancia appena sotto la superficie"], ["5", "quando il latte è gonfiato affonda un po' la lancia e fallo girare fino a circa 55 °C (bricco caldo, ma si tiene ancora in mano)"], ["6", "chiudi il vapore, batti il bricco sul piano, ruotalo e versa subito"], ["7", "pulisci la lancia con un panno umido e apri un attimo il vapore: attenzione, scotta"]] },
+    { titolo: "Latte della My Veggie per il cappuccino", nota: "Le dosi del ricettario danno un latte leggero, che monta poco: per il cappuccino serve più soia. Dose da provare, non è nel ricettario Ariete.", righe: [["Base", "Soia, programma Soy, 400 ml"], ["Dose", "35 g di semi di soia (invece di 25 g), in ammollo 8 ore e scolati"], ["Dopo", "1 ora e 30 in frigo, poi filtra con un colino molto fine o una garza"], ["Prima di montare", "agita la bottiglia e usalo freddo di frigo"], ["Temperatura", "fermati a circa 55 °C: più caldo caglia più facilmente"], ["Se caglia", "caffè più tostato e poco acido, versa il caffè nel latte poco per volta; oppure una punta di bicarbonato nel latte"], ["Da evitare", "avena da sola (diventa collosa) e riso (non fa schiuma)"]] },
+    { titolo: "Caffè a freddo", righe: [["Acqua", "non viene scaldata: metti nel serbatoio acqua fredda di frigo"], ["Dopo il vapore", "aspetta che la macchina si raffreddi"]] },
+    { titolo: "Spie e raffreddamento", righe: [["Spia che lampeggia", "sta scaldando"], ["Spia fissa", "pronta"], ["Caffè dopo il vapore", "spegni il tasto del vapore: la spia del caffè lampeggia finché la macchina non si è raffreddata"], ["Spegnimento", "da sola dopo 25 minuti"]] },
+    { titolo: "Con il contatore da 3 kW", righe: [["Assorbe", "fino a 1,35 kW mentre scalda"], ["Insieme", "niente forno in preriscaldamento, Ninja né Boost"]] }
+  ],
+  pregi: [["Stretta", "meno di 16 cm di larghezza."], ["Macinato o cialde", "va con tutti e due."], ["Caffè a freddo", "ha il suo tasto."]],
+  difetti: [["Caffè dopo il latte", "bisogna aspettare che si raffreddi."], ["Pulizia a mano", "i pezzi non vanno in lavastoviglie."]],
+  nota: "Dati dalla scheda e dal manuale Create della Thera Classic Compact. I consigli su latte, bricco e temperatura sono indicazioni generali, non del manuale."
+};
+
+const ELETTRO = () => cucina() === "marano" ? [fornoMr() ? FORNO_MR : null, GAS_MR, KENWOOD].filter(Boolean) : [fornoCasa() ? FORNO : fornoMa() ? FORNO_MA : null, induzioneCasa() ? PIASTRA : null, showNinja() ? NINJA : null, showNinja() ? GHISA : null, showNinja() ? VEGGIE : null, showNinja() ? PLANETARIA : null, showNinja() ? PADELLE : null, showNinja() ? IMPERIA : null, showNinja() ? CAFFE : null].filter(Boolean);
 
 function listeOf(E){ return E.liste || [E.consumi, E.tabella ? { titolo: "Indicazioni del manuale (con preriscaldamento)", righe: E.tabella } : null].filter(Boolean); }
 
