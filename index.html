@@ -74,6 +74,9 @@ body.intro-on{overflow:hidden}
 .intro-libro{height:min(78vh,calc((100vw - 24px) * 1.414));aspect-ratio:210/297;transform-origin:left center;transform-style:preserve-3d;box-shadow:0 18px 50px rgba(60,45,20,.28);border-radius:4px;background:#faf6ec}
 .intro-carta{width:100%;height:100%;cursor:pointer;display:grid;place-items:center;border-radius:4px;overflow:hidden;outline-offset:4px;background:linear-gradient(rgba(96,132,178,.18) 1px,transparent 1px) 0 0/2.38% 1.684%,linear-gradient(90deg,rgba(96,132,178,.18) 1px,transparent 1px) 0 0/2.38% 1.684%,#faf6ec;box-shadow:inset 0 0 0 calc(4.76%) transparent}
 .intro-carta img{width:100%;height:100%;display:block}
+.intro.semplice .intro-libro{animation:none!important;opacity:0}
+.intro-semplice{width:90.5%;height:93.3%;border:2px solid var(--accent);outline:1px solid var(--gold);outline-offset:-6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:18px;color:var(--accent);background:#faf6ec}
+.intro-semplice b{font-size:28px;line-height:1.2}.intro-semplice span{font-size:15px}.intro-semplice small{color:var(--muted);font-size:14px}
 .intro-attesa{width:90.5%;height:93.3%;border:2px solid var(--accent);outline:1px solid var(--gold);outline-offset:-6px;animation:respira 1.2s ease-in-out infinite alternate}
 @keyframes respira{from{opacity:.35}to{opacity:1}}
 .intro-chi{display:flex;flex-direction:column;align-items:center;gap:10px;opacity:0;transform:translateY(10px);transition:opacity .35s,transform .35s}
@@ -4835,8 +4838,19 @@ function impostaProfilo(p){ try {
   else { localStorage.setItem("ricettario-consumi", "si"); localStorage.setItem("ricettario-telsveglia", "no"); }
   sessionStorage.setItem("ricettario-chiesto", "1"); } catch (e) {}  RICETTE.forEach(r => applyCond(r)); }
 /* All'apertura: la copertina del ricettario; un tocco e si sceglie chi sei, poi il ricettario si apre come un libro */
+// Protezione dell'apertura (30/12/2026): Safari su iPhone può chiudere la pagina mentre la copertina si disegna o si apre, e ricaricarla all'infinito.
+// Finché l'apertura è in corso resta un segno; se al caricamento dopo c'è ancora, la pagina è caduta: 1 = copertina semplice, 2 = solo "Chi sei?".
+const APERTURA = { k: "ricettario-apertura", liv: 0, on: false,
+  leggi(){ try { return JSON.parse(localStorage.getItem(this.k) || "null") || {}; } catch (e) { return {}; } },
+  scrivi(incorso){ try { localStorage.setItem(this.k, JSON.stringify({ v: COPERTINA_VER, liv: this.liv, incorso })); } catch (e) {} },
+  inizio(){ const x = this.leggi(); this.liv = x.v === COPERTINA_VER ? Math.min(2, (x.liv || 0) + (x.incorso ? 1 : 0)) : 0; this.on = true; this.scrivi(true); return this.liv; },
+  fine(){ if (this.on){ this.on = false; this.scrivi(false); } } };
+// chiudere la scheda o passare a un'altra app non è una caduta
+addEventListener("pagehide", () => { if (APERTURA.on) APERTURA.scrivi(false); });
+document.addEventListener("visibilitychange", () => { if (APERTURA.on) APERTURA.scrivi(document.visibilityState === "visible"); });
 async function aperturaCopertina(){
   try { if (sessionStorage.getItem("ricettario-chiesto")) return; } catch (e) {}
+  const liv = APERTURA.inizio(); if (liv > 1){ APERTURA.fine(); return chiediProfilo(); }
   const d = document.createElement("div"); d.className = "intro"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", "De (Nova) Mensa Populari");
   d.innerHTML = `<div class="intro-libro"><div class="intro-carta"><span class="intro-attesa" aria-hidden="true"></span></div></div>
     <div class="intro-chi" hidden><button data-pf="federico">Federico</button><button data-pf="andreina">Andreina Roma</button><button data-pf="marano">Andreina Marano</button><button data-pf="altro">Altri</button></div>`;
@@ -4847,7 +4861,9 @@ async function aperturaCopertina(){
     // la copertina disegnata viene salvata sul dispositivo: dalla seconda apertura compare subito
     const conteggi = `${rs.length} ricette · ${nv} versioni`, chiave = "ricettario-copertina", ver = COPERTINA_VER + "|" + conteggi;
     let url = null; try { const c0 = JSON.parse(localStorage.getItem(chiave) || "null"); if (c0 && c0.v === ver) url = c0.url; } catch (e) {}
-    if (!url){ const c = await copertinaCanvas({ titolo: "De (Nova) Mensa Populari", conteggi, sezioni: SEZIONI, deco: true }); url = c.toDataURL("image/jpeg", 0.85); try { localStorage.setItem(chiave, JSON.stringify({ v: ver, url })); } catch (e) {} }
+    if (liv) url = null;
+    else if (!url){ const c = await copertinaCanvas({ titolo: "De (Nova) Mensa Populari", conteggi, sezioni: SEZIONI, deco: true, leggera: true }); url = c.toDataURL("image/jpeg", 0.85); COPERTINA.clear(); libera(c); try { localStorage.setItem(chiave, JSON.stringify({ v: ver, url })); } catch (e) {} }
+    if (!url) carta.innerHTML = `<div class="intro-semplice"><b>De (Nova) Mensa Populari</b><span>${esc(conteggi)}</span><small>Tocca per aprire</small></div>`; else
     carta.innerHTML = `<img src="${url}" alt="Copertina del ricettario De (Nova) Mensa Populari. Tocca per aprire.">`;
   } catch (e) {}
   const mostra = () => { if (!chi.hidden) return; chi.hidden = false; d.classList.add("chi-on"); requestAnimationFrame(() => chi.classList.add("su")); chi.querySelector("button").focus(); };
@@ -4858,7 +4874,8 @@ async function aperturaCopertina(){
     impostaProfilo(b.dataset.pf); if (location.hash === "#elettrodomestici" && b.dataset.pf === "altro") location.hash = "";
     route(); COPERTINA.clear();
     d.classList.add("apri"); document.body.classList.remove("intro-on");
-    const fine = () => d.remove(); d.addEventListener("animationend", e => { if (e.target === d.querySelector(".intro-libro")) fine(); }); setTimeout(fine, 1600);
+    if (liv) d.classList.add("semplice");
+    const fine = () => { d.remove(); setTimeout(() => APERTURA.fine(), 1500); }; d.addEventListener("animationend", e => { if (e.target === d.querySelector(".intro-libro")) fine(); }); setTimeout(fine, 1600);
   });
 }
 function chiediProfilo(){ try { if (sessionStorage.getItem("ricettario-chiesto")) return; } catch (e) {}
@@ -6173,6 +6190,8 @@ function manoNoise(seed){
     const a = h(xi, yi), b = h(xi + 1, yi), c = h(xi, yi + 1), d = h(xi + 1, yi + 1), t = a + (b - a) * xf;
     return t + ((c + (d - c) * xf) - t) * yf - 0.5; };
 }
+// svuota i canvas che non servono più
+function libera(...cs){ cs.forEach(c => { if (c) c.width = c.height = 0; }); }
 // rende "a mano" quello che è disegnato in nero su src: bordi mossi (poco, armonici), inchiostro non uniforme, colore
 function manoRuvido(src, fs, colore = "#2f6b4f", onda = 0.03, inch = 0.2, ruv = 1, opac = 1){
   const W = src.width, H = src.height, S = src.getContext("2d").getImageData(0, 0, W, H).data;
@@ -6224,7 +6243,8 @@ async function manoRiga(testo, colore = "#2f6b4f", fs = 140, deco = false, spess
   }
   const out = manoRuvido(src, fs, colore, 0.03, inch, ruv, opac);
   // gli scarabocchi del titolo restano con l'inchiostro di sempre
-  if (deco) out.getContext("2d").drawImage(manoRuvido(srcD, fs, "#2f6b4f"), 0, 0);
+  if (deco){ const sc = manoRuvido(srcD, fs, "#2f6b4f"); out.getContext("2d").drawImage(sc, 0, 0); libera(sc); }
+  libera(src, srcD);
   // tx/tw: dove sta il testo dentro l'immagine (frazioni dell'altezza), per centrarlo e misurarlo senza gli scarabocchi
   return { url: out.toDataURL("image/png"), canvas: out, ratio: W / H, pad: pad / H, base: base / H, tx: (pad + L) / H, tw: tw / H };
 }
@@ -6265,18 +6285,18 @@ const SCARABOCCHI = {
   }
 };
 async function manoDisegno(nome, n = 520){
-  const key = "✏" + nome; if (MANO.has(key)) return MANO.get(key);
+  const key = "✏" + (n === 520 ? "" : n + ":") + nome; if (MANO.has(key)) return MANO.get(key);
   await manoFont();
   const src = document.createElement("canvas"); src.width = n; src.height = n;
   const g = src.getContext("2d"); g.strokeStyle = "#000"; g.fillStyle = "#000"; g.lineWidth = n * 0.022; g.lineCap = "round"; g.lineJoin = "round";
   SCARABOCCHI[nome](g, n);
-  const out = manoRuvido(src, n * 0.3, "#2f6b4f", 0);
+  const out = manoRuvido(src, n * 0.3, "#2f6b4f", 0); libera(src);
   MANO.set(key, out); return out;
 }
 
 /* ---------- Copertina: quaderno a quadretti, cornici, tovaglia, titolo e scarabocchi a mano ----------
    Disegnata su canvas in mm (A4) e usata uguale nel PDF e all'apertura dell'app. Le scritte stanno sulle righe dei quadretti. */
-const COPERTINA = new Map(), COPERTINA_VER = "2026-11-11d";
+const COPERTINA = new Map(), COPERTINA_VER = "2026-12-30";
 // prepara (con l'inchiostro delle copertine) e scrive nel PDF una riga a mano centrata sulla riga di base y
 async function manoCop(testi){ for (const t of new Set(testi)) if (t && !MANO.has("cop:" + t)){ try { const r = await manoRiga(t, "#376c54", 140, false, 0.038, 0.112, 1.01, 0.92); if (r) MANO.set("cop:" + t, r); } catch (e) {} } }
 function manoCopPdf(doc, t, x, y, hMax, maxW){ const M = MANO.get("cop:" + t); if (!M){ doc.setFont("times", "italic"); doc.setFontSize(hMax * 1.4); doc.setTextColor(...C.green); doc.text(pdfText(t), x, y, { align: "center" }); return hMax; } const h = Math.min(hMax, maxW / M.tw); doc.addImage(M.url, "PNG", x - (M.tx + M.tw / 2) * h, y - M.base * h, M.ratio * h, h, "cop:" + t, "FAST"); return h; }
@@ -6287,9 +6307,9 @@ function vociLibro(S, recipes){ return recipes.flatMap(r => { if (!hasDims(r)) r
   DIMS(r).forEach(d => { if (d.solo && !sets[d.key]) sets[d.key] = [d.items[0].id]; }); // scelta che il profilo non vede: quella di serie
   return combos(r, sets).map(sc => ({ r, cid: sc, qs, label: r.titolo + " (" + (qs ? sceltaItems(r, sc).filter((it, k) => DIMS(r)[k].key !== "q").map(it => it.nome).join(", ") : sceltaNome(r, sc)) + ")" })); }); }
 function dosiQuantita(r, cid, qs){ const d = DIMS(r).find(x => x.key === "q"); return qs.map(q => { const it = d.items.find(i => i.id === q); return conCond(r, { ...cid, q }, () => it.nome + ": " + allIng(r).filter(i => !i.base).map(i => `${fmt(i.qta)} g di ${i.nome.toLowerCase()}`).join(", ") + ` · acqua ${fmt(q)} g · ${durR(r)}`, false); }); }
-async function copertinaCanvas({ titolo, conteggi = "", sezioni, deco = false, disegno = null, menu = false, sottotitolo = "" }){
-  const key = JSON.stringify([titolo, conteggi, sezioni, deco, disegno, menu, sottotitolo]); if (COPERTINA.has(key)) return COPERTINA.get(key);
-  const s = 6, c = document.createElement("canvas"); c.width = 210 * s; c.height = 297 * s;
+async function copertinaCanvas({ titolo, conteggi = "", sezioni, deco = false, disegno = null, menu = false, sottotitolo = "", leggera = false }){
+  const key = JSON.stringify([titolo, conteggi, sezioni, deco, disegno, menu, sottotitolo, leggera]); if (COPERTINA.has(key)) return COPERTINA.get(key);
+  const s = leggera ? 4.5 : 6, FS = leggera ? 84 : 140, c = document.createElement("canvas"); c.width = 210 * s; c.height = 297 * s;
   const g = c.getContext("2d"); g.scale(s, s);
   g.fillStyle = "#faf6ec"; g.fillRect(0, 0, 210, 297);
   // quadretti da 5 mm, come il quaderno delle elementari
@@ -6302,7 +6322,7 @@ async function copertinaCanvas({ titolo, conteggi = "", sezioni, deco = false, d
   g.strokeStyle = "#b08d3e"; g.lineWidth = 0.3; g.strokeRect(13.5, 13.5, 183, 270);
   if (!menu){
   // immagine sempre uguale: 160 × 96 mm, sempre nello stesso punto
-    const img = await svgPng(copertinaSvg(sezioni, disegno), 1750, 1050);
+    const img = await svgPng(copertinaSvg(sezioni, disegno), leggera ? 800 : 1750, leggera ? 480 : 1050);
     g.fillStyle = "#faf6ec"; g.fillRect(22.5, 61, 165, 101);
     if (img){ const im = new Image(); await new Promise(r => { im.onload = r; im.onerror = r; im.src = img; }); g.drawImage(im, 25, 63.5, 160, 96); }
     g.strokeStyle = "#b08d3e"; g.lineWidth = 0.5; g.strokeRect(22.5, 61, 165, 101);
@@ -6310,11 +6330,12 @@ async function copertinaCanvas({ titolo, conteggi = "", sezioni, deco = false, d
   // scritta a mano appoggiata sulla riga y (base), centrata, larga al massimo maxW (solo il testo; gli scarabocchi possono uscire)
   const scrivi = async (t, y, hMax, maxW, conDeco = false) => {
     // stesso inchiostro dei titoli nell'app (verde un po' spento, tratto 0,038, inchiostro leggermente vario)
-    const k = "cop:" + (conDeco ? "✶" : "") + t;
-    if (!MANO.has(k)){ try { const r = await manoRiga(t, "#376c54", 140, conDeco, 0.038, 0.112, 1.01, 0.92); if (r) MANO.set(k, r); } catch (e) {} }
+    const k = (leggera ? "int:" : "cop:") + (conDeco ? "✶" : "") + t;
+    if (!MANO.has(k)){ try { const r = await manoRiga(t, "#376c54", FS, conDeco, 0.038, 0.112, 1.01, 0.92); if (r) MANO.set(k, r); } catch (e) {} }
     const M = MANO.get(k); if (!M) return;
     const h = Math.min(hMax, maxW / M.tw), x = 105 - (M.tx + M.tw / 2) * h;
     g.drawImage(M.canvas, x, y - M.base * h, M.ratio * h, h);
+    if (leggera){ libera(M.canvas); MANO.delete(k); }
   };
   if (!deco || menu) await scrivi("De (Nova) Mensa Populari", 43.5, 16, 68);
   // menù: niente immagine, "Menù" al centro del foglio e sotto, se c'è, il nome scelto all'esportazione
@@ -6322,7 +6343,7 @@ async function copertinaCanvas({ titolo, conteggi = "", sezioni, deco = false, d
   else await scrivi(titolo, sottotitolo ? 184 : 188.5, deco ? 34 : 28, 160, true); // scarabocchi sul titolo in tutte le copertine
   if (!menu && sottotitolo) await scrivi(sottotitolo, 203, 12, 150);
   if (conteggi) await scrivi(conteggi, 203.5, 8.5, 90);
-  const dis = async (n, x, y, w) => { const d = await manoDisegno(n); g.drawImage(d, x, y, w, w); };
+  const dis = async (n, x, y, w) => { const d = await manoDisegno(n, leggera ? 260 : 520); g.drawImage(d, x, y, w, w); if (leggera){ libera(d); MANO.delete("✏260:" + n); } };
   await dis("pentola", 17, 15, 42); await dis("fumetto", 146, 13, 48);
   await dis("posate", 19, 230, 46); await dis("pizza", 146, 232, 46);
   COPERTINA.set(key, c); return c;
@@ -6332,7 +6353,7 @@ async function manoTitoloApp(){
   const h = app.querySelector("h1 .mano"); if (!h) return;
   const t = h.textContent, parole = t.split(/\s+/).filter(Boolean);
   // inchiostro meno saturo (verde-grigio da pennarello) e tratto più marcato, con l'inchiostro che varia di più
-  for (const w of parole) if (!MANO.has("app:" + w)){ try { const r = await manoRiga(w, "#376c54", 140, false, 0.038, 0.112, 1.01, 0.92); if (r) MANO.set("app:" + w, r); } catch (e) { return; } }
+  for (const w of parole) if (!MANO.has("app:" + w)){ try { const r = await manoRiga(w, "#376c54", 140, false, 0.038, 0.112, 1.01, 0.92); if (r){ libera(r.canvas); r.canvas = null; MANO.set("app:" + w, r); } } catch (e) { return; } }
   if (!h.isConnected || h.textContent !== t || !parole.every(w => MANO.has("app:" + w))) return;
   h.classList.add("mano-img"); h.setAttribute("aria-label", t);
   h.innerHTML = parole.map(w => { const M = MANO.get("app:" + w); return `<img src="${M.url}" alt="" style="aspect-ratio:${M.ratio};margin-left:${-M.pad * 1.75}em;margin-right:${-M.pad * 1.75 + 0.32}em">`; }).join("");
