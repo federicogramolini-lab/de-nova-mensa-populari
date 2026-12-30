@@ -4335,6 +4335,25 @@ const RICETTE = [
     P({ nome: "Lievitazione fino al raddoppio", min: 45, max: 60 }, f[q + 2]) ]);
   r.note.push("Con uno stampo grande (per esempio 15 × 15 × 31 cm) i 25 minuti di cottura non bastano: conta 45–55 minuti, copri con un foglio di alluminio quando è dorato e sforna quando al cuore arriva a 92–94 °C.");
 
+  // pan brioche tutto a mano (30/12/2026): niente planetaria, quindi niente limite di peso
+  r.altreScelte[0].items.push({ id: "mano", nome: "Tutto a mano, con le pieghe", ingredienti: [], note: [
+    "All'inizio l'impasto è molto appiccicoso: è normale. Non aggiungere farina, usa il tarocco e le mani unte; dopo ogni riposo diventa più facile.",
+    "A mano viene soffice, un po' meno filante che in planetaria. Con dosi grandi (oltre 1 kg di impasto) dividilo in due pezzi solo per incorporare il burro e batterlo: si stanca meno il braccio. Poi riuniscili prima del frigo."] });
+  const M = (x, mano) => x && x.sc === "impasto" ? { ...x, mano } : { sc: "impasto", mano, altro: x };
+  const st = r.strumenti.findIndex(x => x && x.casa === "fede"); r.strumenti[st] = M(r.strumenti[st], null);
+  const MANI = [
+    "In una ciotola grande sciogli il lievito nel latte a temperatura ambiente. Aggiungi lo zucchero, l'uovo sbattuto e il water roux freddo, e mescola con la frusta finché è liscio.",
+    "Aggiungi la farina tutta insieme e mescola con un cucchiaio o con il tarocco 2–3 minuti, solo finché non vedi più farina asciutta. Copri e lascia riposare 30 minuti: in questo tempo il glutine si forma da solo e ti risparmia gran parte del lavoro.",
+    "Aggiungi il sale e il burro molto morbido, un pezzetto alla volta. Incorporalo stringendo l'impasto fra le dita e ripiegandolo su se stesso nella ciotola: prima sembra rompersi, poi in 4–5 minuti torna unito.",
+    "Rovescialo sul piano senza farina e lavoralo 6–8 minuti: sollevalo con le mani, sbattilo sul piano, allungalo verso di te e ripiegalo in avanti, aiutandoti con il tarocco. Fermati quando è più liscio e si stacca quasi dal piano: non deve essere perfetto. Se si attacca troppo o si scalda, lascialo riposare 5 minuti coperto e riprendi.",
+    "Metti l'impasto in una ciotola unta, coprilo e tienilo in frigo 15 minuti: il burro si rassoda e le pieghe vengono senza strappare." ];
+  [1, 2, 3, k, k + 1].forEach((n, i) => { p[n] = M(p[n], MANI[i]); });
+  p[k + 2] = M(p[k + 2], GIRO + " Copri e lascia riposare 30 minuti a temperatura ambiente. Fai così tre giri, uno ogni 30 minuti. Se dopo il terzo l'impasto si allarga ancora molto e non tiene la forma, fanne un quarto.");
+  p[k + 3] = M(p[k + 3], "Dopo l'ultimo giro copri e lascia lievitare fino al raddoppio, ancora 45–60 minuti: guarda il volume, non l'orologio.");
+  const fi = f.findIndex(x => x.nome === "Impasto");
+  f[fi] = M(f[fi], [{ nome: "Mescolare a mano", min: 5 }, { nome: "Riposo dell'impasto grezzo", min: 30 }, { nome: "Incorporare il burro e lavorare sul piano", min: 10, max: 15 }]);
+  [{ nome: "Riposo in frigo", min: 15 }, { nome: "Tre giri di pieghe, uno ogni 30 minuti", min: 90, max: 120 }, { nome: "Lievitazione fino al raddoppio", min: 45, max: 60 }].forEach((x, i) => { f[fi + 1 + i] = M(f[fi + 1 + i], x); });
+
   // PANE IN CASSETTA
   r = R("pane-in-cassetta"); p = r.procedimento; r.scDip = true;
   r.altreScelte.push(scelta("Tutto in planetaria", ["Con le pieghe si impasta pochissimo: la mollica viene un po' meno fitta e regolare che con l'impasto lungo, ma il pane è ugualmente soffice."]));
@@ -4388,7 +4407,7 @@ const IMPASTI_GRANDI = {
   "pasta-frolla-claudia": { modo: "separa", da: /planetaria/i, fine: "Avvolgi ogni impasto nella pellicola e mettilo in frigo: niente pieghe, la frolla va lavorata il meno possibile." }
 };
 function impastiGrandi(r, f){
-  const c = IMPASTI_GRANDI[r.id], chi = cucina(); if (!c || !(chi === "federico" || chi === "marano")) return null;
+  const c = IMPASTI_GRANDI[r.id], chi = cucina(); if (!c || !(chi === "federico" || chi === "marano") || (r.scelta && r.scelta.impasto === "mano")) return null;
   const ing = r.gruppi.filter(g => !/spennellare|condimento|ungere|spolvero|teglia|tortiera|farcitura/i.test(g.nome)).flatMap(g => g.ingredienti).filter(i => i.qta);
   const peso = ing.reduce((s, i) => s + (nutrGrammi(i, i.qta * f) || 0), 0), farina = ing.reduce((s, i) => s + (/^(farina|semola)/i.test(i.nome) ? i.qta * f : 0), 0);
   const n = Math.ceil(Math.max(farina / (chi === "marano" ? 910 : 900), chi === "marano" ? 0 : peso / 1300) - 0.01);
