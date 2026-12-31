@@ -4338,7 +4338,7 @@ const RICETTE = [
     P({ nome: "Riposo in frigo", min: 10, max: 15 }, f[q]),
     P({ nome: "Tre giri di pieghe, uno ogni 30 minuti", min: 90 }, f[q + 1]),
     P({ nome: "Lievitazione fino al raddoppio", min: 45, max: 60 }, f[q + 2]) ]);
-  r.note.push("Con uno stampo grande (per esempio 15 × 15 × 31 cm) i 25 minuti di cottura non bastano: conta 45–55 minuti, copri con un foglio di alluminio quando è dorato e sforna quando al cuore arriva a 92–94 °C.");
+  r.note.push("I 25 minuti valgono solo per lo stampo da plumcake della ricetta. Se il tuo è più grande scrivi le sue misure in «Dosi e quantità»: cambiano da soli temperatura, ripiano, tempo e passaggi. In ogni caso è cotto solo quando al cuore arriva a 94 °C.");
 
   // pan brioche tutto a mano (30/12/2026): niente planetaria, quindi niente limite di peso
   r.altreScelte[0].items.push({ id: "mano", nome: "Tutto a mano, con le pieghe", ingredienti: [], note: [
@@ -4436,8 +4436,34 @@ function impastiGrandi(r, f){
     : (pieghe ? ". Con i riposi e le pieghe diventano uno solo." : ", copri e lascia riposare 10–15 minuti (in frigo se l'impasto si è scaldato). Poi fai due o tre giri di pieghe, uno ogni 15 minuti, finché l'impasto è uno solo."));
   return { n, peso, farina, titolo, perche, primo, dopo, consiglio: c.modo === "unisci" && !perTeglia && haPieghe && !pieghe ? "Per unirli ti conviene scegliere «Con le pieghe» nel menù Impasto." : "" };
 }
+/* PAN BRIOCHE IN STAMPI GRANDI (31/12/2026): cottura secondo lo stampo scelto. Medio: oltre 950 g di impasto o 12,5 cm di lato; grande: oltre 1,4 kg o 14,5 cm. */
+function livStampo(r, f){
+  if (r.id !== "pan-brioche-water-roux" || !r.cont || !state.tg || !state.tg[r.id] || Math.abs(tgFactor(r) - f) > 1e-6) return null;
+  const t = tgState(r), g = tgPerPan(r), lato = t.forma === "tonda" ? t.d : Math.min(t.a, t.b);
+  return g > 1400 || lato >= 14.5 ? { gr: true, temp: "170 °C", min: 60, max: 75, kwh: [1.4, 1.8], foglio: "25–30", togli: "45" }
+    : g > 950 || lato >= 12.5 ? { gr: false, temp: "180 °C", min: 40, max: 50, kwh: [1.0, 1.25], foglio: "20–25", togli: "30" } : null;
+}
+function cuociStampo(r, f){
+  if (r.id !== "pan-brioche-water-roux") return;
+  if (!r._cotStd) r._cotStd = { cottura: r.cottura, energia: r.energia, fase: r.fasi.find(x => x.nome === "Cottura") };
+  const L = livStampo(r, f), S = r._cotStd, tempo = L ? `${L.min}–${L.max} min` : "";
+  r.cottura = !L ? S.cottura : { tipo: "forno", gen: { dettaglio: `Forno statico ${L.temp}`, extra: `Ripiano basso, ${tempo}, 94 °C al cuore` }, dettaglio: `Statico ${L.temp}`, preriscaldo: S.cottura.preriscaldo, forno: [{ fase: "Cottura", funzione: "Statico", temp: L.temp, ripiano: "1", tempo }] };
+  r.energia = !L ? S.energia : [{ app: "forno", kwh: L.kwh, come: `preriscaldamento e ${L.min}–${L.max} minuti a ${L.temp} statico` }];
+  r.fasi = r.fasi.map(x => x.nome === "Cottura" ? (L ? { ...S.fase, min: L.min, max: L.max } : S.fase) : x);
+}
+function passiStampo(r, f, p){
+  const L = livStampo(r, f); if (!L) return p;
+  const ch = tgChiuso(r), sonda = V({ casa: "fede", si: "la sonda FANTAST", no: "un termometro da cucina" });
+  const forno = V({ casa: "forno", si: `Cuoci nel forno già caldo in Statico a ${L.temp}, ripiano 1`, ma: `Cuoci nel forno in Statico a ${L.temp}, quando la spia del termostato si è spenta, sul ripiano 1`, no: `Cuoci nel forno statico già caldo a ${L.temp}, sul ripiano più basso` });
+  const cottura = [
+    `${forno}, per ${L.min}–${L.max} minuti: più in basso il fondo si cuoce bene e la parte sopra resta lontana dalla resistenza. ` + (ch ? `Togli il coperchio dopo ${L.togli} minuti.` : `Dopo ${L.foglio} minuti, quando la superficie è dorata, coprila con un foglio di alluminio appoggiato, senza chiuderlo.`),
+    `Controlla la cottura con ${sonda}, infilata dall'alto fino al centro del pane${ch ? " dopo aver tolto il coperchio" : ""}, senza toccare lo stampo: è pronto a 94 °C. Non fidarti del colore: uno stampo alto fuori è dorato molto prima che il centro e il fondo siano cotti. Se non ci arriva, continua 5 minuti alla volta.`,
+    "Sforna e togli subito il pane dallo stampo, con i guanti: se ci resta dentro il vapore bagna il fondo e il pane collassa. Rimettilo in forno senza stampo, sulla griglia, 5–10 minuti: i lati e il fondo si asciugano e tengono la forma.",
+    "Lascialo raffreddare su una griglia, coricato su un lato e girandolo ogni 15 minuti nella prima ora. Aspetta almeno 3 ore prima di tagliarlo: da caldo la mollica sembra cruda anche se è cotta." ];
+  return p.flatMap(x => /^Cuoci nel forno/.test(x) ? cottura : /^Metti i 3 pezzi/.test(x) && !ch ? [x + " Con uno stampo grande guarda l'altezza, non l'orologio: inforna quando l'impasto arriva a 2–3 cm dal bordo. Se lo supera è troppo lievitato e in forno può cedere."] : [x]);
+}
 function passiDi(r, f){
-  const p = VL(r.procedimento), g = impastiGrandi(r, f); if (!g) return p;
+  const p = passiStampo(r, f, VL(r.procedimento)), g = impastiGrandi(r, f); if (!g) return p;
   const c = IMPASTI_GRANDI[r.id], a = Math.max(0, p.findIndex(x => c.da.test(x))); let b = c.a ? p.findIndex(x => c.a.test(x)) : a; if (b < a) b = a;
   return [...p.slice(0, a), g.primo, ...p.slice(a, b + 1), g.dopo, ...p.slice(b + 1)];
 }
@@ -4614,6 +4640,73 @@ const CONSERVA = {
   "frullato-veggie": { a: "No.", f: "Meglio berlo subito; al massimo fino al giorno dopo.", z: "No.", r: "Frullalo di nuovo qualche secondo prima di berlo." }
 };
 function conservaDi(r){ const sc = hasDims(r) ? (r.scelta || {}) : {}; for (const v of Object.values(sc)) if (CONSERVA[r.id + "|" + v]) return CONSERVA[r.id + "|" + v]; return CONSERVA[r.id] || null; }
+/* PORTARLA IN UN'ALTRA CASA (31/12/2026): p = cosa fare a casa, v = in viaggio, l = là; fr: 1 = va tenuta al freddo (aggiunge le regole di sicurezza). Chiavi come CONSERVA. */
+const PORTA = {
+  "arrosto-scottona-vino-rosso|arrosto": { fr: 1, p: "Cuocilo tutto a casa e lascialo intero: 20 minuti nella pentola chiusa, poi su un piatto a raffreddare. Mettilo in frigo e affettalo solo quando è ben freddo, dopo un paio d'ore: fette da mezzo centimetro, pulite. La salsa falla subito, frullando verdure e fondo; lasciala un po' lenta, perché scaldandola si restringe.", v: "Le fette in una teglia o in un contenitore basso, coperte di salsa così non si asciugano. Porta anche un barattolo di brodo.", l: "In forno a 120–150 °C, nella teglia ben coperta, 20–25 minuti, oppure in un tegame coperto a fuoco basso, 15–20 minuti, con un mestolo di brodo. La salsa deve appena sobbollire: se bolle forte la carne si indurisce. Non versare la salsa calda su fette fredde di frigo: dentro restano fredde." },
+  "arrosto-scottona-vino-rosso|stracotto": { fr: 1, p: "Cuocilo tutto a casa e fai subito la salsa, un po' lenta. Non affettarlo: lascialo a pezzi grossi.", v: "I pezzi nella loro salsa, in un contenitore basso. Porta anche un barattolo di brodo.", l: "In un tegame coperto a fuoco basso, 20–25 minuti, con un mestolo di brodo. Se vuoi sfilacciarlo, fallo solo da caldo." },
+  "brasato": { fr: 1, p: "Cuocilo tutto a casa, anche il giorno prima: migliora. Taglialo a fette da freddo e frulla subito il sugo.", v: "Le fette coperte dal loro sugo, in un contenitore basso.", l: "In un tegame coperto a fuoco basso, 15–20 minuti, con un goccio d'acqua o di brodo. Il purè o la polenta falli là." },
+  "ribs-forno": { fr: 1, p: "Cuocile a casa fino a quando sono morbide, senza l'ultima glassatura. Lasciale in pezzi interi, non separare le costine.", v: "Avvolte nella carta forno e poi in un contenitore; la salsa in un barattolo a parte.", l: "In forno a 160 °C coperte, 20–25 minuti; poi spennella la salsa e finisci scoperte 5–10 minuti a 200 °C. Separa le costine solo in tavola." },
+  "scaloppine": { fr: 1, p: "Meglio farle là: ci vogliono 10 minuti. A casa puoi battere le fettine e pesare gli ingredienti. Se le cuoci prima, tieni il sughetto abbondante.", v: "Crude e battute, separate da carta forno, e infarinale solo al momento. Se già cotte, coperte dal sughetto.", l: "Crude: come da ricetta. Cotte: in padella coperta a fuoco basso, 3–4 minuti, con un cucchiaio d'acqua." },
+  "costoletta-di-vitello": { fr: 1, p: "Impanala a casa e friggila là: già fritta perde la croccantezza.", v: "Cruda e impanata, distesa in un contenitore con carta forno tra un pezzo e l'altro.", l: "Friggila al momento. Se l'hai già fritta: forno a 200 °C su una griglia, 6–8 minuti, mai in microonde." },
+  "bistecca-padella-acciaio": { fr: 1, p: "Da fare là: scaldata si cuoce troppo. Se hai solo il forno di casa, fai prima la cottura lenta del reverse searing e lascia la crosta per dopo.", v: "Cruda, ben avvolta. Tirala fuori dal frigo prima di cuocerla come dice la ricetta.", l: "Cottura in padella al momento. Già cotta è buona fredda, a fettine sottili." },
+  "insalata-fassona-balsamico": { fr: 1, p: "Lava e asciuga l'insalata e prepara il condimento. La carne condiscila solo all'ultimo.", v: "Carne, insalata e condimento in tre contenitori separati.", l: "Componi il piatto al momento e servilo subito. Non si scalda." },
+  "fassona-peperoni": { fr: 1, p: "Cuoci i peperoni a casa. La carne tagliala e cuocila là: riscaldata si indurisce.", v: "Peperoni e carne cruda in due contenitori separati e ben chiusi.", l: "Scalda i peperoni in padella, tienili da parte, salta la carne pochi minuti e unisci tutto." },
+  "frittata-patate-senza-uova": { fr: 1, p: "Falla tutta a casa e lasciala raffreddare intera, su una griglia.", v: "Intera, in un contenitore basso o su un piatto avvolto nella pellicola.", l: "In padella coperta a fuoco medio-basso, 4–5 minuti per lato, o in forno a 180 °C per 10–12 minuti. Tagliala dopo." },
+  "frittata-albumi-zucchine": { fr: 1, p: "Falla tutta a casa e lasciala raffreddare intera.", v: "Intera, in un contenitore chiuso.", l: "È buona anche fredda. Per scaldarla: padella coperta a fuoco basso, 3–4 minuti, oppure forno a 160 °C per 8–10 minuti." },
+  "uova-tegamino-acciaio": { fr: 1, p: "Da fare là: non si riscaldano.", v: "Porta le uova crude nel loro cartone.", l: "Cuocile al momento. La tua padella d'acciaio potresti doverla portare." },
+  "ragu-bolognese": { fr: 1, p: "Fallo tutto a casa, anche il giorno prima: migliora.", v: "In un barattolo o contenitore chiuso, da solo. Mai già unito alla pasta.", l: "In un pentolino a fuoco basso con un goccio di brodo o d'acqua, 10 minuti, finché bolle piano. La pasta cuocila là." },
+  "gnocchi-di-patate|base": { fr: 1, p: "Fai gli gnocchi a casa e congelali crudi, distanziati su un vassoio infarinato: in frigo anneriscono e si attaccano.", v: "Congelati, in un sacchetto dentro la borsa termica. Se si scongelano si attaccano: vanno rimessi subito in freezer.", l: "Buttali ancora congelati nell'acqua che bolle, pochi alla volta. Pronti quando salgono a galla." },
+  "gnocchi-di-patate|ragu-stracotto": { fr: 1, p: "Fai a casa il ragù, anche il giorno prima, e gli gnocchi, che congeli crudi distanziati su un vassoio.", v: "Ragù in un contenitore, gnocchi congelati in un sacchetto a parte.", l: "Scalda il ragù piano con un goccio di brodo, 10–15 minuti. Cuoci gli gnocchi ancora congelati e uniscili al ragù al momento." },
+  "gnocchi-di-patate|pomodoro-basilico": { fr: 1, p: "Fai a casa il sugo e gli gnocchi, che congeli crudi distanziati su un vassoio. Il basilico tienilo fresco.", v: "Sugo in un contenitore, gnocchi congelati in un sacchetto a parte, basilico a foglie intere.", l: "Scalda il sugo, cuoci gli gnocchi ancora congelati e uniscili al momento. Il basilico spezzalo alla fine." },
+  "pasta-fresca-uovo": { fr: 0, p: "Fai la pasta a casa e stendila o fai i nidi su un vassoio con la semola. Il condimento a parte.", v: "In giornata sul vassoio, coperta con un canovaccio, meglio in frigo o nella borsa termica se ha le uova. Se è per il giorno dopo, portala congelata.", l: "Cuocila là in acqua bollente salata. Da congelata non scongelarla: conta 1–2 minuti in più." },
+  "carbonara-monosilio": { fr: 1, p: "Da fare là: la crema d'uovo non si riscalda. A casa puoi fare il guanciale croccante e grattugiare il pecorino.", v: "Guanciale e il suo grasso in un barattolo, pecorino in un altro, uova intere nel guscio.", l: "Scalda appena il guanciale, cuoci la pasta e fai la crema al momento." },
+  "aglio-olio-peperoncino-battisti": { fr: 0, p: "Da fare là: è pronta nel tempo della pasta.", v: "Porta gli ingredienti: aglio, peperoncino, prezzemolo e un buon olio.", l: "Fai tutto al momento." },
+  "spaghetti-pomodoro-freddi": { fr: 1, p: "Prepara a casa il condimento. La pasta cuocila là: scolata prima assorbe tutto.", v: "Condimento in un contenitore chiuso, basilico a foglie intere.", l: "Cuoci la pasta e condiscila al momento. Il condimento non si scalda." },
+  "pasta-pollo-funghi": { fr: 1, p: "Fai a casa il condimento di pollo e funghi, tenendolo un po' lento. La pasta cuocila là.", v: "Condimento in un contenitore, da solo.", l: "Scaldalo in padella con un goccio d'acqua o di latte finché fuma bene anche il pollo, 5–6 minuti, poi salta la pasta appena scolata." },
+  "pasta-lenticchie": { fr: 1, p: "Fai a casa le lenticchie e fermati prima di mettere la pasta, che assorbirebbe tutto il liquido.", v: "Lenticchie in un contenitore, pasta cruda a parte e un barattolo di brodo.", l: "Porta a bollore le lenticchie con il brodo e cuoci lì la pasta." },
+  "spaghettoni-cavolo-nero": { fr: 1, p: "Fai a casa la crema di cavolo nero e le briciole. La pasta cuocila là.", v: "Crema in un barattolo; briciole in un altro, ben asciutte, a temperatura ambiente.", l: "Scalda appena la crema con un po' d'acqua della pasta, salta gli spaghettoni e metti le briciole alla fine." },
+  "pastina-speck-zafferano": { fr: 1, p: "Da fare là: è pronta in pochi minuti e riscaldata si compatta. A casa puoi tagliare lo speck.", v: "Speck e formaggi in contenitori chiusi, zafferano nella sua bustina, brodo in un barattolo.", l: "Cuoci e manteca al momento." },
+  "minestrone-di-verdure": { fr: 1, p: "Fallo tutto a casa, anche il giorno prima, senza pasta né riso.", v: "In un contenitore a chiusura ermetica, non pieno fino all'orlo.", l: "In pentola a fuoco medio finché bolle. Pasta o riso cuocili là." },
+  "brodo-cappone": { fr: 1, p: "Fallo tutto a casa, filtralo e raffreddalo in fretta con la pentola nell'acqua fredda. Togli il grasso da freddo.", v: "In bottiglie o barattoli ben chiusi; il cappone a parte, coperto con un po' di brodo.", l: "Porta il brodo a bollore, poi abbassa. Il cappone scaldalo nel brodo a fuoco basso, 10–15 minuti." },
+  "pappa-pomodoro": { fr: 1, p: "Falla tutta a casa: riposata è più buona. Tienila un po' morbida, il pane continua ad assorbire.", v: "In un contenitore chiuso; olio e basilico a parte.", l: "Tiepida: pentolino a fuoco basso con un goccio d'acqua. Olio a crudo e basilico alla fine." },
+  "toast-zuppa-cipolle": { fr: 1, p: "Fai a casa la zuppa di cipolle. Il toast montalo là: già pronto si inzuppa.", v: "Cipolle, formaggio e pane separati.", l: "Scalda le cipolle in un pentolino, monta il toast e cuocilo al momento." },
+  "mattonella-furba": { fr: 1, p: "Cuocila a casa e lasciala raffreddare intera, su una griglia.", v: "Intera, nella teglia o in un contenitore. Tagliala là.", l: "In forno a 180 °C, 10–12 minuti. È buona anche tiepida." },
+  "pure-di-patate": { fr: 1, p: "Fallo a casa tenendolo più morbido del solito, perché raffreddandosi si rassoda.", v: "In un contenitore basso, con la pellicola a contatto. Porta un po' di latte e di burro.", l: "In un pentolino a fuoco basso con latte caldo e una noce di burro, mescolando 5–8 minuti." },
+  "verdure-fondo-carne": { fr: 1, p: "Lessale a casa lasciandole un minuto più dure, passale in acqua fredda e asciugale. Il salto in padella fallo là.", v: "In un contenitore con carta da cucina sul fondo; il fondo della carne o il condimento a parte.", l: "In padella a fuoco medio-alto con il condimento, 3–4 minuti, senza coperchio." },
+  "maionese-aglio-orsino": { fr: 1, p: "Falla a casa il giorno stesso: ha l'uovo crudo.", v: "In un barattolo chiuso, sempre al freddo: mai fuori dalla borsa termica.", l: "Mescolala e servila. Tirala fuori solo quando si mangia e butta quella rimasta fuori." },
+  "maionese-senza-olio": { fr: 1, p: "Falla tutta a casa.", v: "In un barattolo chiuso, al freddo.", l: "Mescolala e, se si è addensata, aggiungi un cucchiaino d'acqua fredda." },
+  "senape": { fr: 0, p: "Falla a casa, anche giorni prima: migliora.", v: "In un barattolo chiuso. Per il viaggio non serve il freddo; una volta aperta va in frigo.", l: "Mescolala e servila, non si scalda." },
+  "pizza-tonda": { fr: 0, p: "Meglio cuocerla là. A casa fai l'impasto e i panetti; se là il forno è debole, porta basi già cotte con il pomodoro.", v: "Panetti in un contenitore chiuso e infarinato, distanziati, nella borsa termica; condimenti a parte, già sgocciolati. Le basi cotte: fredde, una sull'altra con carta forno.", l: "Panetti: 2–3 ore fuori dal frigo, poi stendi e cuoci. Basi cotte: condisci e forno caldo al massimo, 5–7 minuti." },
+  "pizza-pala": { fr: 0, p: "Puoi cuocere a casa solo la base con il pomodoro o bianca, un paio di minuti in meno, e finirla là.", v: "Base fredda e intera, avvolta in un canovaccio; formaggi e condimenti a parte, al freddo.", l: "Condisci e metti in forno a 250 °C su una teglia già calda, 5–7 minuti." },
+  "pizza-pala|mortadella": { fr: 0, p: "Cuoci a casa la base senza farcitura.", v: "Base fredda e intera, avvolta in un canovaccio; mortadella e burrata a parte, nella borsa termica.", l: "Scalda la base in forno a 220 °C per 5 minuti, aprila e farciscila solo al momento." },
+  "pizza-teglia-malati-di-pizza": { fr: 0, p: "Cuocila a casa senza il formaggio, un paio di minuti in meno, e lasciala raffreddare su una griglia: nella teglia si ammolla sotto.", v: "Fredda, intera o a metà, avvolta in un canovaccio; il formaggio a parte, al freddo.", l: "Metti il formaggio e scaldala in forno a 220 °C su una teglia già calda, 6–8 minuti. Tagliala dopo." },
+  "focaccia-barese": { fr: 0, p: "Cuocila a casa e lasciala raffreddare su una griglia.", v: "Intera, in un canovaccio o in un sacchetto di carta. Mai chiusa da calda nella plastica.", l: "Forno a 200 °C, 5 minuti. In giornata è buona anche così." },
+  "pan-brioche-water-roux": { fr: 0, p: "Cuocilo a casa, anche il giorno prima.", v: "Freddo e intero, in un sacchetto per alimenti chiuso. Taglialo là.", l: "Così com'è, oppure 5 minuti in forno a 150 °C, avvolto nella carta forno." },
+  "pane-in-cassetta": { fr: 0, p: "Cuocilo a casa, anche il giorno prima.", v: "Freddo e intero, in un sacchetto chiuso.", l: "Affettalo là e, se vuoi, tosta le fette." },
+  "pane-senza-impasto": { fr: 0, p: "Cuocilo a casa e lascialo raffreddare del tutto, almeno 2 ore.", v: "Intero, in un sacchetto di carta o in un canovaccio. Mai nella plastica: la crosta si ammorbidisce.", l: "Forno a 200 °C, 5–8 minuti, e la crosta torna croccante. Taglialo dopo." },
+  "panettone-gastronomico": { fr: 1, p: "Cuocilo il giorno prima e taglialo a dischi da freddo. Farciscilo a casa solo se lo mangi in giornata, al massimo poche ore prima.", v: "Farcito: intero, avvolto stretto nella pellicola, sempre al freddo. Non farcito: in un sacchetto a temperatura ambiente, con i ripieni a parte nella borsa termica.", l: "Taglialo a spicchi al momento. Tiralo fuori dal frigo 15–20 minuti prima, non scaldarlo." },
+  "crema-pasticcera": { fr: 1, p: "Falla a casa e raffreddala in fretta.", v: "In un contenitore con la pellicola a contatto, sempre al freddo.", l: "Mescolala con la frusta finché torna liscia e usala. Non si scalda." },
+  "pasta-frolla-claudia": { fr: 0, p: "Cuoci i biscotti a casa.", v: "Freddi, in una scatola di latta, con carta forno tra gli strati.", l: "Pronti così." },
+  "pasta-frolla-claudia|marmellata": { fr: 0, p: "Cuoci la crostata a casa, anche il giorno prima.", v: "Fredda, dentro la tortiera, che la protegge. Non serve il frigo.", l: "Sformala e tagliala là." },
+  "pasta-frolla-claudia|crema": { fr: 1, p: "Cuocila a casa e raffreddala del tutto.", v: "Dentro la tortiera, sempre al freddo.", l: "Lasciala in frigo fino al dolce. Sformala e tagliala là, non si scalda." },
+  "sbrisolona-nocciole": { fr: 0, p: "Falla a casa, anche giorni prima.", v: "Fredda, in una scatola rigida: è fragile.", l: "Spezzala con le mani in tavola." },
+  "sbrisolona-nocciole|ricotta-cioccolato": { fr: 1, p: "Falla a casa, anche il giorno prima, e raffreddala del tutto.", v: "Dentro la tortiera, sempre al freddo.", l: "Tirala fuori dal frigo 15–20 minuti prima e tagliala là." },
+  "pancake": { fr: 0, p: "Falli a casa, oppure porta gli ingredienti secchi già mescolati e fai la pastella là.", v: "Freddi e impilati, con carta forno in mezzo, in un contenitore chiuso; al freddo se passano più di poche ore.", l: "In padella a fuoco medio 1 minuto per lato, oppure impilati in forno a 160 °C, coperti, 6–8 minuti." },
+  "crepes": { fr: 1, p: "Falle a casa, anche il giorno prima. Farciscile là.", v: "Vuote, impilate e avvolte nella pellicola; il ripieno a parte.", l: "In padella calda 20–30 secondi per lato, poi farcisci. Con un ripieno salato: in forno a 180 °C, 10–12 minuti." },
+  "granola": { fr: 0, p: "Falla a casa, anche giorni prima.", v: "Fredda, in un barattolo ermetico.", l: "Pronta così. Latte o yogurt aggiungili solo al momento." },
+  "plumcake-senza-yogurt": { fr: 0, p: "Cuocilo a casa, anche il giorno prima.", v: "Freddo e intero, avvolto nella pellicola o nello stampo.", l: "Taglialo là. Non serve scaldarlo." },
+  "crema-cioccolato-light": { fr: 1, p: "Falla a casa e raffreddala.", v: "In un barattolo chiuso, al freddo.", l: "Mescolala bene e servila." },
+  "latte-vegetale": { fr: 1, p: "Fallo e filtralo a casa.", v: "Freddo di frigo, in una bottiglia di vetro ben chiusa.", l: "Agitalo prima di usarlo e rimettilo in frigo." },
+  "test-veggie": { fr: 1, p: "Fallo e filtralo a casa.", v: "Freddo di frigo, in una bottiglia ben chiusa.", l: "Agitalo prima di usarlo." },
+  "bevande-golose": { fr: 1, p: "Falle a casa il giorno stesso.", v: "Fredde, in una bottiglia ben chiusa.", l: "Agita bene e servi. Se le vuoi calde, pentolino a fuoco basso mescolando." },
+  "succhi-veggie": { fr: 1, p: "Meglio berli appena fatti. Se li porti, falli all'ultimo.", v: "In una bottiglia piena fino all'orlo e ben chiusa.", l: "Agita e servi subito, freddi." },
+  "frullato-veggie": { fr: 1, p: "Meglio berlo appena fatto: si separa in fretta.", v: "Freddo, in una bottiglia ben chiusa.", l: "Agitalo forte e bevilo subito." }
+};
+const PORTA_FREDDO = "Quello che cuoci va in frigo entro 2 ore dalla cottura. In viaggio usa una borsa termica con i panetti ghiacciati e rimetti tutto in frigo appena arrivi: mai più di 2 ore in tutto fuori dal freddo.";
+const PORTA_CALDO = "Un piatto già cotto deve arrivare a 74 °C al centro: deve fumare anche dentro. Salse, zuppe e brodi vanno portati a bollore. Scalda solo quello che mangi, una volta sola.";
+const PORTA_LAB = [["p", "Cosa fare a casa"], ["v", "In viaggio"], ["l", "Quando arrivi"], ["s", "Il freddo"], ["c", "Quando scaldi"]];
+function portaDi(r){ const sc = hasDims(r) ? (r.scelta || {}) : {}; let x = PORTA[r.id]; for (const v of Object.values(sc)) if (PORTA[r.id + "|" + v]){ x = PORTA[r.id + "|" + v]; break; }
+  if (!x) return null; const cibo = ["Primi", "Secondi", "Contorni", "Antipasti"].includes(r.sezione); return { p: x.p, v: x.v, l: x.l, s: x.fr ? PORTA_FREDDO : null, c: x.fr && cibo ? PORTA_CALDO : null }; }
 const CONS_LAB = [["a", "A temperatura ambiente"], ["f", "In frigo"], ["z", "In freezer"], ["r", "Come riportarla in tavola"]];
 /* testi che dipendono da più scelte insieme: {sc:"chiave", idVoce: valore, altro: valore} oppure {scf: sc => valore}; null toglie la voce */
 const PALA_T = { mortadella: { casa: { min: 9, max: 11 }, legna: { min: 8, max: 10 } }, margherita: { casa: { min: 9, max: 12 }, legna: { min: 7, max: 10 } }, patate: { casa: { min: 12, max: 15 }, legna: { min: 9, max: 12 } }, bianca: { casa: { min: 7, max: 9 }, legna: { min: 5, max: 7 } } };
@@ -4636,7 +4729,7 @@ function scRes(x, sc){
 }
 function applyCond(r, sc){
   if (!hasDims(r)) return;
-  if (!r._base) r._base = { gruppi: r.gruppi.slice(), fonte: r.fonte, proc: r.procedimento.slice(), note: (r.noteFisse || r.note || []).slice(), fasi: r.fasi.map(f => ({ ...f })), strumenti: (r.strumenti || []).slice(), energia: (r.energia || []).slice(), passi: r.piastra ? r.piastra.passi.slice() : null, attenzioni: r.piastra ? (r.piastra.attenzioni || []).slice() : null, cont: r.cont, ninja: r.ninja, img: r.img };
+  if (!r._base) r._base = { gruppi: r.gruppi.slice(), fonte: r.fonte, proc: r.procedimento.slice(), note: (r.noteFisse || r.note || []).slice(), fasi: r.fasi.map(f => ({ ...f })), strumenti: (r.strumenti || []).slice(), energia: (r.energia || []).slice(), passi: r.piastra ? r.piastra.passi.slice() : null, attenzioni: r.piastra ? (r.piastra.attenzioni || []).slice() : null, differenza: r.piastra ? r.piastra.differenza : null, cont: r.cont, ninja: r.ninja, img: r.img };
   sc = sceltaValida(r, sc || condSel(r)); r.scelta = sc; r.condScelto = sc.c;
   const its = sceltaItems(r, sc), B = r._base, cat = k => its.flatMap(i => i[k] || []);
   DIMS(r).forEach((d, k) => { const g = B.gruppi.find(x => d.key === "c" ? x.cond === true : x.cond === d.key); if (g){ g.ingredienti = its[k].ingredienti; g.nome = (g.condNome || d.label) + ": " + its[k].nome.toLowerCase(); } });
@@ -4656,7 +4749,7 @@ function applyCond(r, sc){
   r.strumenti = B.strumenti.concat(cat("strumenti"));
   r.energia = B.energia.concat(cat("energia"));
   if (r.piastra){ r.piastra.passi = cat("passiPrima").concat(B.passi, cat("passi")); r.piastra.attenzioni = B.attenzioni.concat(cat("attenzioni")); }
-  if (r.scDip){ r.procedimento = scRes(r.procedimento, sc); r.note = scRes(r.note, sc); r.fasi = scRes(r.fasi, sc); r.strumenti = scRes(r.strumenti, sc); r.energia = scRes(r.energia, sc); if (r.piastra){ r.piastra.passi = scRes(r.piastra.passi, sc); r.piastra.attenzioni = scRes(r.piastra.attenzioni, sc); if (r.piastra.differenza) r.piastra.differenza = scRes(r.piastra.differenza, sc); } if (r.cotturaSc) r.cottura = scRes(r.cotturaSc, sc); }
+  if (r.scDip){ r.procedimento = scRes(r.procedimento, sc); r.note = scRes(r.note, sc); r.fasi = scRes(r.fasi, sc); r.strumenti = scRes(r.strumenti, sc); r.energia = scRes(r.energia, sc); if (r.piastra){ r.piastra.passi = scRes(r.piastra.passi, sc); r.piastra.attenzioni = scRes(r.piastra.attenzioni, sc); if (r._base.differenza) r.piastra.differenza = scRes(r._base.differenza, sc); } if (r.cotturaSc) r.cottura = scRes(r.cotturaSc, sc); }
   const nj = its.find(i => i.ninja); if (r.ninja && nj) r.ninja.passi = nj.ninja;
   // dosi della macchina: ogni ingrediente con t:[…] prende la dose della quantità scelta (voce con k = indice)
   const qi = DIMS(r).findIndex(d => d.key === "q");
@@ -5129,7 +5222,7 @@ function renderPizze(){
 }
 
 /* ---------- Scheda ricetta ---------- */
-function tgState(r){ if (!state.tg) state.tg = {}; if (!state.tg[r.id] || (state.tg[r.id].label && state.tg[r.id].label !== r.cont.label)) state.tg[r.id] = { ...r.cont, h: 0 }; return state.tg[r.id]; }
+function tgState(r){ if (!state.tg) state.tg = {}; if (!state.tg[r.id] || (state.tg[r.id].label && state.tg[r.id].label !== r.cont.label)) state.tg[r.id] = { ...r.cont, h: 0, chiuso: false }; return state.tg[r.id]; }
 function tgUsaH(r){ const t = tgState(r); return r.cont.nome === "stampo" && t.h > 0 && r.cont.h > 0; }
 function tgArea(t){ return t.forma === "tonda" ? (t.d / 2) * (t.d / 2) * 3.14 : t.a * t.b; }
 function tgDens(r){ return r.cont.peso / (r.cont.n * tgArea(r.cont)); }
@@ -5169,7 +5262,7 @@ function menuCtxEnd(){
 function renderRecipe(r){
   const mc = state.mctx && state.mctx.rid === r.id ? findMenu(state.mctx.mid) : null;
   if (mc) menuCtxApply(r, mc); else if ((r.altreScelte || []).some(x => x.solo)) applyCond(r, condSel(r)); // dopo un PDF per un'altra cucina la scelta va rimessa
-  const f = state.factor[r.id] || 1;
+  const f = state.factor[r.id] || 1; cuociStampo(r, f);
   const porz = r.porzioni * f;
   const step = r.porzioniStep || (r.porzioni >= 4 ? 1 : 0.5);
   const dec = step < 1 ? 1 : 0;
@@ -5290,6 +5383,7 @@ function renderRecipe(r){
       <details class="sez-r"${sezAttr("proc")}><summary><span class="ninja-chip ind-chip">Procedimento</span> ${(n => n === 1 ? "1 passaggio" : n + " passaggi")(passiDi(r, f).length)}</summary>
         <ol class="steps">${passiDi(r, f).map(s => `<li><span>${esc(s)}</span></li>`).join("")}</ol></details>
       ${conservaDi(r) ? `<details class="sez-r conserva"${sezAttr("cons")}><summary><span class="ninja-chip ind-chip">Conservazione</span> Come conservarla</summary><ul>${CONS_LAB.filter(([k]) => conservaDi(r)[k]).map(([k, l]) => `<li${k === "r" ? ' class="cons-r"' : ""}><b>${l}:</b> ${esc(V(conservaDi(r)[k]))}</li>`).join("")}</ul></details>` : ""}
+      ${(pt => pt ? `<details class="sez-r conserva porta"${sezAttr("porta")}><summary><span class="ninja-chip ind-chip">Da portare</span> Portarla in un'altra casa</summary><ul>${PORTA_LAB.filter(([k]) => pt[k]).map(([k, l]) => `<li><b>${l}:</b> ${esc(pt[k])}</li>`).join("")}</ul></details>` : "")(portaDi(r))}
       ${r.note && r.note.length ? `<details class="sez-r notes"${sezAttr("note")}><summary><span class="ninja-chip ind-chip">Note</span> ${r.note.length === 1 ? "1 nota" : r.note.length + " note"}</summary><ul>${r.note.map(n => `<li>${esc(n)}</li>`).join("")}</ul></details>` : ""}
       <div class="actions">
         <button class="btn" id="pdf" ${downloads ? "" : "disabled"}>
@@ -5434,6 +5528,7 @@ function newPdf(){
 const C = { green: [47,107,79], ink: [29,38,34], grey: [93,107,100], red: [184,67,46], gold: [176,141,62], soft: [236,243,238], cream: [250,246,236], line: [205,212,207], band: [246,248,246] };
 
 function writeRecipe(P, r, f){
+  cuociStampo(r, f);
   const { doc } = P;
   P.h1(`${r.sezione}${r.sottosezione ? " - " + r.sottosezione : ""}`, r.titolo);
   if (DOT) P.para(DOT === "casa" ? "Per la cucina di Federico: forno IKEA, piano a induzione IKEA MATMÄSSIG e Ninja Foodi" : DOT === "andreina" ? "Per la cucina di Andreina, a Roma: forno IKEA MATTRADITION e piano a induzione IKEA MATMÄSSIG" : DOT === "marano" ? "Per la cucina di Andreina, a Marano: forno Miele H 618, piano a gas Miele e planetaria Kenwood Chef XL Elite" : "Per una cucina qualsiasi", 9, "italic", C.green);
@@ -5496,6 +5591,7 @@ function writeRecipe(P, r, f){
   }
   if (r.ninja && showNinja()){ P.y += 2; if (r.ninja.ok){ P.h2("Nel Ninja Foodi SP101EU"); P.para(`Funzione ${r.ninja.funzione} - ${r.ninja.temp} - ${r.ninja.tempo}`, 10, "bold", C.green); P.para(r.ninja.contenitore, 9.5, "normal", C.ink); r.ninja.passi.forEach((x, k) => P.para(`${k + 1}. ${x}`, 9.5, "normal", C.ink, 2)); } else { P.para(`Ninja Foodi SP101EU: non adatta. ${r.ninja.motivo}`, 8.5, "italic", C.grey); } }
   if (conservaDi(r)){ P.y += 2; P.h2("Come conservarla"); CONS_LAB.filter(([k]) => conservaDi(r)[k]).forEach(([k, l]) => P.para(`${l}: ${V(conservaDi(r)[k])}`, 10, "normal", C.ink, 2)); }
+  const pt = portaDi(r); if (pt){ P.y += 2; P.h2("Portarla in un'altra casa"); PORTA_LAB.filter(([k]) => pt[k]).forEach(([k, l]) => P.para(`${l}: ${pt[k]}`, 10, "normal", C.ink, 2)); }
   if (r.note && r.note.length){
     P.y += 2; P.h2("Note");
     r.note.forEach(n => { doc.setFont("times", "italic"); doc.setFontSize(10.5); const L = doc.splitTextToSize(pdfText(n), P.CW - 6); P.need(L.length * 4.6 + 2); const y0 = P.y; P.para(n, 10.5, "italic", C.grey, 6, 1.35, "times"); doc.setDrawColor(...C.gold); doc.setLineWidth(0.8); doc.line(P.M + 1.5, y0 - 3.4, P.M + 1.5, Math.max(y0 - 3.4, P.y - 4)); P.y += 1.5; });
@@ -6804,7 +6900,7 @@ function dishSc(m, r){ return hasDims(r) ? sceltaValida(r, dishCfg(m, r).sc || r
 // teglia o stampo della versione scelta nel menù (può cambiare da una versione all'altra)
 function dishCont(m, r){ return hasDims(r) ? conCond(r, dishSc(m, r), () => r.cont, false) : r.cont; }
 function dishTgOwn(m, r){ const t = dishCfg(m, r).tg || {}, c = dishCont(m, r); return t.lab && c && t.lab !== c.label ? {} : t; }
-function dishTg(m, r){ const c = dishCont(m, r); if (!c) return null; const t = dishCfg(m, r).tg || {}; return { ...c, h: 0, ...(t.lab && t.lab !== c.label ? {} : t), label: c.label }; }
+function dishTg(m, r){ const c = dishCont(m, r); if (!c) return null; const t = dishCfg(m, r).tg || {}; return { ...c, h: 0, chiuso: false, ...(t.lab && t.lab !== c.label ? {} : t), label: c.label }; }
 /* esegue fn(f) con la ricetta impostata come nel menù (scelte, teglia) e f = fattore delle dosi */
 function conDish(m, r, fn, conTitolo = false){
   if (!state.tg) state.tg = {};
@@ -6815,9 +6911,9 @@ function conDish(m, r, fn, conTitolo = false){
       const c = dishCfg(m, r), pr = c.pronti || {}, savedF = r.fasi;
       if (Object.values(pr).some(Boolean)) r.fasi = (r.fasi || []).filter(x => !(x.sub && pr[x.sub]));
       const f = r.cont ? tgFactor(r) : perPersone(r) ? (c.persone || menuPersone(m)) / r.porzioni : (c.porz || r.porzioni) / r.porzioni;
-      try { return fn(f); } finally { r.fasi = savedF; }
+      cuociStampo(r, f); try { return fn(f); } finally { r.fasi = savedF; }
     }, conTitolo);
-  } finally { if (had) state.tg[r.id] = old; else delete state.tg[r.id]; }
+  } finally { if (had) state.tg[r.id] = old; else delete state.tg[r.id]; cuociStampo(r, state.factor[r.id] || 1); }
 }
 function dishDose(m, r){ return conDish(m, r, f => r.cont ? tgText(r) : `${fmt(r.porzioni * f)} ${porzLabel(r, r.porzioni * f)}`); }
 function qtaTxt(q){ return [...q].map(([u, v]) => { if (u.startsWith("#") || PEZZI[u]){ const n = Math.max(1, Math.ceil(v - 0.05)), l = PEZZI[u] ? uLab(u, n) : contaNum(u.slice(1), n); return `${n}${l ? " " + l : ""}`; } return `${fmt(v)} ${u}`; }).join(" + "); }
