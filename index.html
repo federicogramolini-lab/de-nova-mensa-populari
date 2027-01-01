@@ -230,6 +230,7 @@ a{color:inherit}
 .rc .big{font-family:var(--display);font-weight:800;font-size:22px;line-height:1.1;font-variant-numeric:tabular-nums}
 .rc .sub{font-size:14px;color:var(--muted)}
 .rc ul{margin:0;padding-left:18px;font-size:15px}
+.dosi-warn ul{margin:6px 0 0;padding-left:18px}
 .warn{background:var(--tomato-soft);border-left:4px solid var(--tomato);border-radius:0 12px 12px 0;padding:12px 14px;margin-bottom:18px;font-size:15px}
 .warn b{color:var(--tomato)}
 .warn ul{margin:6px 0 0;padding-left:18px}
@@ -565,6 +566,21 @@ function tondaCuoci(agg){
 const TONDA_FIN = "Taglia e servi subito.";
 const TONDA_NEXT = { sc: "forno", casa: "Inforna la pizza successiva quando la pietra è tornata calda, dopo 5 minuti.", legna: "Prima della pizza successiva ravviva appena la fiamma e controlla che la platea sia tornata in temperatura." };
 
+// Panettone gastronomico: il latte sta nel gruppo in cui si usa (gel e impasto), non in un gruppo a parte
+function panettoneGruppi(latte, k){ return [
+  { nome: "Gel", ingredienti: [
+    { nome: "Farina 0 forte", nota: "14% di proteine", qta: 50, u: "g", k: ["Farina 0"] },
+    { nome: latte, qta: 200, u: "g", k: [k] } ] },
+  { nome: "Impasto", ingredienti: [
+    { nome: "Farina 0 forte", nota: "14% di proteine (va bene anche la Manitoba)", qta: 840, u: "g", k: ["Farina 0"] },
+    { nome: latte, qta: 140, u: "g", k: [k] },
+    { nome: "Lievito di birra fresco", qta: 20, u: "g", k: ["Lievito di birra"] },
+    { nome: "Uova intere", nota: "fredde di frigo", qta: 5, u: "", k: ["Uova"] },
+    { nome: "Tuorli", qta: 2, u: "", k: ["Uova"] },
+    { nome: "Zucchero", qta: 100, u: "g", k: ["Zucchero"] },
+    { nome: "Sale fino", qta: 20, u: "g" },
+    { nome: "Burro", nota: "morbido, a pezzetti", qta: 230, u: "g", k: ["Burro"] } ] }
+]; }
 const RICETTE = [
   {
     id: "pizza-teglia-malati-di-pizza", img: "margherita",
@@ -867,14 +883,14 @@ const RICETTE = [
       ] },
       { key: "forno", label: "Forno", items: [
         { id: "casa", nome: "Forno di casa", nascondi: true, ingredienti: [],
-          fasi: [{ nome: { casa: "forno", si: "Preriscaldamento rapido con la pietra + 20 minuti", ma: "Preriscaldamento con la pietra + 20 minuti", no: "Preriscaldamento con la pietra + 20 minuti" }, min: 40, max: 50, parallelo: true }, { scf: sc => ({ nome: sc.c === "bianca" ? "Cottura" : "Cottura in due fasi", ...PALA_T[sc.c || "mortadella"].casa }) }],
+          fasi: [{ nome: { casa: "forno", si: "Preriscaldamento rapido con la pietra + 20 minuti", ma: "Preriscaldamento con la pietra + 20 minuti", no: "Preriscaldamento con la pietra + 20 minuti" }, min: 40, max: 50, parallelo: true }, { scf: sc => { const t = PALA_T[sc.c || "mortadella"].casa; return { nome: "Cottura delle pizze, una alla volta", min: t.min * 6 + 25, max: t.max * 6 + 25 }; } }],
           strumenti: ["Pietra refrattaria (o una teglia rovesciata)"],
-          energia: [{ app: "forno", kwh: [1.1, 1.4], come: "preriscaldamento a 250 °C con la pietra, 20 minuti di attesa e cottura di una pizza" }],
+          energia: [{ app: "forno", kwh: [2.4, 2.9], come: "preriscaldamento a 250 °C con la pietra, 20 minuti di attesa e cottura di sei pizze" }],
           procedimento: [
             { casa: "forno", si: "Almeno 45 minuti prima di infornare, durante l'appretto, metti sul ripiano 1 (il più basso) la pietra refrattaria o una teglia rovesciata. Accendi il forno in Preriscaldamento rapido (9 scatti) a 250 °C, poi passa alla funzione Pizza (7 scatti), 250 °C. Dopo il segnale aspetta altri 20 minuti: la pietra deve scaldarsi bene.", ma: "Almeno 45 minuti prima di infornare, durante l'appretto, metti sul ripiano 1 (il più basso) la pietra refrattaria o una teglia rovesciata. Accendi il forno in Statico a 250 °C. Quando si spegne la spia del termostato aspetta altri 20 minuti: la pietra deve scaldarsi bene.", no: "Almeno 45 minuti prima di infornare, durante l'appretto, metti sul ripiano più basso la pietra refrattaria o una teglia rovesciata e accendi il forno statico al massimo (250 °C). Quando è in temperatura aspetta altri 20 minuti: la pietra deve scaldarsi bene." }
           ] },
         { id: "legna", nome: "Forno a legna", ingredienti: [],
-          fasi: [{ nome: "Accendere e scaldare il forno a legna (2–3 ore)", min: 120, max: 180, parallelo: true }, { scf: sc => ({ nome: sc.c === "bianca" ? "Cottura sulla platea" : "Cottura sulla platea in due fasi", ...PALA_T[sc.c || "mortadella"].legna }) }],
+          fasi: [{ nome: "Accendere e scaldare il forno a legna (2–3 ore)", min: 120, max: 180, parallelo: true }, { scf: sc => ({ nome: sc.c === "bianca" ? "Cottura sulla platea" : "Cottura sulla platea in due fasi", min: PALA_T[sc.c || "mortadella"].legna.min * 6, max: PALA_T[sc.c || "mortadella"].legna.max * 6 }) }],
           strumenti: ["Paletta tonda per girare la pizza", "Spazzola per la platea", "Termometro a infrarossi (se ce l'hai)"],
           procedimento: [
             "Accendi il forno a legna 2–3 ore prima di infornare: dipende dal forno, quindi annota quanto ci mette il tuo. Quando è ben caldo sposta la brace di lato, pulisci la platea con la spazzola e tieni una fiamma bassa.",
@@ -963,7 +979,7 @@ const RICETTE = [
       ]}
     ],
     procedimento: [
-      "Versa la farina in una ciotola. In una ciotolina sciogli il lievito di birra in 50 g dell'acqua, mescolando con un cucchiaino.",
+      "Versa la farina in una ciotola. In una ciotolina sciogli il lievito di birra in circa un sesto dell'acqua, mescolando con un cucchiaino.",
       "Versa l'acqua con il lievito nella farina e inizia a impastare. Aggiungi il sale e poi l'acqua rimasta, poco alla volta, per scioglierlo: se la versi tutta insieme l'impasto diventa troppo appiccicoso.",
       "Impasta con le mani fino a un composto omogeneo, poi aggiungi lo zucchero e continua a impastare. Con la planetaria: gancio a velocità 1 per 5 minuti, poi velocità 2 per circa 2 minuti.",
       "Porta l'impasto sul piano e lavoralo con le mani finché è liscio. Dagli una forma a palla, spolvera con poca farina e copri con un canovaccio pulito. Lascia lievitare 1 ora lontano da correnti d'aria.",
@@ -987,7 +1003,7 @@ const RICETTE = [
     sezione: "Lievitati", sottosezione: "Pan brioche",
     fonte: { nome: "Pastigioca con Simone su YouTube", url: "https://www.youtube.com/watch?v=9jW9Dj0CvHc" },
     porzioni: 1, unitaPorzioni: ["stampo","stampi"], porzioniStep: 1,
-    cont: { nome: "stampo", label: "impasto", forma: "rett", a: 30, b: 11, d: 22, n: 1, peso: 768, h: 8, chiuso: { gl: 260, regola: "con il coperchio si usa meno impasto, 250–270 g per litro di stampo", nota: "Con il coperchio: fai lievitare finché l'impasto arriva a circa 1 cm dal bordo, poi chiudi e inforna. Conta 5–10 minuti in più di cottura e togli il coperchio solo alla fine." }, regola: "per pane e pan brioche in stampo aperto si usano 280–320 g di impasto per litro di stampo" },
+    cont: { nome: "stampo", label: "impasto", forma: "rett", a: 30, b: 11, d: 22, n: 1, peso: 768, h: 8, chiuso: { gl: 260, regola: "con il coperchio si usa meno impasto, 250–270 g per litro di stampo", nota: "Con il coperchio: fai lievitare finché l'impasto arriva a circa 1 cm dal bordo, poi chiudi e inforna. Tempo di cottura e passaggi qui sotto sono già quelli per lo stampo chiuso." }, regola: "per pane e pan brioche in stampo aperto si usano 280–320 g di impasto per litro di stampo" },
     fasi: [
       { nome: "Water roux", min: 5 },
       { nome: "Raffreddamento del water roux", min: 30 },
@@ -999,10 +1015,10 @@ const RICETTE = [
       { nome: "Formatura delle chiocciole", min: 10 },
       { nome: "Seconda lievitazione nello stampo", min: 120 },
       { nome: "Preriscaldamento forno", min: 15, parallelo: true },
-      { nome: "Cottura", min: 25 }
+      { nome: "Cottura", min: 30, max: 35 }
     ],
     cottura: { tipo: "forno", gen: { dettaglio: "Forno statico 180 °C", extra: "" }, dettaglio: "Statico 180 °C", preriscaldo: "Aspetta il segnale acustico", forno: [
-      { fase: "Cottura", funzione: "Statico", temp: "180 °C", ripiano: "2", tempo: "25 min" }
+      { fase: "Cottura", funzione: "Statico", temp: "180 °C", ripiano: "2", tempo: "30–35 min" }
     ] },
     piastra: {
       zona: "Il water roux in un pentolino sulla zona più piccola",
@@ -1015,7 +1031,7 @@ const RICETTE = [
     },
     ninja: { ok: false, motivo: "Il pan brioche lievita nello stampo da plumcake ben oltre i 7,5 cm di spazio tra la griglia e la resistenza del Ninja: brucerebbe sopra. Meglio il forno di casa." },
     strumenti: ["Pentolino e frusta", { casa: "fede", si: "Planetaria Ariete Moderna con il gancio (o a mano)", kw: "Planetaria Kenwood Chef XL Elite con il gancio impastatore (o a mano)", no: "Planetaria con gancio (o a mano)" }, "Ciotola oliata e pellicola", "Tarocco e mattarello", "Stampo da plumcake", "Pennello da cucina"],
-    energia: [{ app: "forno", kwh: [0.75, 0.85], come: "preriscaldamento e 25 minuti a 180 °C statico (il water roux sul piano consuma pochissimo)" }],
+    energia: [{ app: "forno", kwh: [0.75, 0.85], come: "preriscaldamento e 30–35 minuti a 180 °C statico (il water roux sul piano consuma pochissimo)" }],
     gruppi: [
       { nome: "Water roux", ingredienti: [
         { nome: "Farina 00", qta: 20, u: "g", k: ["Farina 00"] },
@@ -1031,8 +1047,8 @@ const RICETTE = [
         { nome: "Lievito di birra fresco", qta: 8, u: "g", k: ["Lievito di birra"] }
       ]},
       { nome: "Per spennellare", ingredienti: [
-        { nome: "Uovo intero", qta: 1, u: "", k: ["Uova"] },
-        { nome: "Latte", nota: "circa 1 cucchiaio", qta: 15, u: "g", k: ["Latte intero"] }
+        { nome: "Tuorlo", nota: "basta anche per uno stampo grande", qta: 1, u: "", k: ["Uova"], pennello: 4 },
+        { nome: "Latte", nota: "circa 1 cucchiaio", qta: 15, u: "g", k: ["Latte intero"], pennello: 4 }
       ]}
     ],
     procedimento: [
@@ -1046,8 +1062,8 @@ const RICETTE = [
       "Rovescia l'impasto su un piano infarinato e dividilo con il tarocco in 3 pezzi uguali, pesandoli. Chiudi ogni pezzo a sacchetto, forma un panino, copri con un panno e lascia riposare 15 minuti.",
       "Appiattisci ogni pezzo a ovale con la punta delle dita, infarina appena e stendilo con il mattarello a circa 4 mm di spessore, a forma di grossa lingua. Ripiega un terzo verso il centro, sovrapponi il lato destro, giralo verso di te, chiudi la parte alta verso il centro, sigilla i bordi e arrotola piano: ottieni una chiocciola.",
       "Metti i 3 pezzi ben ravvicinati nello stampo da plumcake, con la chiusura verso un lato. Se lo stampo non è molto antiaderente, prima imburralo e infarinalo leggermente. Copri con pellicola e lascia lievitare circa 2 ore, fino al raddoppio.",
-      "Sbatti l'uovo con il latte e spennella la superficie in modo uniforme. Se vuoi, aggiungi dei semi.",
-      { casa: "forno", si: "Cuoci nel forno già caldo in Statico a 180 °C, ripiano 2, per 25 minuti. Sforna, togli subito dallo stampo e lascia raffreddare.", ma: "Cuoci nel forno in Statico a 180 °C, quando la spia del termostato si è spenta, sul ripiano 2 per 25 minuti. Sforna, togli subito dallo stampo e lascia raffreddare.", no: "Cuoci nel forno statico già caldo a 180 °C, a metà altezza, per 25 minuti. Sforna, togli subito dallo stampo e lascia raffreddare." }
+      "Sbatti il tuorlo con il latte e spennella la superficie in modo uniforme. Se vuoi, aggiungi dei semi.",
+      { casa: "forno", si: "Cuoci nel forno già caldo in Statico a 180 °C, ripiano 2, per 30–35 minuti, finché al cuore arriva a 94 °C: infila la sonda dall'alto fino al centro. Se sopra scurisce troppo coprilo con un foglio di alluminio. Sforna, togli subito dallo stampo e lascia raffreddare.", ma: "Cuoci nel forno in Statico a 180 °C, quando la spia del termostato si è spenta, sul ripiano 2 per 30–35 minuti, finché al cuore arriva a 94 °C: infila la sonda dall'alto fino al centro. Se sopra scurisce troppo coprilo con un foglio di alluminio. Sforna, togli subito dallo stampo e lascia raffreddare.", no: "Cuoci nel forno statico già caldo a 180 °C, a metà altezza, per 30–35 minuti, finché al cuore arriva a 94 °C: infila la sonda dall'alto fino al centro. Se sopra scurisce troppo coprilo con un foglio di alluminio. Sforna, togli subito dallo stampo e lascia raffreddare." }
     ],
     note: [
       "Si impasta anche a mano. Rispetta tutti i riposi e le lievitazioni: è da lì che viene la sofficità.",
@@ -1067,7 +1083,7 @@ const RICETTE = [
       { nome: "Preriscaldamento forno (a impasto tolto)", min: 15 },
       { nome: "Cottura", min: 55, max: 65 }
     ],
-    cont: { nome: "stampo", label: "impasto", forma: "rett", a: 30, b: 10, d: 22, n: 1, peso: 845, h: 10, chiuso: { gl: 260, regola: "con il coperchio si usa meno impasto, 250–270 g per litro di stampo", nota: "Con il coperchio: fai lievitare finché l'impasto arriva a circa 1 cm dal bordo, poi chiudi e inforna. Conta 5–10 minuti in più di cottura e togli il coperchio solo alla fine." }, regola: "per pane e pan brioche in stampo aperto si usano 280–320 g di impasto per litro di stampo" },
+    cont: { nome: "stampo", label: "impasto", forma: "rett", a: 30, b: 10, d: 22, n: 1, peso: 845, h: 10, chiuso: { gl: 260, regola: "con il coperchio si usa meno impasto, 250–270 g per litro di stampo", nota: "Con il coperchio: fai lievitare finché l'impasto arriva a circa 1 cm dal bordo, poi chiudi e inforna. Tempo di cottura e passaggi qui sotto sono già quelli per lo stampo chiuso." }, regola: "per pane e pan brioche in stampo aperto si usano 280–320 g di impasto per litro di stampo" },
     ninja: { ok: false, motivo: "Il pane lievita nello stampo ben oltre i 7,5 cm di spazio tra la griglia e la resistenza del Ninja: brucerebbe sopra. Meglio il forno di casa." },
     cottura: { tipo: "forno", gen: { dettaglio: "Forno statico 185 °C", extra: "Parte medio-bassa, 55–65 min" }, dettaglio: "Statico 185 °C", preriscaldo: "Preriscalda a impasto tolto e aspetta il segnale acustico", forno: [
       { fase: "Lievitazione", funzione: "Forno spento, luce accesa", temp: "circa 28–30 °C", ripiano: "", tempo: "circa 2 h" },
@@ -1103,8 +1119,8 @@ const RICETTE = [
       "Fai delle pieghe all'impasto e stendilo a rettangolo: il lato lungo deve essere uguale a quello dello stampo.",
       "Arrotola l'impasto su se stesso, \"stirandolo\" mentre lo arrotoli.",
       "Metti il filone nello stampo oliato e lascialo lievitare nel forno spento con la luce accesa (circa 28–30 °C) per circa due ore.",
-      { casa: "forno", si: "Quando è lievitato, togli lo stampo e preriscalda il forno in Statico a 185 °C. Al segnale inforna sul ripiano 2 e cuoci 55–65 minuti: se la crosta sopra è dorata il pane è pronto, altrimenti continua finché non lo diventa.", ma: "Quando è lievitato, togli lo stampo e preriscalda il forno in Statico a 185 °C. Quando si spegne la spia del termostato inforna sul ripiano 2 e cuoci 55–65 minuti: se la crosta sopra è dorata il pane è pronto, altrimenti continua finché non lo diventa.", no: "Quando è lievitato, togli lo stampo e preriscalda il forno statico a 185 °C. Inforna nella parte medio-bassa e cuoci 55–65 minuti: se la crosta sopra è dorata il pane è pronto, altrimenti continua finché non lo diventa." },
-      "Lascia raffreddare il pane nello stampo se non vuoi una crosta dura, fuori dallo stampo se la preferisci."
+      { casa: "forno", si: "Quando è lievitato, togli lo stampo e preriscalda il forno in Statico a 185 °C. Al segnale inforna sul ripiano 2 e cuoci 55–65 minuti: è pronto quando la crosta è dorata e la sonda al centro segna 94–96 °C. Se scurisce prima, coprilo con un foglio di alluminio.", ma: "Quando è lievitato, togli lo stampo e preriscalda il forno in Statico a 185 °C. Quando si spegne la spia del termostato inforna sul ripiano 2 e cuoci 55–65 minuti: è pronto quando la crosta è dorata e la sonda al centro segna 94–96 °C. Se scurisce prima, coprilo con un foglio di alluminio.", no: "Quando è lievitato, togli lo stampo e preriscalda il forno statico a 185 °C. Inforna nella parte medio-bassa e cuoci 55–65 minuti: è pronto quando la crosta è dorata e la sonda al centro segna 94–96 °C. Se scurisce prima, coprilo con un foglio di alluminio." },
+      "Togli subito il pane dallo stampo e lascialo raffreddare su una gratella: se resta dentro, il vapore bagna il fondo. Se vuoi la crosta morbida coprilo con un canovaccio pulito."
     ],
     note: []
   },
@@ -1366,7 +1382,7 @@ const RICETTE = [
       ]}
     ],
     procedimento: [
-      { casa: "induzione", si: "Metti una pentola capiente con circa 3 kg d'acqua (1 kg ogni 100 g di pasta) sulla zona grande e porta a bollore con il Boost, poi scendi a livello 7. Sala con 10 g di sale grosso per kg d'acqua.", no: "Metti sul fuoco una pentola capiente con circa 3 kg d'acqua (1 kg ogni 100 g di pasta) e porta a bollore. Sala con 10 g di sale grosso per kg d'acqua." },
+      { casa: "induzione", si: "Metti una pentola capiente con l'acqua (1 kg ogni 100 g di pasta) sulla zona grande e porta a bollore con il Boost, poi scendi a livello 7. Sala con 10 g di sale grosso per kg d'acqua.", no: "Metti sul fuoco una pentola capiente con l'acqua (1 kg ogni 100 g di pasta) e porta a bollore. Sala con 10 g di sale grosso per kg d'acqua." },
       "Pulisci il guanciale: togli la cotenna con un coltello seghettato, poi la parte scura sotto e la crosta di sale e pepe della stagionatura, che in padella brucerebbe e darebbe amaro. Deve restare solo la parte bianca e rosa.",
       "Taglia il guanciale a fette di circa mezzo centimetro e poi a cubetti regolari: tagli uguali cuociono in modo uniforme.",
       { casa: "induzione", si: { padella: true,
@@ -2186,7 +2202,7 @@ const RICETTE = [
           "In un'altra ciotola lavora la ricotta con lo zucchero a velo fino a una crema liscia, poi unisci il cioccolato.",
           "Fodera la tortiera con carta forno. Versa circa due terzi delle briciole e premile appena con le dita, alzandole un poco sul bordo.",
           "Stendi la crema di ricotta lasciando libero un centimetro dal bordo e coprila con le briciole rimaste, senza schiacciarle.",
-          { casa: "forno", si: "Preriscalda il forno in Statico (2 scatti) a 180 °C. Al segnale inforna sul ripiano 2 e cuoci circa 25 minuti; se la superficie non è ancora asciutta, lasciala altri 5–10 minuti.", ma: "Preriscalda il forno in Statico a 180 °C. Quando si spegne la spia del termostato inforna sul ripiano 2 e cuoci circa 25 minuti; se la superficie non è ancora asciutta, lasciala altri 5–10 minuti.", no: "Cuoci in forno statico già caldo a 180 °C, a metà altezza, per circa 25 minuti; se la superficie non è ancora asciutta, lasciala altri 5–10 minuti." },
+          { casa: "forno", si: "Preriscalda il forno in Statico (2 scatti) a 180 °C. Al segnale inforna sul ripiano 2 e cuoci 25–35 minuti, finché la superficie è asciutta.", ma: "Preriscalda il forno in Statico a 180 °C. Quando si spegne la spia del termostato inforna sul ripiano 2 e cuoci 25–35 minuti, finché la superficie è asciutta.", no: "Cuoci in forno statico già caldo a 180 °C, a metà altezza, per 25–35 minuti, finché la superficie è asciutta." },
           "Lasciala raffreddare del tutto nella tortiera, meglio ancora qualche ora in frigo: il ripieno si rassoda e si taglia a fette pulite."
         ],
         note: ["Se la ricotta è molto umida, lasciala scolare in un colino in frigo per qualche ora: il ripieno resta più compatto."] }
@@ -2304,7 +2320,7 @@ const RICETTE = [
         procedimento: [
           IND(PAD("Scalda la padella d'acciaio vuota sulla zona grande a livello 4–5 per 3–4 minuti, poi scendi a livello 4 e metti l'olio, il burro, l'aglio e il rosmarino.", "Metti nella padella antiaderente l'olio, il burro, l'aglio e il rosmarino e scaldali sulla zona grande a livello 4 per 1 minuto."),
               PAD("Scalda la padella d'acciaio vuota a fuoco medio per 3–4 minuti, poi abbassa un poco e metti l'olio, il burro, l'aglio e il rosmarino.", "Metti nella padella antiaderente l'olio, il burro, l'aglio e il rosmarino e scaldali a fuoco medio per 1 minuto.")),
-          IND("Metti le scaloppine, poche per volta, e cuocile a livello 4 circa 1 minuto in tutto, girandole a metà: non devono rosolare, devono restare bianche. Toglile e tienile da parte.", "Metti le scaloppine, poche per volta, e cuocile a fuoco medio circa 1 minuto in tutto, girandole a metà: non devono rosolare, devono restare bianche. Toglile e tienile da parte."),
+          IND("Metti le scaloppine, poche per volta, e cuocile a livello 4 circa 1 minuto in tutto, girandole a metà: non devono rosolare, devono restare bianche fuori. È maiale: al centro non deve restare rosa, se serve lasciale qualche secondo in più. Toglile e tienile da parte.", "Metti le scaloppine, poche per volta, e cuocile a fuoco medio circa 1 minuto in tutto, girandole a metà: non devono rosolare, devono restare bianche fuori. È maiale: al centro non deve restare rosa, se serve lasciale qualche secondo in più. Toglile e tienile da parte."),
           IND("Versa il Marsala nel fondo di cottura, sali a livello 5 e aggiungi il brodo: lascia ridurre 2–3 minuti, finché diventa una salsina.", "Versa il Marsala nel fondo di cottura, alza un poco il fuoco e aggiungi il brodo: lascia ridurre 2–3 minuti, finché diventa una salsina."),
           IND("Togli aglio e rosmarino, rimetti le scaloppine, scendi a livello 3 e girale nella salsina per 1 minuto. Assaggia, regola di sale e pepe e servile subito.", "Togli aglio e rosmarino, rimetti le scaloppine, abbassa il fuoco e girale nella salsina per 1 minuto. Assaggia, regola di sale e pepe e servile subito.")
         ],
@@ -2500,7 +2516,7 @@ const RICETTE = [
     porzioni: 2, unitaPorzioni: ["persona","persone"],
     condLabel: "Panatura",
     fasi: [],
-    cottura: { tipo: "fornelli", gen: { dettaglio: "Fornelli, padella larga", extra: "" }, dettaglio: "Piano a induzione, padella larga", extra: "3–4 minuti per lato" },
+    cottura: { tipo: "fornelli", gen: { dettaglio: "Fornelli, padella larga", extra: "" }, dettaglio: "Piano a induzione, padella larga", extra: "4–5 minuti per lato" },
     piastra: {
       zona: "Zona grande, con una padella larga",
       passi: [],
@@ -2761,7 +2777,7 @@ const RICETTE = [
     note: [
       "Dosi controllate: l'impasto napoletano (65% d'acqua, 3% di sale, 2 g di lievito fresco per una notte in frigo) va bene così. Nel California il lievito istantaneo era 5 g: con 60–90 minuti fuori e poi fino a 24 ore in frigo è troppo e l'impasto passa di lievitazione, per questo qui 6 g di lievito fresco (2 g di istantaneo). Negli altri il lievito istantaneo è diventato fresco (1 g di istantaneo = 3 g di fresco).",
       "Nell'originale da ogni impasto escono 2 pizze grandi (la New York arriva a 40 cm): qui ne escono 3 da circa 280–290 g, larghe 30–33 cm, perché il forno di casa e la pietra non ne contengono di più grandi.",
-      "Il forno di casa arriva a 250 °C: la napoletana non diventa come quella del forno a legna (60–90 secondi), ma con la pietra ben calda viene buona. Le altre tre sono nate per forni meno caldi e vengono bene anche in casa."
+      "Il forno di casa arriva a 250 °C: la napoletana non diventa come quella del forno a legna (60–90 secondi), ma con la pietra ben calda viene buona. Le altre sono nate per forni meno caldi e vengono bene anche in casa."
     ],
     condimenti: [
       { id: "margherita", nome: "Margherita",
@@ -3114,14 +3130,14 @@ const RICETTE = [
       ]}
     ],
     procedimento: [
-      "Lava il cavolo nero, togli la costa centrale e pesa le foglie. Tieni da parte le 220 g più tenere per la crema e taglia le altre 100 g a striscioline sottili.",
+      "Lava il cavolo nero, togli la costa centrale e pesa le foglie. Tieni da parte le più tenere, circa due terzi, per la crema e taglia le altre a striscioline sottili.",
       IND("Porta a bollore una pentola grande d'acqua a livello 9 e salala. Prepara una ciotola con acqua e ghiaccio.", "Porta a bollore una pentola grande d'acqua e salala. Prepara una ciotola con acqua e ghiaccio."),
       "Sbianchisci le foglie tenere per 90 secondi nell'acqua bollente, poi scolale con il ragno direttamente nell'acqua e ghiaccio. Tieni la pentola sul fuoco: la pasta cuocerà nella stessa acqua.",
-      "Appena fredde strizza le foglie e frullale con mezzo mestolo della loro acqua di cottura (circa 60 g), 20 g d'olio e un pizzico di sale. Passa la crema al colino, premendo con il dorso del cucchiaio: deve diventare liscia.",
-      IND(PAD("Scalda la padella d'acciaio vuota a livello 7 fino alle perline, poi metti 10 g d'olio, uno spicchio d'aglio schiacciato, le striscioline, un pizzico di sale, pepe e peperoncino. Saltale 2 minuti, togli l'aglio e tienile da parte in un piatto.", "Nella padella antiaderente scalda 10 g d'olio con uno spicchio d'aglio schiacciato a livello 7, aggiungi le striscioline, un pizzico di sale, pepe e peperoncino e saltale 2 minuti. Togli l'aglio e tienile da parte in un piatto."),
-        PAD("Scalda la padella d'acciaio vuota a fiamma vivace fino alle perline, poi metti 10 g d'olio, uno spicchio d'aglio schiacciato, le striscioline, un pizzico di sale, pepe e peperoncino. Saltale 2 minuti, togli l'aglio e tienile da parte in un piatto.", "Nella padella antiaderente scalda 10 g d'olio con uno spicchio d'aglio schiacciato a fiamma vivace, aggiungi le striscioline, un pizzico di sale, pepe e peperoncino e saltale 2 minuti. Togli l'aglio e tienile da parte in un piatto.")),
-      IND("Nella stessa padella, a livello 5, dora il panko con 10 g d'olio, l'altro spicchio d'aglio schiacciato e un pizzico di sale, mescolando sempre, 3–4 minuti. Togli l'aglio, versa le briciole in una ciotolina e, quando sono tiepide, mescolale con il Parmigiano.", "Nella stessa padella, a fuoco medio, dora il panko con 10 g d'olio, l'altro spicchio d'aglio schiacciato e un pizzico di sale, mescolando sempre, 3–4 minuti. Togli l'aglio, versa le briciole in una ciotolina e, quando sono tiepide, mescolale con il Parmigiano."),
-      "Cuoci gli spaghettoni nell'acqua del cavolo nero. Quando mancano 2 minuti alla fine della cottura trasferiscili in padella con gli ultimi 10 g d'olio e un mestolino d'acqua di cottura.",
+      "Appena fredde strizza le foglie e frullale con mezzo mestolo della loro acqua di cottura, due quinti dell'olio e un pizzico di sale. Passa la crema al colino, premendo con il dorso del cucchiaio: deve diventare liscia.",
+      IND(PAD("Scalda la padella d'acciaio vuota a livello 7 fino alle perline, poi metti un quinto dell'olio, uno spicchio d'aglio schiacciato, le striscioline, un pizzico di sale, pepe e peperoncino. Saltale 2 minuti, togli l'aglio e tienile da parte in un piatto.", "Nella padella antiaderente scalda un quinto dell'olio con uno spicchio d'aglio schiacciato a livello 7, aggiungi le striscioline, un pizzico di sale, pepe e peperoncino e saltale 2 minuti. Togli l'aglio e tienile da parte in un piatto."),
+        PAD("Scalda la padella d'acciaio vuota a fiamma vivace fino alle perline, poi metti un quinto dell'olio, uno spicchio d'aglio schiacciato, le striscioline, un pizzico di sale, pepe e peperoncino. Saltale 2 minuti, togli l'aglio e tienile da parte in un piatto.", "Nella padella antiaderente scalda un quinto dell'olio con uno spicchio d'aglio schiacciato a fiamma vivace, aggiungi le striscioline, un pizzico di sale, pepe e peperoncino e saltale 2 minuti. Togli l'aglio e tienile da parte in un piatto.")),
+      IND("Nella stessa padella, a livello 5, dora il panko con un altro quinto dell'olio, l'altro spicchio d'aglio schiacciato e un pizzico di sale, mescolando sempre, 3–4 minuti. Togli l'aglio, versa le briciole in una ciotolina e, quando sono tiepide, mescolale con il Parmigiano.", "Nella stessa padella, a fuoco medio, dora il panko con un altro quinto dell'olio, l'altro spicchio d'aglio schiacciato e un pizzico di sale, mescolando sempre, 3–4 minuti. Togli l'aglio, versa le briciole in una ciotolina e, quando sono tiepide, mescolale con il Parmigiano."),
+      "Cuoci gli spaghettoni nell'acqua del cavolo nero. Quando mancano 2 minuti alla fine della cottura trasferiscili in padella con l'olio rimasto e un mestolino d'acqua di cottura.",
       IND("A livello 6 saltali per un minuto, poi aggiungi metà della crema e salta ancora finché la pasta diventa verde brillante.", "A fuoco medio-alto saltali per un minuto, poi aggiungi metà della crema e salta ancora finché la pasta diventa verde brillante."),
       "A fuoco spento unisci il resto della crema e le striscioline saltate, tenendone qualcuna per servire. Un'ultima spadellata, poi impiatta con le foglie tenute da parte e le briciole: mettile solo nel piatto, così restano croccanti."
     ]
@@ -3213,27 +3229,15 @@ const RICETTE = [
     strumenti: [{ casa: "fede", si: "Planetaria Ariete Moderna con il gancio", kw: "Planetaria Kenwood Chef XL Elite con il gancio impastatore", no: "Planetaria con il gancio" }, "2 pirottini per panettone da 1 kg (Ø 18 cm, alti 12 cm)", "Pentolino e frusta per il gel", { casa: "fede", si: "Termometro IKEA FANTAST con la sonda", no: "Termometro a sonda" }, "Pennello da cucina", "Contenitore grande con il coperchio", "Teglia per i pirottini"],
     energia: [{ app: "forno", kwh: [0.9, 1.2], come: "preriscaldamento e 35–40 minuti a 180 °C" }, { app: "piastra", kwh: [0.05, 0.1], come: "il gel sul fuoco" }],
     gruppi: [
-      { nome: "Gel", ingredienti: [
-        { nome: "Farina 0 forte", nota: "14% di proteine", qta: 50, u: "g", k: ["Farina 0"] }
-      ]},
       { nome: "Latte", cond: true, ingredienti: [] },
-      { nome: "Impasto", ingredienti: [
-        { nome: "Farina 0 forte", nota: "14% di proteine (va bene anche la Manitoba)", qta: 840, u: "g", k: ["Farina 0"] },
-        { nome: "Lievito di birra fresco", qta: 20, u: "g", k: ["Lievito di birra"] },
-        { nome: "Uova intere", nota: "fredde di frigo", qta: 5, u: "", k: ["Uova"] },
-        { nome: "Tuorli", qta: 2, u: "", k: ["Uova"] },
-        { nome: "Zucchero", qta: 100, u: "g", k: ["Zucchero"] },
-        { nome: "Sale fino", qta: 20, u: "g" },
-        { nome: "Burro", nota: "morbido, a pezzetti", qta: 230, u: "g", k: ["Burro"] }
-      ]},
       { nome: "Per spennellare", ingredienti: [
-        { nome: "Tuorlo", qta: 1, u: "", k: ["Uova"] },
-        { nome: "Latte", nota: "un cucchiaio, anche vegetale", qta: 10, u: "g", k: ["Latte"] }
+        { nome: "Tuorlo", qta: 1, u: "", k: ["Uova"], pennello: 3 },
+        { nome: "Latte", nota: "un cucchiaio, anche vegetale", qta: 10, u: "g", k: ["Latte"], pennello: 3 }
       ]}
     ],
     procedimento: [
-      IND("Gel: nel pentolino mescola con la frusta la farina del gel e il suo latte, a freddo, senza grumi. Mettilo su una zona piccola a livello 4 e mescola sempre finché si addensa come una crema densa e lucida, 2–3 minuti. Versalo in una ciotola, coprilo con la pellicola a contatto e lascialo raffreddare del tutto.", "Gel: nel pentolino mescola con la frusta la farina del gel e il suo latte, a freddo, senza grumi. Mettilo a fuoco medio-basso e mescola sempre finché si addensa come una crema densa e lucida, 2–3 minuti. Versalo in una ciotola, coprilo con la pellicola a contatto e lascialo raffreddare del tutto."),
-      { casa: "fede", si: "Nella ciotola metti la farina, il gel, il lievito sbriciolato, il latte e 2 uova (1 per impasto, se ne fai due). Con il gancio a velocità 1 impasta finché tutto è assorbito.", kw: "Nella ciotola della Kenwood (la farina è sotto i 910 g che regge) metti la farina, il gel, il lievito sbriciolato, il latte e 2 uova. Con il gancio impastatore a velocità min impasta finché tutto è assorbito.", no: "Nella ciotola della planetaria metti la farina, il gel, il lievito sbriciolato, il latte e 2 uova. Con il gancio a bassa velocità impasta finché tutto è assorbito. Se la planetaria è piccola, fai due impasti con metà di tutto." },
+      IND("Gel: nel pentolino mescola con la frusta la farina e il latte del gel, a freddo, senza grumi. Mettilo su una zona piccola a livello 4 e mescola sempre finché si addensa come una crema densa e lucida, 2–3 minuti. Versalo in una ciotola, coprilo con la pellicola a contatto e lascialo raffreddare del tutto.", "Gel: nel pentolino mescola con la frusta la farina e il latte del gel, a freddo, senza grumi. Mettilo a fuoco medio-basso e mescola sempre finché si addensa come una crema densa e lucida, 2–3 minuti. Versalo in una ciotola, coprilo con la pellicola a contatto e lascialo raffreddare del tutto."),
+      { casa: "fede", si: "Nella ciotola metti la farina, il gel, il lievito sbriciolato, il latte dell'impasto e 2 uova (1 per impasto, se ne fai due). Con il gancio a velocità 1 impasta finché tutto è assorbito.", kw: "Nella ciotola della Kenwood (la farina è sotto i 910 g che regge) metti la farina, il gel, il lievito sbriciolato, il latte dell'impasto e 2 uova. Con il gancio impastatore a velocità min impasta finché tutto è assorbito.", no: "Nella ciotola della planetaria metti la farina, il gel, il lievito sbriciolato, il latte dell'impasto e 2 uova. Con il gancio a bassa velocità impasta finché tutto è assorbito. Se la planetaria è piccola, fai due impasti con metà di tutto." },
       { casa: "fede", si: "Aggiungi le altre uova una alla volta, sempre a velocità 1, aspettando che ognuna sia assorbita. Prima dei tuorli passa a velocità 2 e fai incordare l'impasto: deve staccarsi dalle pareti e avvolgersi al gancio, liscio ed elastico. Poi aggiungi i tuorli, uno alla volta.", kw: "Aggiungi le altre uova una alla volta, sempre a velocità min, aspettando che ognuna sia assorbita. Prima dei tuorli passa a velocità 1 e fai incordare l'impasto: deve staccarsi dalle pareti e avvolgersi al gancio, liscio ed elastico. Poi aggiungi i tuorli, uno alla volta.", no: "Aggiungi le altre uova una alla volta, aspettando che ognuna sia assorbita. Prima dei tuorli alza un poco la velocità e fai incordare l'impasto: deve staccarsi dalle pareti e avvolgersi al gancio, liscio ed elastico. Poi aggiungi i tuorli, uno alla volta." },
       "Aggiungi lo zucchero e il sale in più volte, aspettando ogni volta che l'impasto sia di nuovo incordato.",
       "Aggiungi il burro morbido un pezzetto alla volta: il successivo solo quando il precedente è sparito e l'impasto è di nuovo liscio e incordato. È la parte lunga, non avere fretta. Se l'impasto si scalda (oltre 26 °C), fermati qualche minuto.",
@@ -3244,17 +3248,11 @@ const RICETTE = [
       { casa: "fede", si: "Inforna sul ripiano 1 e cuoci 35–40 minuti. Infila di lato la sonda del FANTAST fino al centro e imposta l'allarme a 94 °C: è cotto quando ci arriva. Se sopra colora troppo, coprilo con un foglio di alluminio.", no: "Inforna nella parte bassa e cuoci 35–40 minuti, finché al cuore arriva a 94 °C (con il termometro a sonda, infilato di lato fino al centro). Se sopra colora troppo, coprilo con un foglio di alluminio." },
       "Lascialo raffreddare del tutto su una gratella prima di tagliarlo a fette orizzontali e farcirlo come vuoi."
     ],
-    note: ["Si farcisce a strati, tagliato in orizzontale: per esempio salmone e formaggio fresco, prosciutto crudo e burro, tonno e maionese, mortadella e pistacchi.", "Con la sola Ariete fai i due impasti uno dopo l'altro: il secondo lievita qualche minuto dopo il primo, nessun problema."],
+    note: ["Si farcisce a strati, tagliato in orizzontale: per esempio salmone e formaggio fresco, prosciutto crudo e burro, tonno e maionese, mortadella e pistacchi.", { casa: "fede", si: "Con la Ariete fai i due impasti uno dopo l'altro: il secondo lievita qualche minuto dopo il primo, nessun problema.", no: "Se la planetaria è piccola fai due impasti, uno dopo l'altro: il secondo lievita qualche minuto dopo il primo, nessun problema." }],
     condimenti: [
-      { id: "intero", nome: "Latte intero", nascondi: true, ingredienti: [
-        { nome: "Latte intero per il gel", qta: 200, u: "g", k: ["Latte intero"] },
-        { nome: "Latte intero per l'impasto", qta: 140, u: "g", k: ["Latte intero"] }
-      ] },
-      { id: "vegetale", nome: "Latte vegetale", titolo: "Panettone gastronomico con latte vegetale", ingredienti: [
-        { nome: "Latte di soia senza zucchero per il gel", qta: 200, u: "g", k: ["Latte vegetale"] },
-        { nome: "Latte di soia senza zucchero per l'impasto", qta: 140, u: "g", k: ["Latte vegetale"] }
-      ],
-        prima: [{ casa: "fede", si: "Usa il latte di soia fatto in casa con la My Veggie Drink (ricetta Latte vegetale, base Soia, 400 ml): ne servono 340 g più un cucchiaio per spennellare. Se non ce l'hai pronto fallo prima: tra programma e frigo servono circa 2 ore.", no: "Usa latte di soia senza zucchero e senza aromi: ne servono 340 g più un cucchiaio per spennellare." }],
+      { id: "intero", nome: "Latte intero", nascondi: true, ingredienti: [], gruppi: panettoneGruppi("Latte intero", "Latte intero") },
+      { id: "vegetale", nome: "Latte vegetale", titolo: "Panettone gastronomico con latte vegetale", ingredienti: [], gruppi: panettoneGruppi("Latte di soia senza zucchero", "Latte vegetale"),
+        prima: [{ casa: "fede", si: "Usa il latte di soia fatto in casa con la My Veggie Drink (ricetta Latte vegetale, base Soia, 400 ml): serve per il gel, per l'impasto e, un cucchiaio, per spennellare. Se non ce l'hai pronto fallo prima: tra programma e frigo servono circa 2 ore.", no: "Usa latte di soia senza zucchero e senza aromi: serve per il gel, per l'impasto e, un cucchiaio, per spennellare." }],
         note: ["Il latte di soia senza zucchero è il migliore al posto di quello vaccino: ha quasi le stesse proteine, fa un gel uguale e il panettone colora bene. La mollica viene appena meno morbida, perché ha meno grassi. Avena e riso sono più dolci e scuriscono la crosta; mandorla è troppo leggero."] }
     ]
   },
@@ -3304,7 +3302,7 @@ const RICETTE = [
     ],
     procedimento: [
       "Pela le patate e tagliale a fette molto sottili, 1–2 mm, meglio con la mandolina. Non sciacquarle: l'amido serve a tenere insieme la frittata.",
-      "In una ciotola condiscile con il sale, il pepe, 30 g d'olio, il pecorino e la farina. Mescola bene con le mani e lascia riposare un'ora: le patate si ammorbidiscono e fanno una cremina che le lega.",
+      "In una ciotola condiscile con il sale, il pepe, metà dell'olio, il pecorino e la farina. Mescola bene con le mani e lascia riposare un'ora: le patate si ammorbidiscono e fanno una cremina che le lega.",
       "Togli il budello alla salsiccia e sbriciolala; taglia la provola a dadini.",
       IND(PAD("Scalda la padella d'acciaio vuota a livello 7 fino alle perline, versa il resto dell'olio su tutto il fondo e scendi a livello 4. Fai uno strato di patate sovrapposte, metà della quantità, pressandole.", "Scalda il resto dell'olio nella padella antiaderente a livello 4. Fai uno strato di patate sovrapposte, metà della quantità, pressandole."),
         PAD("Scalda la padella d'acciaio vuota a fuoco medio-alto fino alle perline, versa il resto dell'olio su tutto il fondo e abbassa a fuoco basso. Fai uno strato di patate sovrapposte, metà della quantità, pressandole.", "Scalda il resto dell'olio nella padella antiaderente a fuoco basso. Fai uno strato di patate sovrapposte, metà della quantità, pressandole.")),
@@ -3359,7 +3357,7 @@ const RICETTE = [
       ]}
     ],
     procedimento: [
-      "Il cappone si riconosce dalla cresta piccola e dalla pelle chiara, un po' grinzosa. Fiammalo velocemente sulla fiamma del gas per bruciare le piume e i peli rimasti, poi lavalo sotto l'acqua fredda.",
+      IND("Il cappone si riconosce dalla cresta piccola e dalla pelle chiara, un po' grinzosa. Togli le piume e i peli rimasti con le pinzette, oppure bruciali con un cannello da cucina: sul piano a induzione non c'è la fiamma. Poi lavalo sotto l'acqua fredda.", "Il cappone si riconosce dalla cresta piccola e dalla pelle chiara, un po' grinzosa. Fiammalo velocemente sulla fiamma del gas per bruciare le piume e i peli rimasti, poi lavalo sotto l'acqua fredda."),
       "Mettilo nella pentola con l'acqua fredda: per un buon brodo si parte dall'acqua fredda, così la carne cede tutto il sapore (per un buon bollito invece si mette la carne nell'acqua che bolle).",
       "Aggiungi le carote e il sedano in pezzi grossi: tagliati piccoli si sfaldano e intorbidiscono il brodo. Quattro gambe di sedano bastano, se no il brodo sa solo di sedano.",
       IND("Taglia la cipolla a metà con la buccia, infilza nella polpa i chiodi di garofano e falla tostare con il taglio verso il basso in una padella asciutta, senza niente, a livello 7, 4–5 minuti, finché è ben scura: dà colore e profumo al brodo. Poi mettila nella pentola.", "Taglia la cipolla a metà con la buccia, infilza nella polpa i chiodi di garofano e falla tostare con il taglio verso il basso in una padella asciutta, senza niente, a fuoco vivace, 4–5 minuti, finché è ben scura: dà colore e profumo al brodo. Poi mettila nella pentola."),
@@ -3368,7 +3366,7 @@ const RICETTE = [
       "Sgrassa il brodo con il mestolo, togliendo il grasso della pelle del cappone che è salito a galla: è buono, ma troppo. Filtralo con il colino a maglie fitte e assaggia di sale.",
       "Servilo caldo in tazza con un po' di Parmigiano grattugiato e una macinata di pepe, oppure usalo per cuocere tortellini e passatelli."
     ],
-    note: ["Il cappone bollito non si butta: si serve tiepido con le salse, o sfilacciato in insalata.", "Nel video il sale è detto «3 grammi» su 6 litri: è troppo poco, qui ce ne sono 30 (5 g per litro). Assaggia alla fine e aggiungi se serve.", "La casseruola di ghisa da 3,3 litri è troppo piccola per questa dose: serve una pentola da almeno 10 litri. Per una pentola da 5 litri fai metà dose con mezzo cappone.", "I valori nutrizionali contano il grasso e le proteine che passano nel brodo sgrassato, non la carne del cappone."]
+    note: ["Il cappone bollito non si butta: si serve tiepido con le salse, o sfilacciato in insalata.", "Nel video il sale è detto «3 grammi» su 6 litri: è troppo poco, qui ce ne sono 30 (5 g per litro). Assaggia alla fine e aggiungi se serve.", { casa: "fede", si: "La casseruola di ghisa da 3,3 litri è troppo piccola per questa dose: serve una pentola da almeno 10 litri. Per una pentola da 5 litri fai metà dose con mezzo cappone.", no: "Serve una pentola da almeno 10 litri. Per una pentola da 5 litri fai metà dose con mezzo cappone." }, "I valori nutrizionali contano il grasso e le proteine che passano nel brodo sgrassato, non la carne del cappone."]
   },
   {
     id: "pappa-pomodoro", img: "pappapomodoro", aggiunta: "2026-12-19T13:30:00+01:00",
@@ -3491,7 +3489,7 @@ const RICETTE = [
       { nome: "Scaldare la padella", min: 2, max: 3 },
       { nome: "Cottura delle crêpes, una alla volta", min: 8, max: 10 }
     ],
-    cottura: { tipo: "fornelli", gen: { dettaglio: "Fornelli, padella da 24 cm", extra: "Circa 1 minuto per lato, una alla volta" }, dettaglio: "Piano a induzione, padella da 24 cm", extra: "Livello 5, circa 1 minuto per lato" },
+    cottura: { tipo: "fornelli", gen: { dettaglio: "Fornelli, padella da 24 cm", extra: "Circa 1 minuto il primo lato, 8–10 secondi il secondo, una alla volta" }, dettaglio: "Piano a induzione, padella da 24 cm", extra: "Livello 5: circa 1 minuto il primo lato, 8–10 secondi il secondo" },
     piastra: {
       zona: "Sinistra davanti (Ø 21 cm), con la padella da 24 cm",
       passi: [PAD([
@@ -4201,7 +4199,7 @@ const RICETTE = [
       { nome: "Ingredienti", ingredienti: [
         { nome: "Farina 00", qta: 249.9999966, u: "g", k: ["Farina 00"] },
         { nome: "Miele", qta: 199.9999973, u: "g", k: ["Miele"] },
-        { nome: "Uova", qta: 2.99999952, u: "", k: ["Uova"] },
+        { nome: "Uova", qta: 3, u: "", k: ["Uova"] },
         { nome: "Latte vegetale", qta: 130.0000012, u: "g", k: ["Latte vegetale"] },
         { nome: "Olio di semi di girasole", qta: 130.0000012, u: "g", k: ["Olio di semi"] },
         { nome: "Estratto di vaniglia", qta: 0.99999984, u: "fiala", k: ["Estratto di vaniglia"] },
@@ -4215,7 +4213,7 @@ const RICETTE = [
       { casa: "fede", si: "Nella ciotola della planetaria unisci uova, miele, sale, estratto di vaniglia e buccia grattugiata, e monta con la frusta a velocità 8–10 finché il composto è chiaro e spumoso.", kw: "Nella ciotola della Kenwood unisci uova, miele, sale, estratto di vaniglia e buccia grattugiata, e monta con la frusta a filo salendo piano fino a max, finché il composto è chiaro e spumoso.", no: "In planetaria unisci uova, miele, sale, estratto di vaniglia e buccia grattugiata, e monta." },
       { casa: "fede", si: "Aggiungi a filo il latte e l'olio continuando a montare. Il latte vegetale puoi farlo in casa con la My Veggie Drink (ricetta Latte vegetale, quantità 400 ml): preparalo prima, perché tra programma e frigo servono circa 2 ore.", no: "Aggiungi a filo il latte e l'olio continuando a montare." },
       { casa: "fede", si: "Quando è tutto montato abbassa a velocità 1–2 e aggiungi la farina con il lievito, solo il tempo di amalgamarla: l'impasto risulterà abbastanza liquido. Versalo nello stampo.", kw: "Quando è tutto montato passa alla funzione fold (o a velocità min) e aggiungi la farina con il lievito, solo il tempo di amalgamarla: l'impasto risulterà abbastanza liquido. Versalo nello stampo.", no: "Quando è tutto montato aggiungi la farina con il lievito: l'impasto risulterà abbastanza liquido. Versalo nello stampo." },
-      { casa: "forno", si: "Scalda il forno in Termoventilato a 170 °C e, al segnale, inforna sul ripiano 2 per una prima cottura di 15 minuti, finché non si forma una cupoletta (può volerci qualche minuto in più o in meno).", ma: "Scalda il forno in Termoventilato a 170 °C e, quando si spegne la spia del termostato, inforna sul ripiano 2 per una prima cottura di 15 minuti, finché non si forma una cupoletta (può volerci qualche minuto in più o in meno).", no: "Scalda il forno ventilato a 170 °C e inforna a metà altezza per una prima cottura di 15 minuti, finché non si forma una cupoletta (può volerci qualche minuto in più o in meno)." },
+      { casa: "forno", si: "Scalda il forno in Termoventilato a 170 °C e, al segnale, inforna sul ripiano 2 per una prima cottura di 15–18 minuti, finché non si forma una cupoletta.", ma: "Scalda il forno in Termoventilato a 170 °C e, quando si spegne la spia del termostato, inforna sul ripiano 2 per una prima cottura di 15–18 minuti, finché non si forma una cupoletta.", no: "Scalda il forno ventilato a 170 °C e inforna a metà altezza per una prima cottura di 15–18 minuti, finché non si forma una cupoletta." },
       "Senza aprire il forno, abbassa a 150 °C e cuoci per altri 35 minuti.",
       "Il plumcake è cotto quando la temperatura al cuore è intorno ai 98 °C."
     ],
@@ -4292,7 +4290,7 @@ const RICETTE = [
     id: "crema-cioccolato-light", img: "crema",
     titolo: "Crema al cioccolato light",
     sezione: "Dolci", sottosezione: "Creme",
-    porzioni: 250, unitaPorzioni: ["g","g"], porzioniStep: 1,
+    porzioni: 320, unitaPorzioni: ["g","g"], porzioniStep: 1,
     fasi: [ { nome: "Frullare", min: 2 } ],
     cottura: { tipo: "mixer", dettaglio: "Nessuna cottura", extra: "Frullare per 60 secondi" },
     strumenti: ["Mixer"],
@@ -4338,7 +4336,7 @@ const RICETTE = [
     P({ nome: "Riposo in frigo", min: 10, max: 15 }, f[q]),
     P({ nome: "Tre giri di pieghe, uno ogni 30 minuti", min: 90 }, f[q + 1]),
     P({ nome: "Lievitazione fino al raddoppio", min: 45, max: 60 }, f[q + 2]) ]);
-  r.note.push("I 25 minuti valgono solo per lo stampo da plumcake della ricetta. Se il tuo è più grande scrivi le sue misure in «Dosi e quantità»: cambiano da soli temperatura, ripiano, tempo e passaggi. In ogni caso è cotto solo quando al cuore arriva a 94 °C.");
+  r.note.push("I 30–35 minuti valgono solo per lo stampo da plumcake della ricetta. Se il tuo è diverso scrivi le sue misure in «Dosi e quantità»: cambiano da soli temperatura, ripiano, tempo e passaggi. In ogni caso è cotto solo quando al cuore arriva a 94 °C.");
 
   // pan brioche tutto a mano (30/12/2026): niente planetaria, quindi niente limite di peso
   r.altreScelte[0].items.push({ id: "mano", nome: "Tutto a mano, con le pieghe", ingredienti: [], note: [
@@ -4422,7 +4420,7 @@ function impastiGrandi(r, f){
   const parte = n === 2 ? "metà di" : `una parte su ${n} di`, min1 = t => t[0].toLowerCase() + t.slice(1);
   const roux = r.gruppi.find(g => /^(water roux|gel)$/i.test(g.nome)), base = ing.filter(i => !(roux && (roux.ingredienti.includes(i) || /per il gel/.test(i.nome))));
   const dosi = base.filter(i => i.u === "g").map(i => `${g10(i.qta * f / n)} g di ${min1(i.nome)}`);
-  if (roux) dosi.push(`${parte} ${roux.nome.toLowerCase()}`);
+  if (roux) dosi.push(`${parte.replace(/di$/, "del")} ${roux.nome.toLowerCase()}`);
   base.filter(i => i.u === "").forEach(i => { const q = Math.max(1, Math.round(i.qta * f)), nome = /^tuorl/i.test(i.nome) ? (q === 1 ? "tuorlo" : "tuorli") : q === 1 ? "uovo" : "uova"; if (q % n === 0){ const m = q / n; dosi.push(`${m} ${/^tuorl/i.test(i.nome) ? (m === 1 ? "tuorlo" : "tuorli") : m === 1 ? "uovo" : "uova"}`); } else dosi.push(`${parte} ${q} ${nome} ${q === 1 ? "sbattuto" : /^tuorl/i.test(i.nome) ? "sbattuti" : "sbattute"}`); });
   const limite = chi === "marano" ? "la Kenwood regge al massimo 910 g di farina per volta" : "la Ariete regge al massimo 900 g di farina e 1,3 kg di impasto per volta";
   const t = r.cont && Math.abs(tgFactor(r) - f) < 1e-6 ? tgState(r) : null, perTeglia = c.modo === "unisci" && t && t.n > 1 && t.n % n === 0;
@@ -4436,34 +4434,206 @@ function impastiGrandi(r, f){
     : (pieghe ? ". Con i riposi e le pieghe diventano uno solo." : ", copri e lascia riposare 10–15 minuti (in frigo se l'impasto si è scaldato). Poi fai due o tre giri di pieghe, uno ogni 15 minuti, finché l'impasto è uno solo."));
   return { n, peso, farina, titolo, perche, primo, dopo, consiglio: c.modo === "unisci" && !perTeglia && haPieghe && !pieghe ? "Per unirli ti conviene scegliere «Con le pieghe» nel menù Impasto." : "" };
 }
-/* PAN BRIOCHE IN STAMPI GRANDI (31/12/2026): cottura secondo lo stampo scelto. Medio: oltre 950 g di impasto o 12,5 cm di lato; grande: oltre 1,4 kg o 14,5 cm. */
-function livStampo(r, f){
-  if (r.id !== "pan-brioche-water-roux" || !r.cont || !state.tg || !state.tg[r.id] || Math.abs(tgFactor(r) - f) > 1e-6) return null;
-  const t = tgState(r), g = tgPerPan(r), lato = t.forma === "tonda" ? t.d : Math.min(t.a, t.b);
-  return g > 1400 || lato >= 14.5 ? { gr: true, temp: "170 °C", min: 60, max: 75, kwh: [1.4, 1.8], foglio: "25–30", togli: "45" }
-    : g > 950 || lato >= 12.5 ? { gr: false, temp: "180 °C", min: 40, max: 50, kwh: [1.0, 1.25], foglio: "20–25", togli: "30" } : null;
+/* TEMPI SECONDO LE DOSI (01/01/2027, dall'utente): se teglia, stampo o quantità cambiano la cottura, cambiano da soli cottura, fasi, totale,
+   procedimento, induzione, Ninja e consumi, e compare l'avviso (r._avviso). Sono stime. Ogni ricetta che si cuoce va messa in COTTURE (forno) o in FUOCO (fornelli).
+   piana: conta lo spessore; alto: conta il peso in ogni stampo; brioche: livelli di livStampo; pizze: una alla volta; pagnotta: una per pentola; baffe: costine. */
+const COTTURE = {
+  "pizza-teglia-malati-di-pizza": { tipo: "piana", lievita: true }, "focaccia-barese": { tipo: "piana", lievita: true },
+  "sbrisolona-nocciole": { tipo: "piana" }, "mattonella-furba": { tipo: "piana" }, "granola": { tipo: "piana" }, "pasta-frolla-claudia": { tipo: "piana" },
+  "plumcake-senza-yogurt": { tipo: "alto", esp: 0.45, cuore: "98 °C" }, "pane-in-cassetta": { tipo: "alto", esp: 0.4, cuore: "94–96 °C", lievita: true }, "panettone-gastronomico": { tipo: "alto", esp: 0.5, cuore: "94 °C", lievita: true },
+  "pan-brioche-water-roux": { tipo: "brioche", cuore: "94 °C", lievita: true },
+  "pizza-pala": { tipo: "pizze" }, "pizza-tonda": { tipo: "pizze" }, "pane-senza-impasto": { tipo: "pagnotta" }, "ribs-forno": { tipo: "baffe" }
+};
+// f: nome della fase; p: passaggio del procedimento; i: riga dell'induzione; m: pezzo (carne intera), riduci (evaporare), lineare, giri (cap = quante dosi base entrano in un giro); t: tempo scritto nel testo se diverso da quello della fase
+const FUOCO = {
+  "brasato": [{ f: /^Brasatura/, p: /^Bagna con il vino/, i: /^Brasatura/, m: "pezzo" }],
+  "arrosto-scottona-vino-rosso": [{ f: /^(Cottura lenta|Stracotto)/, p: /Chiudi con il coperchio/, i: /^(Cottura lenta|Stracotto)/, m: "pezzo" }],
+  "gnocchi-di-patate": [{ f: /^Stracotto del ragù/, p: /lascia stracuocere/, i: /^Ragù a fuoco minimo/, m: "pezzo", t: 180 }, { f: /^Formare gli gnocchi/, m: "lineare" }, { f: /^Cottura a gruppi/, p: /^Porta a bollore l'acqua per gli gnocchi/, m: "lineare" }],
+  "toast-zuppa-cipolle": [{ f: /^Cipolle (stufate|caramellate)/, m: "riduci" }, { f: /^Toast in padella/, p: /cuoci i toast/, m: "giri", cap: 1 }],
+  "scaloppine": [{ f: /^Scaloppine/, p: /^Metti le scaloppine|scaloppine.*per lato/, m: "lineare" }],
+  "costoletta-di-vitello": [{ f: /^(Cottura|Frittura)$/, p: /^(Cuoci|Friggi) le costolette/, m: "giri", cap: 1 }],
+  "insalata-fassona-balsamico": [{ f: /^Carne e aceto/, p: /^Infarina leggermente/, m: "giri", cap: 1.5 }],
+  "fassona-peperoni": [{ f: /^Carne in padella/, p: /olio, burro e la carne|cuocila 1–2/, m: "giri", cap: 1.5 }],
+  "bistecca-padella-acciaio": [{ f: /in padella|rosolatura|crosta/i, non: /scald|burro/i, p: /metti le bistecche|metti la bistecca/, m: "giri", cap: 1 }],
+  "crepes": [{ f: /^Cottura delle crêpes/, p: /^Mettila su un piatto/, m: "lineare" }],
+  "pancake": [{ f: /^Pancake in padella/, p: /^Continua con il resto/, m: "lineare" }],
+  "uova-tegamino-acciaio": [{ f: /^Uova (con|in|girate)|coperchio/, p: /^Rompi le uova/, m: "giri", cap: 1 }],
+  "verdure-fondo-carne": [{ f: /in padella/, p: /^Metti (la verdura|gli|le|i) /, m: "giri", cap: 1.5 }],
+  "frittata-albumi-zucchine": [{ f: /^(Albumi in padella|Girare)/, p: /^Copri con il coperchio/, m: "giri", cap: 1.25, cosa: "frittate" }],
+  "frittata-patate-senza-uova": [{ f: /^(Primo lato|Girare)/, p: /^Metti il coperchio/, m: "giri", cap: 1.25, cosa: "frittate" }],
+  "crema-pasticcera": [{ f: /^Cottura della crema/, p: /^Rimetti sul fuoco/, m: "riduci" }],
+  "pappa-pomodoro": [{ f: /^Cottura lenta dei pomodori/, p: /^Aggiungi i pomodori/, i: /^Pomodori/, m: "riduci" }],
+  "pastina-speck-zafferano": [{ f: /^Panna e zafferano/, p: /versa la panna/, i: /^Panna/, m: "riduci" }]
+};
+// dosi massime (rispetto alla ricetta base) che entrano nella casseruola di ghisa da 3,3 litri
+const GHISA_MAX = { "brasato": 1.2, "arrosto-scottona-vino-rosso": 1.5, "ragu-bolognese": 2, "pasta-lenticchie": 1.25 };
+
+function ripristinaCottura(r){
+  const d = r._dosiC; r._avviso = null; if (!d) return; r._dosiC = null;
+  Object.keys(d.mod).forEach(k => { if (r[k] === d.mod[k]) r[k] = d.std[k]; });
 }
-function cuociStampo(r, f){
-  if (r.id !== "pan-brioche-water-roux") return;
-  if (!r._cotStd) r._cotStd = { cottura: r.cottura, energia: r.energia, fase: r.fasi.find(x => x.nome === "Cottura") };
-  const L = livStampo(r, f), S = r._cotStd, tempo = L ? `${L.min}–${L.max} min` : "";
-  r.cottura = !L ? S.cottura : { tipo: "forno", gen: { dettaglio: `Forno statico ${L.temp}`, extra: `Ripiano basso, ${tempo}, 94 °C al cuore` }, dettaglio: `Statico ${L.temp}`, preriscaldo: S.cottura.preriscaldo, forno: [{ fase: "Cottura", funzione: "Statico", temp: L.temp, ripiano: "1", tempo }] };
-  r.energia = !L ? S.energia : [{ app: "forno", kwh: L.kwh, come: `preriscaldamento e ${L.min}–${L.max} minuti a ${L.temp} statico` }];
-  r.fasi = r.fasi.map(x => x.nome === "Cottura" ? (L ? { ...S.fase, min: L.min, max: L.max } : S.fase) : x);
+const arr5 = x => Math.round(x / 5) * 5;
+function scalaMin(v, s){ const d = v * (s - 1); return Math.max(1, v + (v >= 20 ? arr5(d) : Math.round(d))); }
+function tTxt(a, b, u = "min"){ return b >= 100 ? durAB(a, b) : `${a === b ? a : a + "–" + b} ${u}`; }
+// sostituisce in un testo i tempi vecchi con i nuovi, in una passata sola. coppie: [[a, b, A, B]]
+function cambiaTempi(x, coppie){
+  if (typeof x !== "string") return x;
+  const ore = { 60: ["un'ora", "1 ora", "1 h"], 120: ["2 ore", "2 h"], 150: ["2 ore e mezza", "2 h 30 min", "2 h 30"], 180: ["3 ore", "3 h"], 240: ["4 ore", "4 h"] }, M = new Map();
+  coppie.forEach(([a, b, A, B]) => {
+    ["minuti", "min"].forEach(u => M.set(`${a === b ? a : a + "–" + b} ${u}`, tTxt(A, B, u)));
+    if (a === b) (ore[a] || []).forEach(k => M.set(k, tTxt(A, B, "minuti")));
+    if (a === 120 && b === 150) ["2 ore – 2 ore e mezza", "2 h – 2 h 30 min"].forEach(k => M.set(k, tTxt(A, B)));
+    if (a === 210 && b === 240) ["3 ore e mezza – 4 ore", "3 h 30 min – 4 h", "3 h 30 – 4 h"].forEach(k => M.set(k, tTxt(A, B)));
+  });
+  const re = [...M.keys()].sort((p, q) => q.length - p.length).join("|");
+  return re ? x.replace(new RegExp(`(?<![\\d–])(?:${re})(?![a-zà-ù])`, "g"), k => M.get(k)) : x;
+}
+// quante teglie o stampi servono con queste dosi, quanto impasto c'è in ognuno e quanti entrano insieme in forno (interno utile circa 45 × 38 cm)
+function panDosi(r, f){
+  const t = tgState(r), c = r.cont, per = tgPerPan(r), uguale = Math.abs(tgFactor(r) - f) < 1e-6, N = uguale ? t.n : Math.max(1, Math.round(c.peso * f / per)), g = c.peso * f / N;
+  const sp = c.nome === "stampo" ? 4 : 0, [x, y] = t.forma === "tonda" ? [t.d, t.d] : [t.a, t.b], st = (p, q) => Math.floor(45 / (p + sp)) * Math.floor(38 / (q + sp));
+  const fit = Math.max(1, st(x, y), st(y, x)), grande = Math.max(x, y) > 46 || Math.min(x, y) > 39;
+  return { t, per, N, g, uguale, fit, grande, B: Math.ceil(N / fit), q: g / per, area: tgArea(t) / tgArea(c), spess: (g / tgArea(t)) / tgDens(r), lato: t.forma === "tonda" ? t.d : Math.min(t.a, t.b) };
+}
+/* PAN BRIOCHE: piccolo sotto 550 g; medio oltre 950 g o 12,5 cm di lato; grande oltre 1,4 kg o 14,5 cm. Col coperchio 5–10 minuti in più. */
+function livStampo(r, f){
+  if (r.id !== "pan-brioche-water-roux" || !r.cont) return null;
+  const { g, lato } = panDosi(r, f), ch = tgChiuso(r);
+  const L = g > 1400 || lato >= 14.5 ? { temp: "170 °C", rip: "1", min: 60, max: 75, foglio: "25–30", togli: "45" }
+    : g > 950 || lato >= 12.5 ? { temp: "180 °C", rip: "1", min: 40, max: 50, foglio: "20–25", togli: "30" }
+    : g < 550 ? { temp: "180 °C", rip: "2", min: 22, max: 27, foglio: "15–20", togli: "20" }
+    : ch ? { temp: "180 °C", rip: "2", min: 30, max: 35, foglio: "20–25", togli: "25" } : null;
+  return L && ch ? { ...L, min: L.min + 5, max: L.max + 10 } : L;
+}
+function cuociDosi(r, f){
+  ripristinaCottura(r);
+  if (r.cottura.tipo === "mixer") return;
+  const base = Math.abs(f - 1) < 1e-6, C = COTTURE[r.id], std = {}, mod = {}, D = { std, mod, coppie: [], agg: [], sost: [] }, righe = [];
+  const metti = (k, v) => { std[k] = r[k]; mod[k] = v; r[k] = v; };
+  let cambia = false;
+  if (C){
+    const voci = (r.cottura.forno || []).filter(x => !/Lievitazione/.test(x.fase)).map(x => { const m = /(\d+)(?:–(\d+))? min/.exec(x.tempo); return m ? [+m[1], +(m[2] || m[1])] : null; });
+    const isCot = x => /^Cottura/.test(V(x.nome)) && !x.parallelo;
+    if (r.cont){
+      const d = panDosi(r, f), L = livStampo(r, f), uno = r.cont.nome === "teglia" ? "teglia" : "stampo", tanti = uno === "teglia" ? "teglie" : "stampi", ch = tgChiuso(r);
+      const standard = base && d.N === r.cont.n && Math.abs(d.area - 1) < 1e-6 && !ch;
+      let s = C.tipo === "piana" ? Math.pow(d.spess, 0.75) * Math.min(1.1, Math.max(0.9, Math.pow(d.area, 0.1))) : C.tipo === "alto" ? Math.pow(d.g / (r.cont.peso / r.cont.n), C.esp) : 1;
+      s = Math.abs(s - 1) < 0.06 ? 1 : Math.min(2, Math.max(0.5, s));
+      const piu = Math.min(d.N, d.fit) > r.cont.n, nuovi = voci.map(([a, b], k) => { let A = L ? L.min : scalaMin(a, s), B = L ? L.max : scalaMin(b, s); if (ch && !L && k === voci.length - 1){ A += 5; B += 10; } if (piu && k === voci.length - 1) B += b >= 20 ? 5 : 2; return [A, B]; });
+      D.coppie = voci.map((v, k) => [...v, ...nuovi[k]]).filter(x => x[0] !== x[2] || x[1] !== x[3]);
+      const diverso = D.coppie.length > 0, giri = d.B, basso = C.tipo === "alto" && s > 1.2;
+      if (basso) D.sost.push([/ripiano 2/, "ripiano 1"]);
+      if (diverso || giri > 1){
+        cambia = true;
+        const cf = o => o && o.forno ? { ...o, forno: o.forno.map(x => /Lievitazione/.test(x.fase) ? x : { ...x, ...(L ? { temp: L.temp, ripiano: L.rip } : {}), tempo: cambiaTempi(x.tempo, D.coppie) + (giri > 1 && !/,/.test(x.tempo) ? " per infornata" : ""), ...(basso ? { ripiano: "1 (il più basso)" } : {}) }) } : o;
+        const c0 = r.cottura, c1 = cf(c0);
+        if (c0.ma) c1.ma = cf(c0.ma);
+        if (c0.gen) c1.gen = L ? { dettaglio: `Forno statico ${L.temp}`, extra: `Ripiano ${L.rip === "1" ? "basso" : "centrale"}, ${L.min}–${L.max} minuti, 94 °C al cuore` } : { ...c0.gen, extra: cambiaTempi(V(c0.gen.extra), D.coppie) };
+        if (L) c1.dettaglio = `Statico ${L.temp}`;
+        metti("cottura", c1);
+        const nc = r.fasi.filter(isCot).length, tot = (k, v) => v.reduce((q, x) => q + x[k], 0), pausa = 5 * (giri - 1); let k = 0;
+        metti("fasi", r.fasi.map(x => { if (!isCot(x)) return x; const v = nc === nuovi.length ? [nuovi[k++]] : nuovi; return { ...x, min: tot(0, v) * giri + (k <= 1 ? pausa : 0), max: tot(1, v) * giri + (k <= 1 ? pausa : 0) }; }));
+        const da = tot(0, nuovi) * giri + pausa - tot(0, voci), db = tot(1, nuovi) * giri + pausa - tot(1, voci);
+        if (r.energia) metti("energia", r.energia.map(e => e.app === "forno" && !e.alt ? { ...e, kwh: [Math.max(0.3, e.kwh[0] + da / 60 * 1.2), Math.max(0.4, e.kwh[1] + db / 60 * 1.2)], come: cambiaTempi(V(e.come), D.coppie).replace("180 °C", L ? L.temp : "180 °C") + (giri > 1 ? `, in ${giri} infornate` : "") } : e));
+        if (r.ninja && r.ninja.ok && C.tipo === "piana" && s !== 1){ const nt = x => x.replace(/(\d+)(–(\d+))? minuti/g, (_, a, _b, b) => { const A = scalaMin(+a, s), B = b ? scalaMin(+b, s) : A; return `${A === B ? A : A + "–" + B} minuti`; }).replace(/dai (\d+)/g, (_, a) => `dai ${scalaMin(+a, s)}`); metti("ninja", { ...r.ninja, tempo: nt(r.ninja.tempo), passi: r.ninja.passi.map(p => /cuoci|Grill/.test(p) ? nt(p) : p) }); }
+      }
+      const ora = nuovi.map(x => tTxt(...x)).join(" + "), era = voci.map(x => tTxt(...x)).join(" + ");
+      if (!standard){
+        const kg = Math.round(d.g / 10) * 10, motivo = C.tipo === "piana" ? (d.spess > 1.08 ? "l'impasto è più alto" : d.spess < 0.92 ? "l'impasto è più sottile" : d.area > 1 ? "la teglia è più grande" : "la teglia è più piccola") : ch ? "lo stampo è chiuso con il coperchio" : d.g > r.cont.peso / r.cont.n * 1.02 ? "c'è più impasto in ogni stampo" : d.g < r.cont.peso / r.cont.n * 0.98 ? "c'è meno impasto in ogni stampo" : piu ? "ci sono più stampi insieme" : "lo stampo è più largo";
+        righe.push(diverso ? `Cottura: ${ora}${L ? ` a ${L.temp}, ripiano ${L.rip}` : ""}, invece di ${era}${L ? " a 180 °C" : ""}: ${s === 1 && !L && piu ? `ci sono più ${tanti} insieme in forno` : motivo} (circa ${kg} g per ${uno}).`
+          : `Cottura: ${era}, come nella ricetta. ${C.tipo === "piana" ? "Lo spessore è quasi uguale" : "In ogni stampo c'è quasi lo stesso impasto"}: cambia la quantità, non il tempo${giri > 1 ? " di ogni infornata" : ""}.`);
+        if (!d.uguale) righe.push(d.N > 1 ? `Dosi e ${uno} non corrispondono: con queste dosi servono ${d.N} ${tanti} (${tgDim(d.t)}). Se usi misure diverse scrivile in «Dosi e quantità».` : `Dosi e ${uno} non corrispondono: qui il tempo è per 1 ${uno} (${tgDim(d.t)}). Se usi misure diverse scrivile in «Dosi e quantità».`);
+        if (d.q > 1.2) righe.push(`Attento: è troppo per ${uno === "teglia" ? "questa teglia" : "questo stampo"} (circa ${kg} g, ne regge ${Math.round(d.per / 10) * 10}). Usane ${uno === "teglia" ? "una più grande" : "uno più grande"} o aggiungine ${uno === "teglia" ? "un'altra" : "un altro"}.`);
+        if (giri > 1){ const a = nuovi.reduce((q, x) => q + x[0], 0) * giri + 5 * (giri - 1), b = nuovi.reduce((q, x) => q + x[1], 0) * giri + 5 * (giri - 1);
+          const t = `${d.fit === 1 ? `Una ${uno === "teglia" ? "teglia" : "infornata"} alla volta` : `${d.fit} ${tanti} alla volta`}: ${giri} infornate, in tutto circa ${tTxt(a, b)} di forno.${C.lievita ? " Mentre cuoce la prima tieni il resto al fresco, se no lievita troppo." : ""}`; righe.push(t); D.agg.push([/^(Inforna|Cuoci)|inforna|nforna sul/, " " + t]); }
+        else if (piu) { const t = uno === "teglia" ? "Lascia spazio tra le teglie e girale a metà cottura." : "Lascia spazio tra uno stampo e l'altro e girali a metà cottura."; righe.push(t); D.agg.push([/^(Inforna|Cuoci)|inforna/, " " + t]); }
+        if (d.grande) righe.push("Controlla che entri nel forno: dentro c'è spazio per circa 45 × 38 cm.");
+        if (C.cuore && diverso) righe.push(`È una stima: è pronto quando la sonda al centro segna ${C.cuore}.`);
+        else if (diverso) righe.push("È una stima: controlla il colore del fondo prima di sfornare.");
+        if (C.tipo === "alto" && s > 1.2) D.agg.push([/cuoci .*(minuti|min)|cuocere|cuoci per altri/, " Se sopra scurisce prima della fine, coprilo con un foglio di alluminio."]);
+        if (ch && !L) D.agg.push([/cuoci .*minuti/, " Togli il coperchio per gli ultimi 10 minuti."]);
+      }
+      if (r.id === "panettone-gastronomico" && d.N !== 2){ const pz = d.N === 1 ? "Forma una palla liscia facendola ruotare sul banco con le mani a coppa e mettila nel pirottino sopra una teglia. Lasciala lievitare coperta finché arriva" : `Dividi l'impasto in ${d.N} parti uguali. Forma delle palle lisce facendole ruotare sul banco con le mani a coppa e mettile nei pirottini sopra una teglia. Lasciale lievitare coperte finché arrivano`; D.sost.push([/^Dividi l'impasto in due\. .*? Lasciale lievitare coperte finché arrivano/, pz]); }
+    } else if (C.tipo === "pizze"){
+      const n = Math.max(1, Math.round(r.porzioni * f));
+      if (n !== r.porzioni){ cambia = true; let a, b;
+        metti("fasi", r.fasi.map(x => isCot(x) ? (a = Math.max(3, Math.round(x.min * n / r.porzioni)), b = Math.max(a, Math.round(x.max * n / r.porzioni)), a >= 20 && (a = arr5(a), b = arr5(b)), { ...x, min: a, max: b }) : x));
+        const o = D.std.fasi.find(isCot);
+        if (r.energia) metti("energia", r.energia.map(e => e.app === "forno" && !e.alt ? { ...e, kwh: [Math.max(0.8, e.kwh[0] + (a - o.min) / 60 * 1.2), Math.max(1, e.kwh[1] + (b - o.max) / 60 * 1.2)], come: V(e.come).replace(/(tre|sei) pizze/, n === 1 ? "una pizza" : `${n} pizze`) } : e));
+        righe.push(`${n} ${n === 1 ? "pizza" : "pizze"}, una alla volta: in tutto circa ${tTxt(a, b)}, invece di ${tTxt(o.min, o.max)} per ${r.porzioni}.`, `Ogni pizza cuoce come sempre${voci.length ? `: ${voci.map(x => tTxt(...x)).join(" + ")}` : ""}.`);
+        D.sost.push([/^Dividi l'impasto in 3 panetti/, n === 1 ? "Fai 1 panetto" : `Dividi l'impasto in ${n} panetti`]);
+      }
+    } else if (C.tipo === "pagnotta" && !base){
+      const N = Math.max(1, Math.ceil(f / 1.3 - 1e-9)); let s = Math.pow(f / N, 0.4); if (Math.abs(s - 1) < 0.06) s = 1;
+      const nuovi = voci.map(([a, b]) => [scalaMin(a, s), scalaMin(b, s)]); D.coppie = voci.map((v, k) => [...v, ...nuovi[k]]).filter(x => x[0] !== x[2] || x[1] !== x[3]);
+      cambia = D.coppie.length > 0 || N > 1; let k = 0;
+      if (cambia){
+        const cf = o => o && o.forno ? { ...o, forno: o.forno.map(x => ({ ...x, tempo: cambiaTempi(x.tempo, D.coppie) + (N > 1 ? " per pagnotta" : "") })) } : o, c1 = cf(r.cottura);
+        if (r.cottura.ma) c1.ma = cf(r.cottura.ma); if (r.cottura.gen) c1.gen = { ...r.cottura.gen, extra: cambiaTempi(V(r.cottura.gen.extra), D.coppie) };
+        metti("cottura", c1); metti("fasi", r.fasi.map(x => { if (!isCot(x)) return x; const [a, b] = nuovi[k++]; return { ...x, min: a * N + (k === 1 ? 10 * (N - 1) : 0), max: b * N + (k === 1 ? 10 * (N - 1) : 0) }; }));
+        const som = (v, j) => v.reduce((q, x) => q + x[j], 0), dd = j => (som(nuovi, j) * N + 10 * (N - 1) - som(voci, j)) / 60 * 1.2;
+        if (r.energia) metti("energia", r.energia.map(e => ({ ...e, kwh: [Math.max(0.8, e.kwh[0] + dd(0)), Math.max(1, e.kwh[1] + dd(1))], come: N > 1 ? `preriscaldamento con la pentola dentro e ${N} pagnotte a 230 °C` : e.come })));
+      }
+      righe.push(`Cottura${N > 1 ? " di ogni pagnotta" : ""}: ${nuovi.map(x => tTxt(...x)).join(" col coperchio + ")} senza${D.coppie.length ? `, invece di ${voci.map(x => tTxt(...x)).join(" + ")}` : ", come nella ricetta"}.`);
+      if (N > 1){ righe.push(`Fai ${N} pagnotte e cuocile una alla volta: in una pentola sola l'impasto sarebbe troppo. Tra una e l'altra rimetti la pentola in forno 10 minuti.`); D.agg.push([/^Infarina leggermente/, ` Con queste dosi dividi prima l'impasto in ${N} parti uguali, una per pagnotta, e tieni in frigo quelle che aspettano.`], [/^Togli il coperchio e continua/, " Prima della pagnotta successiva rimetti la pentola in forno 10 minuti."]); }
+    } else if (C.tipo === "baffe" && !base){
+      const n = Math.max(1, Math.ceil(f - 1e-6));
+      if (n > 2){ cambia = true; metti("fasi", r.fasi.map(x => isCot(x) ? { ...x, min: x.min + 15, max: (x.max || x.min) + 30 } : /^Salsa/.test(V(x.nome)) ? { ...x, min: x.min + 5, max: x.max + 10 } : x));
+        metti("cottura", (cf => ({ ...cf(r.cottura), ...(r.cottura.ma ? { ma: cf(r.cottura.ma) } : {}) }))(o => o.forno ? { ...o, forno: o.forno.map((x, k) => ({ ...x, ripiano: "2 e 4", tempo: k ? "20–30 min" : "2 h 45 min – 3 h" })) } : o));
+        const t = "Con più di 2 baffe servono due teglie, sui ripiani 2 e 4: aggiungi 15–30 minuti alla cottura chiusa e 5–10 a quella scoperta, e scambia le teglie a metà."; righe.push(t); D.agg.push([/^Inforna/, " " + t]); }
+      else righe.push("Cottura: 2 h 30 min chiuse + 15–20 min scoperte, come nella ricetta. Se le baffe stanno affiancate in una teglia il tempo non cambia: conta lo spessore, non il numero.");
+    }
+  } else if (r.cottura.tipo === "fornelli" && !base){
+    const R = FUOCO[r.id] || [], tocchi = [];
+    const fasi = r.fasi.map(x => {
+      const nome = V(x.nome), b0 = x.max ?? x.min, q = R.find(y => y.f.test(nome) && !(y.non && y.non.test(nome))); let k = 1, giri = 0;
+      if (q){ if (q.m === "pezzo") k = Math.pow(f, 0.35); else if (q.m === "riduci") k = Math.pow(f, 0.6); else if (q.m === "lineare") k = f; else k = giri = Math.max(1, Math.ceil(f / q.cap - 1e-9)); }
+      else if (/bollore/i.test(nome) && !/a bollore leggero|Cottura|sfiorare/i.test(nome)) k = Math.pow(f, 0.7);
+      else if (/rosola|soffritto|sfum|insaporire|sigillatura|stufat/i.test(nome)) k = Math.pow(f, 0.4);
+      const less = /^Lessare/.test(nome), arr = (v, z) => less ? arr5(v - 10 + 10 * Math.pow(f, 0.7)) : v >= 60 ? arr5(v * z) : scalaMin(v, z), A = arr(x.min, k), B = arr(b0, k), dif = Math.abs(B - b0);
+      if (!(dif >= 2 && dif / b0 >= 0.1)) return x;
+      tocchi.push({ nome, a: x.min, b: b0, A, B, q, giri });
+      return { ...x, min: A, max: B };
+    });
+    if (tocchi.length){
+      cambia = true; metti("fasi", fasi);
+      const cop = [];
+      tocchi.forEach(t => { const c = t.q && t.q.t ? [t.q.t, t.q.t, t.q.t + t.A - t.a, t.q.t + t.B - t.b] : [t.a, t.b, t.A, t.B];
+        righe.push(`${t.nome}: ${tTxt(c[2], c[3])}, invece di ${tTxt(c[0], c[1])}${t.giri > 1 ? ` (${t.giri} ${t.q.cosa || "giri in padella"})` : ""}.`);
+        if (t.q){ if (!t.giri && t.q.m !== "lineare") cop.push(c); if (t.q.p) D.agg.push([t.q.p, t.giri > 1 ? (t.q.cosa ? ` Con queste dosi fai ${t.giri} ${t.q.cosa}, una dopo l'altra: una sola sarebbe troppo alta e resterebbe cruda al centro.` : ` Con queste dosi cuoci in ${t.giri} giri, senza riempire troppo la padella.`) : t.q.m === "lineare" ? ` Con queste dosi in tutto circa ${tTxt(t.A, t.B)}.` : null, c]); } });
+      if (r.piastra && cop.length) metti("piastra", { ...r.piastra, passi: VL(r.piastra.passi).map(p => { const t = tocchi.find(y => y.q && y.q.i && y.q.i.test(p.fase)); return t ? { ...p, tempo: tTxt(...(t.q.t ? [t.q.t + t.A - t.a, t.q.t + t.B - t.b] : [t.A, t.B])) } : p; }) });
+      if (cop.length && !R.some(y => y.t)) metti("cottura", { ...r.cottura, extra: cambiaTempi(V(r.cottura.extra), cop), ...(r.cottura.gen ? { gen: { ...r.cottura.gen, extra: cambiaTempi(V(r.cottura.gen.extra), cop) } } : {}) });
+      righe.push("Le altre cotture restano uguali. Sono stime: guarda la consistenza, non solo l'orologio.");
+    } else righe.push("Cuoci come nella ricetta: con queste dosi i tempi sul fuoco restano quasi uguali.");
+  }
+  const gm = GHISA_MAX[r.id], pent = r.scelta && r.scelta.pentola;
+  if (gm && f > gm + 1e-6 && cucina() === "federico" && (!pent || pent === "ghisa")) righe.push(`La casseruola di ghisa da 3,3 litri è troppo piccola per queste dosi: usa una pentola d'acciaio grande.`);
+  if (r.id === "brodo-cappone" && f > 1.1) righe.push(`Serve una pentola da almeno ${Math.ceil(10 * f)} litri: se non ce l'hai, dividi tutto in due pentole.`);
+  r._dosiC = D;
+  if (righe.length) r._avviso = { tit: cambia ? "Con queste dosi i tempi cambiano" : "Con queste dosi la cottura non cambia", cambia, righe };
+}
+function avvisoHTML(r){ const a = r._avviso; return a ? `<div class="warn dosi-warn" role="status"><b>${esc(a.tit)}</b><ul>${a.righe.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""; }
+// tempi nuovi e avvisi dentro i passaggi
+function passiTempi(r, f, p){
+  const d = r._dosiC; if (!d) return p;
+  const forno = !!COTTURE[r.id], L = livStampo(r, f); let out = p.map(x => d.sost.reduce((y, [re, t]) => y.replace(re, t), x));
+  if (forno && !L && d.coppie.length) out = out.map(x => /cuoci|inforna|cuocere|cottura|ripiano|sposta la teglia/i.test(x) ? cambiaTempi(x, d.coppie) : x);
+  d.agg.forEach(([re, t, c]) => { const k = out.findIndex(x => re.test(x)); if (k < 0) return; if (t){ if (!out[k].includes(t) && !(/alluminio/.test(t) && /alluminio/.test(out[k]))) out[k] += t; } else { const y = cambiaTempi(out[k], [c]); out[k] = y !== out[k] ? y : out[k] + ` Con queste dosi ci vogliono ${tTxt(c[2], c[3])}.`; } });
+  return out;
 }
 function passiStampo(r, f, p){
   const L = livStampo(r, f); if (!L) return p;
   const ch = tgChiuso(r), sonda = V({ casa: "fede", si: "la sonda FANTAST", no: "un termometro da cucina" });
-  const forno = V({ casa: "forno", si: `Cuoci nel forno già caldo in Statico a ${L.temp}, ripiano 1`, ma: `Cuoci nel forno in Statico a ${L.temp}, quando la spia del termostato si è spenta, sul ripiano 1`, no: `Cuoci nel forno statico già caldo a ${L.temp}, sul ripiano più basso` });
+  const forno = V({ casa: "forno", si: `Cuoci nel forno già caldo in Statico a ${L.temp}, ripiano ${L.rip}`, ma: `Cuoci nel forno in Statico a ${L.temp}, quando la spia del termostato si è spenta, sul ripiano ${L.rip}`, no: `Cuoci nel forno statico già caldo a ${L.temp}, ${L.rip === "1" ? "sul ripiano più basso" : "a metà altezza"}` });
   const cottura = [
-    `${forno}, per ${L.min}–${L.max} minuti: più in basso il fondo si cuoce bene e la parte sopra resta lontana dalla resistenza. ` + (ch ? `Togli il coperchio dopo ${L.togli} minuti.` : `Dopo ${L.foglio} minuti, quando la superficie è dorata, coprila con un foglio di alluminio appoggiato, senza chiuderlo.`),
+    `${forno}, per ${L.min}–${L.max} minuti${L.rip === "1" ? ": più in basso il fondo si cuoce bene e la parte sopra resta lontana dalla resistenza" : ""}. ` + (ch ? `Togli il coperchio dopo ${L.togli} minuti.` : `Dopo ${L.foglio} minuti, quando la superficie è dorata, coprila con un foglio di alluminio appoggiato, senza chiuderlo.`),
     `Controlla la cottura con ${sonda}, infilata dall'alto fino al centro del pane${ch ? " dopo aver tolto il coperchio" : ""}, senza toccare lo stampo: è pronto a 94 °C. Non fidarti del colore: uno stampo alto fuori è dorato molto prima che il centro e il fondo siano cotti. Se non ci arriva, continua 5 minuti alla volta.`,
     "Sforna e togli subito il pane dallo stampo, con i guanti: se ci resta dentro il vapore bagna il fondo e il pane collassa. Rimettilo in forno senza stampo, sulla griglia, 5–10 minuti: i lati e il fondo si asciugano e tengono la forma.",
     "Lascialo raffreddare su una griglia, coricato su un lato e girandolo ogni 15 minuti nella prima ora. Aspetta almeno 3 ore prima di tagliarlo: da caldo la mollica sembra cruda anche se è cotta." ];
-  return p.flatMap(x => /^Cuoci nel forno/.test(x) ? cottura : /^Metti i 3 pezzi/.test(x) && !ch ? [x + " Con uno stampo grande guarda l'altezza, non l'orologio: inforna quando l'impasto arriva a 2–3 cm dal bordo. Se lo supera è troppo lievitato e in forno può cedere."] : [x]);
+  return p.flatMap(x => /^Cuoci nel forno/.test(x) ? cottura : /^Metti i 3 pezzi/.test(x) && !ch && L.rip === "1" ? [x + " Con uno stampo grande guarda l'altezza, non l'orologio: inforna quando l'impasto arriva a 2–3 cm dal bordo. Se lo supera è troppo lievitato e in forno può cedere."] : [x]);
 }
 function passiDi(r, f){
-  const p = passiStampo(r, f, VL(r.procedimento)), g = impastiGrandi(r, f); if (!g) return p;
+  const p = passiTempi(r, f, passiStampo(r, f, VL(r.procedimento))), g = impastiGrandi(r, f); if (!g) return p;
   const c = IMPASTI_GRANDI[r.id], a = Math.max(0, p.findIndex(x => c.da.test(x))); let b = c.a ? p.findIndex(x => c.a.test(x)) : a; if (b < a) b = a;
   return [...p.slice(0, a), g.primo, ...p.slice(a, b + 1), g.dopo, ...p.slice(b + 1)];
 }
@@ -4729,6 +4899,7 @@ function scRes(x, sc){
 }
 function applyCond(r, sc){
   if (!hasDims(r)) return;
+  ripristinaCottura(r);
   if (!r._base) r._base = { gruppi: r.gruppi.slice(), fonte: r.fonte, proc: r.procedimento.slice(), note: (r.noteFisse || r.note || []).slice(), fasi: r.fasi.map(f => ({ ...f })), strumenti: (r.strumenti || []).slice(), energia: (r.energia || []).slice(), passi: r.piastra ? r.piastra.passi.slice() : null, attenzioni: r.piastra ? (r.piastra.attenzioni || []).slice() : null, differenza: r.piastra ? r.piastra.differenza : null, cont: r.cont, ninja: r.ninja, img: r.img };
   sc = sceltaValida(r, sc || condSel(r)); r.scelta = sc; r.condScelto = sc.c;
   const its = sceltaItems(r, sc), B = r._base, cat = k => its.flatMap(i => i[k] || []);
@@ -4889,9 +5060,9 @@ function nutrCalc(r, f){
   const add = (i, ff) => {
     if (i.sub){ const sr = RICETTE.find(x => x.id === i.sub.id); if (sr && i.qta != null){ allIng(sr).forEach(j => add(j, ff * i.qta / i.sub.resa)); return; } }
     const d = nutrDati(i);
-    if (!d){ if (i.qta != null && (i.u === "g" || i.u === "ml") && !/pasta|lessar|gnocchi|patate|uova/i.test(i.nome)) peso += i.qta * ff; return; }
+    if (!d){ if (i.qta != null && (i.u === "g" || i.u === "ml") && !/pasta|lessar|gnocchi|patate|uova/i.test(i.nome)) peso += qEsatta(i, ff); return; }
     if (i.qta == null){ if (d !== "manca" && d[0] > 0) qb.add(i.nome.split(/[,(]/)[0].trim()); return; }
-    const g = nutrGrammi(i, i.qta * ff); if (g == null){ manca.add(i.nome); return; }
+    const g = nutrGrammi(i, qEsatta(i, ff)); if (g == null){ manca.add(i.nome); return; }
     if (d === "manca"){ manca.add(i.nome); return; }
     const a = g * (i.assorbe || 1) / 100;
     d.forEach((v, j) => tot[j] += v * a); peso += g;
@@ -5235,6 +5406,23 @@ function tgFactor(r){ const t = tgState(r); return t.n * tgPerPan(r) / r.cont.pe
 function tgDim(t){ const h = t.h > 0 ? ` × h ${fmt(t.h)}` : ""; return t.forma === "tonda" ? `tondo Ø ${fmt(t.d)}${h} cm` : `${fmt(t.a)} × ${fmt(t.b)}${h} cm`; }
 function tgText(r){ const t = tgState(r); return `${tgChiuso(r) ? "chiuso, " : ""}${fmt(t.n)} ${t.n === 1 ? r.cont.nome : (r.cont.nome === "teglia" ? "teglie" : "stampi")} ${tgDim(t)}, ${fmt(tgPerPan(r))} g di ${r.cont.label} ciascun${r.cont.nome === "teglia" ? "a" : "o"}`; }
 const PEZZI = { spicchi: "spicchio", foglie: "foglia", rametti: "rametto" };
+// Uova, tuorli e albumi sempre a numero intero, almeno 1 (01/01/2027). pennello: N = quanto serve per spennellare non segue l'impasto: la dose base basta fino a N volte la ricetta.
+function isUovo(i){ return i.u === "" && !!i.k && i.k[0] === "Uova"; }
+function qEsatta(i, f){ return i.qta * (i.pennello ? Math.max(1, Math.ceil(f / i.pennello - 1e-9)) : f); }
+function qIng(i, f){ const v = qEsatta(i, f); return isUovo(i) ? Math.max(1, Math.round(v + 1e-6)) : v; }
+// se l'arrotondamento pesa (oltre il 15%) dice come regolarsi
+function notaUova(i, f){
+  if (!isUovo(i) || i.qta == null) return ""; const v = qEsatta(i, f), n = qIng(i, f), d = (n - v) / v; if (Math.abs(d) <= 0.15) return "";
+  if (d < 0) return "arrotondato per difetto: se il composto è asciutto aggiungi un goccio d'acqua o di latte";
+  const q = v / n, parte = q < 0.29 ? "un quarto" : q < 0.42 ? "un terzo" : q < 0.58 ? "metà" : q < 0.71 ? "due terzi" : "tre quarti", m = /^album|^tuorl/i.test(i.nome);
+  return `arrotondato per eccesso: ${n === 1 ? "sbattilo" : m ? "sbattili" : "sbattile"} e usane circa ${parte}`;
+}
+// singolare o plurale secondo il numero scritto accanto
+function nomeIng(i, f){
+  if (!isUovo(i) || i.qta == null) return i.nome; const uno = qIng(i, f) === 1;
+  return (uno ? [["Uova intere", "Uovo intero"], ["Uova medie", "Uovo medio"], ["Uova", "Uovo"], ["Tuorli", "Tuorlo"], ["Albumi", "Albume"]] : [["Uovo intero", "Uova intere"], ["Uovo medio", "Uova medie"], ["Uovo", "Uova"], ["Tuorlo", "Tuorli"], ["Albume", "Albumi"]]).reduce((x, [a, b]) => x.replace(new RegExp("^" + a + "(?![a-z])"), b), i.nome);
+}
+function notaIng(i, f){ return [i.nota, notaUova(i, f)].filter(Boolean).join("; "); }
 function qN(u, v){ return PEZZI[u] ? String(Math.max(1, Math.round(v))) : fmt(v); }
 function uLab(u, q){ return PEZZI[u] && qN(u, q) === "1" ? PEZZI[u] : u; }
 function groupTotal(g, f){ return g.ingredienti.reduce((s, i) => s + (i.qta && (i.u === "g" || i.u === "ml") ? i.qta * f : 0), 0); }
@@ -5262,7 +5450,7 @@ function menuCtxEnd(){
 function renderRecipe(r){
   const mc = state.mctx && state.mctx.rid === r.id ? findMenu(state.mctx.mid) : null;
   if (mc) menuCtxApply(r, mc); else if ((r.altreScelte || []).some(x => x.solo)) applyCond(r, condSel(r)); // dopo un PDF per un'altra cucina la scelta va rimessa
-  const f = state.factor[r.id] || 1; cuociStampo(r, f);
+  const f = state.factor[r.id] || 1; cuociDosi(r, f);
   const porz = r.porzioni * f;
   const step = r.porzioniStep || (r.porzioni >= 4 ? 1 : 0.5);
   const dec = step < 1 ? 1 : 0;
@@ -5285,6 +5473,7 @@ function renderRecipe(r){
     </div>
   </div>
 
+  ${avvisoHTML(r)}
   <div class="recap" aria-label="Riepilogo">
     <div class="rc rc-time"><span class="lab">${ICON.clock}Tempo totale</span><span class="big">${durR(r)}</span>
       <ul class="fasi">${(r.fasi || []).filter(f => !f.prima).map(f => `<li class="${f.parallelo ? "par" : ""}"><span>${esc(V(f.nome))}${f.parallelo ? " (in contemporanea)" : ""}</span><b>${faseDur(f)}</b></li>`).join("")}</ul></div>
@@ -5360,6 +5549,7 @@ function renderRecipe(r){
           return `<div class="warn macchina-warn" role="alert"><b>${f > 1 ? `Devi fare la macchina ${giri} volte.` : "La macchina non fa mezze dosi."}</b> ${f > 1
             ? `La My Veggie Drink fa al massimo ${esc(qn)} per volta. Le quantità qui sotto sono il totale: a ogni giro metti ${allIng(r).map(i => `${fmt(i.qta)} g di ${esc(i.nome.replace(/ nel serbatoio$/, "").toLowerCase())}`).join(", ")}.${intero ? "" : ` Con ×${fmt(Math.round(f * 100) / 100)} i giri non tornano: usa ×${giri}${r.giroMl ? "" : " oppure scegli un'altra quantità"}.`}`
             : r.giroMl ? "Per i test fai sempre un giro intero." : `Per avere meno ${r.id === "latte-vegetale" ? "latte" : "bevanda"} scegli una quantità più piccola nel menù Quantità.`}</div>`; })() : ""}
+        ${avvisoHTML(r)}
         ${(g => g ? `<div class="warn impasti-warn" role="status"><b>${esc(g.titolo)}</b> ${esc(g.perche)} Le dosi di ognuno sono nel procedimento.${g.consiglio ? " " + esc(g.consiglio) : ""}</div>` : "")(impastiGrandi(r, f))}
         <p class="tip">Puoi anche scrivere la quantità di un ingrediente (o il peso totale): tutto il resto si ricalcola in proporzione.</p>
       </div>
@@ -5367,8 +5557,8 @@ function renderRecipe(r){
         <ul class="ing-list">${g.ingredienti.map((i, ii) => `
           <li>
             ${i.qta == null ? `<span class="qb">q.b.</span>` :
-              `<span class="qty"><input type="text" inputmode="decimal" id="q-${gi}-${ii}" data-base="${i.qta}" value="${qN(i.u, i.qta * f)}" aria-label="Quantità di ${esc(i.nome)}"><span class="u">${esc(uLab(i.u, i.qta * f))}</span></span>`}
-            <span class="ing-name">${esc(i.nome)}${i.nota ? `<small>${esc(i.nota)}</small>` : ""}</span>
+              `<span class="qty"><input type="text" inputmode="decimal" id="q-${gi}-${ii}" data-base="${i.qta}" value="${qN(i.u, qIng(i, f))}"${i.pennello ? " readonly" : ""} aria-label="Quantità di ${esc(i.nome)}"><span class="u">${esc(uLab(i.u, qIng(i, f)))}</span></span>`}
+            <span class="ing-name">${esc(nomeIng(i, f))}${notaIng(i, f) ? `<small>${esc(notaIng(i, f))}</small>` : ""}</span>
           </li>`).join("")}
         </ul>${g.totale ? `<div class="total">Peso totale ${esc((g.condNome || g.nome).toLowerCase())}: <span class="qty"><input type="text" inputmode="decimal" id="tot-${gi}" data-base="${groupTotal(g, 1)}" value="${fmt(groupTotal(g, f))}" aria-label="Peso totale ${esc(g.nome)}"><span class="u">g</span></span></div>` : ""}</div>`).join("")}
     </details>
@@ -5384,7 +5574,7 @@ function renderRecipe(r){
         <ol class="steps">${passiDi(r, f).map(s => `<li><span>${esc(s)}</span></li>`).join("")}</ol></details>
       ${conservaDi(r) ? `<details class="sez-r conserva"${sezAttr("cons")}><summary><span class="ninja-chip ind-chip">Conservazione</span> Come conservarla</summary><ul>${CONS_LAB.filter(([k]) => conservaDi(r)[k]).map(([k, l]) => `<li${k === "r" ? ' class="cons-r"' : ""}><b>${l}:</b> ${esc(V(conservaDi(r)[k]))}</li>`).join("")}</ul></details>` : ""}
       ${(pt => pt ? `<details class="sez-r conserva porta"${sezAttr("porta")}><summary><span class="ninja-chip ind-chip">Da portare</span> Portarla in un'altra casa</summary><ul>${PORTA_LAB.filter(([k]) => pt[k]).map(([k, l]) => `<li><b>${l}:</b> ${esc(pt[k])}</li>`).join("")}</ul></details>` : "")(portaDi(r))}
-      ${r.note && r.note.length ? `<details class="sez-r notes"${sezAttr("note")}><summary><span class="ninja-chip ind-chip">Note</span> ${r.note.length === 1 ? "1 nota" : r.note.length + " note"}</summary><ul>${r.note.map(n => `<li>${esc(n)}</li>`).join("")}</ul></details>` : ""}
+      ${VL(r.note).length ? `<details class="sez-r notes"${sezAttr("note")}><summary><span class="ninja-chip ind-chip">Note</span> ${VL(r.note).length === 1 ? "1 nota" : VL(r.note).length + " note"}</summary><ul>${VL(r.note).map(n => `<li>${esc(n)}</li>`).join("")}</ul></details>` : ""}
       <div class="actions">
         <button class="btn" id="pdf" ${downloads ? "" : "disabled"}>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>
@@ -5442,7 +5632,7 @@ function renderRecipe(r){
     const base = parseFloat(inp.dataset.base);
     const apply = () => {
       const v = parseNum(inp.value);
-      if (v == null){ inp.value = fmt(base * f); return; }
+      if (v == null || inp.readOnly){ inp.value = inp.defaultValue; return; }
       setF(v / base);
     };
     inp.addEventListener("change", apply);
@@ -5528,7 +5718,7 @@ function newPdf(){
 const C = { green: [47,107,79], ink: [29,38,34], grey: [93,107,100], red: [184,67,46], gold: [176,141,62], soft: [236,243,238], cream: [250,246,236], line: [205,212,207], band: [246,248,246] };
 
 function writeRecipe(P, r, f){
-  cuociStampo(r, f);
+  cuociDosi(r, f);
   const { doc } = P;
   P.h1(`${r.sezione}${r.sottosezione ? " - " + r.sottosezione : ""}`, r.titolo);
   if (DOT) P.para(DOT === "casa" ? "Per la cucina di Federico: forno IKEA, piano a induzione IKEA MATMÄSSIG e Ninja Foodi" : DOT === "andreina" ? "Per la cucina di Andreina, a Roma: forno IKEA MATTRADITION e piano a induzione IKEA MATMÄSSIG" : DOT === "marano" ? "Per la cucina di Andreina, a Marano: forno Miele H 618, piano a gas Miele e planetaria Kenwood Chef XL Elite" : "Per una cucina qualsiasi", 9, "italic", C.green);
@@ -5542,6 +5732,7 @@ function writeRecipe(P, r, f){
   if (fz.length > 1){ P.para("TEMPI", 7.5, "bold", C.green); fz.forEach(x => P.para(`${V(x.nome)}${x.parallelo ? " (in contemporanea)" : ""}: ${faseDur(x)}`, 9, "normal", x.parallelo ? C.grey : C.ink, 3, 1.35)); P.y += 2; }
   if (cot(r).forno){ P.para("NEL FORNO", 7.5, "bold", C.green); cot(r).forno.forEach(x => P.para(`${x.fase}: ${x.funzione}${scatti(x.funzione)} ${x.temp}${x.ripiano ? ", ripiano " + x.ripiano : ""}, ${x.tempo}`, 9, "normal", C.ink, 3, 1.35)); if (cot(r).preriscaldo) P.para(cot(r).preriscaldo, 9, "italic", C.grey, 3, 1.35); P.y += 2; }
   else if (cot(r).extra){ P.para(cot(r).extra, 9, "italic", C.grey); P.y += 1; }
+  if (r._avviso){ P.para("TEMPI CON QUESTE DOSI", 7.5, "bold", C.red); P.para(r._avviso.tit, 9.5, "bold", C.ink, 3); r._avviso.righe.forEach(x => P.para("- " + x, 9, "normal", C.ink, 3, 1.35)); P.y += 2; }
   P.para("STRUMENTI", 7.5, "bold", C.green); P.para(VL(r.strumenti).join(" · "), 9, "normal", C.ink, 3, 1.35);
   if (r.energia && mostraConsumi()){ const alt = r.energia.filter(x => x.alt && (x.app !== "ninja" || showNinja())); if (alt.length) P.para(alt.map(x => `Nel ${appNome(x.app)}: ${kwhTxt(x.kwh[0], x.kwh[1])} kWh, ${costoTxt(x.kwh[0], x.kwh[1])}`).join("; "), 8.5, "italic", C.grey, 3); }
   P.y += 2;
@@ -5553,12 +5744,12 @@ function writeRecipe(P, r, f){
     if (r.gruppi.length > 1){ P.need(12); P.y += 1.5; doc.setFont("helvetica", "bold"); doc.setFontSize(8); doc.setTextColor(...C.gold); doc.text(pdfText(g.nome).toUpperCase(), P.M, P.y, { charSpace: 0.5 }); P.y += 1.8; doc.setDrawColor(...C.line); doc.setLineWidth(0.2); doc.line(P.M, P.y, P.M + P.CW, P.y); P.y += 4.2; }
     g.ingredienti.forEach((i, k) => {
       doc.setFont("helvetica", "normal"); doc.setFontSize(10.5);
-      const lines = doc.splitTextToSize(pdfText(i.nome + (i.nota ? ` (${i.nota})` : "")), P.CW - 36);
+      const lines = doc.splitTextToSize(pdfText(nomeIng(i, f) + (notaIng(i, f) ? ` (${notaIng(i, f)})` : "")), P.CW - 36);
       const h = lines.length * 4.6 + 2.2;
       P.need(h + 1);
       if (k % 2 === 0){ doc.setFillColor(...C.band); doc.rect(P.M, P.y - 4.1, P.CW, h, "F"); }
       doc.setFont("helvetica", "bold"); doc.setTextColor(...C.green);
-      doc.text(pdfText(i.qta == null ? "q.b." : `${qN(i.u, i.qta * f)} ${uLab(i.u, i.qta * f)}`), P.M + 28, P.y, { align: "right" });
+      doc.text(pdfText(i.qta == null ? "q.b." : `${qN(i.u, qIng(i, f))} ${uLab(i.u, qIng(i, f))}`), P.M + 28, P.y, { align: "right" });
       doc.setFont("helvetica", "normal"); doc.setTextColor(...C.ink);
       lines.forEach((l, j) => doc.text(l, P.M + 33, P.y + j * 4.6));
       P.y += h;
@@ -5594,7 +5785,7 @@ function writeRecipe(P, r, f){
   const pt = portaDi(r); if (pt){ P.y += 2; P.h2("Portarla in un'altra casa"); PORTA_LAB.filter(([k]) => pt[k]).forEach(([k, l]) => P.para(`${l}: ${pt[k]}`, 10, "normal", C.ink, 2)); }
   if (r.note && r.note.length){
     P.y += 2; P.h2("Note");
-    r.note.forEach(n => { doc.setFont("times", "italic"); doc.setFontSize(10.5); const L = doc.splitTextToSize(pdfText(n), P.CW - 6); P.need(L.length * 4.6 + 2); const y0 = P.y; P.para(n, 10.5, "italic", C.grey, 6, 1.35, "times"); doc.setDrawColor(...C.gold); doc.setLineWidth(0.8); doc.line(P.M + 1.5, y0 - 3.4, P.M + 1.5, Math.max(y0 - 3.4, P.y - 4)); P.y += 1.5; });
+    VL(r.note).forEach(n => { doc.setFont("times", "italic"); doc.setFontSize(10.5); const L = doc.splitTextToSize(pdfText(n), P.CW - 6); P.need(L.length * 4.6 + 2); const y0 = P.y; P.para(n, 10.5, "italic", C.grey, 6, 1.35, "times"); doc.setDrawColor(...C.gold); doc.setLineWidth(0.8); doc.line(P.M + 1.5, y0 - 3.4, P.M + 1.5, Math.max(y0 - 3.4, P.y - 4)); P.y += 1.5; });
   }
 }
 
@@ -6537,7 +6728,7 @@ function buildBookPdf(S, v){
     if (r.sezione !== lastSez){ mark("sez:" + r.sezione); lastSez = r.sezione; lastSub = null; }
     if ((r.sottosezione || "") !== lastSub){ if (r.sottosezione) mark("sub:" + r.sezione + "|" + r.sottosezione); lastSub = r.sottosezione || ""; }
     mark("r:" + r.id + "|" + (cid ? JSON.stringify(cid) : ""));
-    conCond(r, cid, () => writeRecipe(P, r, 1));
+    conCond(r, cid, () => { const tg0 = state.tg && state.tg[r.id]; if (tg0) delete state.tg[r.id]; try { writeRecipe(P, r, 1); } finally { if (tg0) state.tg[r.id] = tg0; } });
     if (qs && qs.length){ P.y += 2; P.need(14); P.h2("Dosi della macchina per quantità"); dosiQuantita(r, cid, qs).forEach(t => P.para(t, 9.5, "normal", C.ink, 0, 1.35)); }
   });
   menus.forEach((m, k) => { doc.addPage(); P.y = 20; if (!k) mark("menus"); mark("m:" + m.id); writeMenu(P, m); });
@@ -6907,13 +7098,14 @@ function conDish(m, r, fn, conTitolo = false){
   const had = r.id in state.tg, old = state.tg[r.id];
   try {
     return conCond(r, dishSc(m, r), () => {
+      ripristinaCottura(r);
       const t = dishTg(m, r); if (t) state.tg[r.id] = t; // dopo la scelta: la teglia può dipendere dalla versione
       const c = dishCfg(m, r), pr = c.pronti || {}, savedF = r.fasi;
       if (Object.values(pr).some(Boolean)) r.fasi = (r.fasi || []).filter(x => !(x.sub && pr[x.sub]));
       const f = r.cont ? tgFactor(r) : perPersone(r) ? (c.persone || menuPersone(m)) / r.porzioni : (c.porz || r.porzioni) / r.porzioni;
-      cuociStampo(r, f); try { return fn(f); } finally { r.fasi = savedF; }
+      cuociDosi(r, f); try { return fn(f); } finally { r.fasi = savedF; }
     }, conTitolo);
-  } finally { if (had) state.tg[r.id] = old; else delete state.tg[r.id]; cuociStampo(r, state.factor[r.id] || 1); }
+  } finally { if (had) state.tg[r.id] = old; else delete state.tg[r.id]; cuociDosi(r, state.factor[r.id] || 1); }
 }
 function dishDose(m, r){ return conDish(m, r, f => r.cont ? tgText(r) : `${fmt(r.porzioni * f)} ${porzLabel(r, r.porzioni * f)}`); }
 function qtaTxt(q){ return [...q].map(([u, v]) => { if (u.startsWith("#") || PEZZI[u]){ const n = Math.max(1, Math.ceil(v - 0.05)), l = PEZZI[u] ? uLab(u, n) : contaNum(u.slice(1), n); return `${n}${l ? " " + l : ""}`; } return `${fmt(v)} ${u}`; }).join(" + "); }
@@ -7053,7 +7245,7 @@ function shoppingList(m){
       if (!out.has(key)) out.set(key, { nome: i.k.join(" o "), per: new Set(), q: new Map(), nq: false, fac: true });
       const x = out.get(key); x.per.add(per); if (!/facoltativ/i.test(i.nota || "")) x.fac = false;
       const u = i.u === "" ? "#" + contaLab(i) : i.u;
-      if (i.qta == null) x.nq = true; else x.q.set(u, (x.q.get(u) || 0) + i.qta * ff);
+      if (i.qta == null) x.nq = true; else x.q.set(u, (x.q.get(u) || 0) + qIng(i, ff));
     };
     const pr = dishCfg(m, r).pronti || {};
     for (const i of allIng(r)) if (!(i.sub && pr[i.sub.id])) add(i, f, piattoNome(r).titolo);
